@@ -144,6 +144,7 @@ def test_layer2_non_deletion_and_anomaly_audit_parity() -> None:
 
 def test_required_eda_figures_exist_and_nonempty() -> None:
     for rel_path in (
+        "eda_figures/fig00_raw_vs_processed_quality.png",
         "eda_figures/fig02a_outlier_layer1_domain_vs_iqr.png",
         "eda_figures/fig02b_outlier_layer2_iforest_lof_diagnostic.png",
     ):
