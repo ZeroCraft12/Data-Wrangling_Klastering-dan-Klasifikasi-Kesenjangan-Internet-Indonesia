@@ -1,0 +1,935 @@
+{
+  "runtime_sec": 160.37,
+  "h3": {
+    "n_rows": 21117,
+    "features_used": [
+      "clust_avg_d_mbps",
+      "clust_avg_u_mbps",
+      "clust_avg_lat_ms",
+      "clust_has_bts",
+      "clust_bts_density_per_km2",
+      "clust_lte_plus_ratio",
+      "clust_dist_nearest_bts_km",
+      "clust_population_total"
+    ],
+    "silhouette_note": "sample_size=5000 used in sweeps; exact full silhouette_k4 computed separately",
+    "full_silhouette_k4": {
+      "kmeans": 0.2995,
+      "gmm": 0.2778
+    },
+    "kmeans_sweep": [
+      {
+        "k": 2,
+        "inertia": 108577.99,
+        "silhouette": 0.6171,
+        "dbi": 0.7509,
+        "chi": 7832.52
+      },
+      {
+        "k": 3,
+        "inertia": 73982.65,
+        "silhouette": 0.3602,
+        "dbi": 1.0007,
+        "chi": 10683.9
+      },
+      {
+        "k": 4,
+        "inertia": 61522.6,
+        "silhouette": 0.2918,
+        "dbi": 1.0333,
+        "chi": 9990.05
+      },
+      {
+        "k": 5,
+        "inertia": 53160.68,
+        "silhouette": 0.2979,
+        "dbi": 0.9428,
+        "chi": 9500.87
+      },
+      {
+        "k": 6,
+        "inertia": 45131.04,
+        "silhouette": 0.268,
+        "dbi": 1.0455,
+        "chi": 9703.83
+      },
+      {
+        "k": 7,
+        "inertia": 40130.12,
+        "silhouette": 0.2531,
+        "dbi": 1.0695,
+        "chi": 9532.22
+      },
+      {
+        "k": 8,
+        "inertia": 37748.85,
+        "silhouette": 0.2335,
+        "dbi": 1.1503,
+        "chi": 8875.74
+      }
+    ],
+    "hdbscan": {
+      "grid": [
+        {
+          "min_cluster_size": 50,
+          "min_samples": 10,
+          "n_clusters": 2,
+          "noise_count": 26,
+          "noise_pct": 0.12,
+          "dbcv": 0.0527,
+          "silhouette_non_noise": 0.6153,
+          "dbi_non_noise": 0.7324,
+          "chi_non_noise": 7787.24,
+          "l2_overlap_count": 23,
+          "l2_overlap_pct": 16.55,
+          "noise_l2_precision_pct": 88.46
+        },
+        {
+          "min_cluster_size": 50,
+          "min_samples": 25,
+          "n_clusters": 2,
+          "noise_count": 80,
+          "noise_pct": 0.38,
+          "dbcv": 0.0163,
+          "silhouette_non_noise": 0.6038,
+          "dbi_non_noise": 0.6988,
+          "chi_non_noise": 7571.28,
+          "l2_overlap_count": 37,
+          "l2_overlap_pct": 26.62,
+          "noise_l2_precision_pct": 46.25
+        },
+        {
+          "min_cluster_size": 50,
+          "min_samples": 50,
+          "n_clusters": 2,
+          "noise_count": 100,
+          "noise_pct": 0.47,
+          "dbcv": 0.0012,
+          "silhouette_non_noise": 0.6041,
+          "dbi_non_noise": 0.685,
+          "chi_non_noise": 7400.69,
+          "l2_overlap_count": 37,
+          "l2_overlap_pct": 26.62,
+          "noise_l2_precision_pct": 37.0
+        },
+        {
+          "min_cluster_size": 100,
+          "min_samples": 10,
+          "n_clusters": 2,
+          "noise_count": 26,
+          "noise_pct": 0.12,
+          "dbcv": 0.0527,
+          "silhouette_non_noise": 0.6153,
+          "dbi_non_noise": 0.7324,
+          "chi_non_noise": 7787.24,
+          "l2_overlap_count": 23,
+          "l2_overlap_pct": 16.55,
+          "noise_l2_precision_pct": 88.46
+        },
+        {
+          "min_cluster_size": 100,
+          "min_samples": 25,
+          "n_clusters": 2,
+          "noise_count": 80,
+          "noise_pct": 0.38,
+          "dbcv": 0.0163,
+          "silhouette_non_noise": 0.6038,
+          "dbi_non_noise": 0.6988,
+          "chi_non_noise": 7571.28,
+          "l2_overlap_count": 37,
+          "l2_overlap_pct": 26.62,
+          "noise_l2_precision_pct": 46.25
+        },
+        {
+          "min_cluster_size": 100,
+          "min_samples": 50,
+          "n_clusters": 2,
+          "noise_count": 100,
+          "noise_pct": 0.47,
+          "dbcv": 0.0012,
+          "silhouette_non_noise": 0.6041,
+          "dbi_non_noise": 0.685,
+          "chi_non_noise": 7400.69,
+          "l2_overlap_count": 37,
+          "l2_overlap_pct": 26.62,
+          "noise_l2_precision_pct": 37.0
+        },
+        {
+          "min_cluster_size": 200,
+          "min_samples": 10,
+          "n_clusters": 2,
+          "noise_count": 26,
+          "noise_pct": 0.12,
+          "dbcv": 0.0527,
+          "silhouette_non_noise": 0.6153,
+          "dbi_non_noise": 0.7324,
+          "chi_non_noise": 7787.24,
+          "l2_overlap_count": 23,
+          "l2_overlap_pct": 16.55,
+          "noise_l2_precision_pct": 88.46
+        },
+        {
+          "min_cluster_size": 200,
+          "min_samples": 25,
+          "n_clusters": 2,
+          "noise_count": 80,
+          "noise_pct": 0.38,
+          "dbcv": 0.0163,
+          "silhouette_non_noise": 0.6038,
+          "dbi_non_noise": 0.6988,
+          "chi_non_noise": 7571.28,
+          "l2_overlap_count": 37,
+          "l2_overlap_pct": 26.62,
+          "noise_l2_precision_pct": 46.25
+        },
+        {
+          "min_cluster_size": 200,
+          "min_samples": 50,
+          "n_clusters": 2,
+          "noise_count": 100,
+          "noise_pct": 0.47,
+          "dbcv": 0.0012,
+          "silhouette_non_noise": 0.6041,
+          "dbi_non_noise": 0.685,
+          "chi_non_noise": 7400.69,
+          "l2_overlap_count": 37,
+          "l2_overlap_pct": 26.62,
+          "noise_l2_precision_pct": 37.0
+        },
+        {
+          "min_cluster_size": 400,
+          "min_samples": 10,
+          "n_clusters": 2,
+          "noise_count": 26,
+          "noise_pct": 0.12,
+          "dbcv": 0.0527,
+          "silhouette_non_noise": 0.6153,
+          "dbi_non_noise": 0.7324,
+          "chi_non_noise": 7787.24,
+          "l2_overlap_count": 23,
+          "l2_overlap_pct": 16.55,
+          "noise_l2_precision_pct": 88.46
+        },
+        {
+          "min_cluster_size": 400,
+          "min_samples": 25,
+          "n_clusters": 2,
+          "noise_count": 80,
+          "noise_pct": 0.38,
+          "dbcv": 0.0163,
+          "silhouette_non_noise": 0.6038,
+          "dbi_non_noise": 0.6988,
+          "chi_non_noise": 7571.28,
+          "l2_overlap_count": 37,
+          "l2_overlap_pct": 26.62,
+          "noise_l2_precision_pct": 46.25
+        },
+        {
+          "min_cluster_size": 400,
+          "min_samples": 50,
+          "n_clusters": 2,
+          "noise_count": 100,
+          "noise_pct": 0.47,
+          "dbcv": 0.0012,
+          "silhouette_non_noise": 0.6041,
+          "dbi_non_noise": 0.685,
+          "chi_non_noise": 7400.69,
+          "l2_overlap_count": 37,
+          "l2_overlap_pct": 26.62,
+          "noise_l2_precision_pct": 37.0
+        }
+      ],
+      "all_collapsed_gt_90pct_noise": false,
+      "selected": {
+        "min_cluster_size": 50,
+        "min_samples": 10,
+        "n_clusters": 2,
+        "noise_count": 26,
+        "noise_pct": 0.12,
+        "dbcv": 0.0527,
+        "silhouette_non_noise": 0.6153,
+        "dbi_non_noise": 0.7324,
+        "chi_non_noise": 7787.24,
+        "l2_overlap_count": 23,
+        "l2_overlap_pct": 16.55,
+        "noise_l2_precision_pct": 88.46
+      }
+    },
+    "gmm": {
+      "sweep": [
+        {
+          "k": 2,
+          "bic": -181553.72,
+          "aic": -182261.97,
+          "mean_entropy": 0.0,
+          "mean_max_posterior": 1.0,
+          "silhouette": 0.611,
+          "dbi": 0.7753,
+          "chi": 7685.94
+        },
+        {
+          "k": 3,
+          "bic": -206905.54,
+          "aic": -207971.89,
+          "mean_entropy": 0.128,
+          "mean_max_posterior": 0.9514,
+          "silhouette": 0.3758,
+          "dbi": 1.021,
+          "chi": 9130.51
+        },
+        {
+          "k": 4,
+          "bic": -217393.0,
+          "aic": -218817.45,
+          "mean_entropy": 0.2021,
+          "mean_max_posterior": 0.9201,
+          "silhouette": 0.2698,
+          "dbi": 1.1892,
+          "chi": 7393.11
+        },
+        {
+          "k": 5,
+          "bic": -225245.71,
+          "aic": -227028.27,
+          "mean_entropy": 0.203,
+          "mean_max_posterior": 0.92,
+          "silhouette": 0.2608,
+          "dbi": 1.8808,
+          "chi": 5688.81
+        },
+        {
+          "k": 6,
+          "bic": -227060.51,
+          "aic": -229201.17,
+          "mean_entropy": 0.3745,
+          "mean_max_posterior": 0.8502,
+          "silhouette": 0.1436,
+          "dbi": 1.4814,
+          "chi": 6054.75
+        },
+        {
+          "k": 7,
+          "bic": -234973.63,
+          "aic": -237472.39,
+          "mean_entropy": 0.3857,
+          "mean_max_posterior": 0.8452,
+          "silhouette": 0.1458,
+          "dbi": 1.9654,
+          "chi": 5258.92
+        },
+        {
+          "k": 8,
+          "bic": -236243.45,
+          "aic": -239100.32,
+          "mean_entropy": 0.5173,
+          "mean_max_posterior": 0.7992,
+          "silhouette": 0.1484,
+          "dbi": 1.9114,
+          "chi": 5058.37
+        }
+      ],
+      "bic_optimal_k": 8
+    },
+    "fcm": {
+      "m": 2.0,
+      "sweep": [
+        {
+          "k": 2,
+          "fpc": 0.6333,
+          "n_iter": 29,
+          "transitional_lt_065_count": 5599,
+          "transitional_lt_065_pct": 26.51,
+          "silhouette": 0.2651,
+          "dbi": 1.3553,
+          "chi": 7210.12
+        },
+        {
+          "k": 3,
+          "fpc": 0.4666,
+          "n_iter": 61,
+          "transitional_lt_065_count": 14625,
+          "transitional_lt_065_pct": 69.26,
+          "silhouette": 0.1785,
+          "dbi": 1.5751,
+          "chi": 5827.68
+        },
+        {
+          "k": 4,
+          "fpc": 0.4177,
+          "n_iter": 81,
+          "transitional_lt_065_count": 15853,
+          "transitional_lt_065_pct": 75.07,
+          "silhouette": 0.1956,
+          "dbi": 1.3817,
+          "chi": 5547.6
+        },
+        {
+          "k": 5,
+          "fpc": 0.3551,
+          "n_iter": 67,
+          "transitional_lt_065_count": 17868,
+          "transitional_lt_065_pct": 84.61,
+          "silhouette": 0.1277,
+          "dbi": 1.427,
+          "chi": 4875.01
+        },
+        {
+          "k": 6,
+          "fpc": 0.3021,
+          "n_iter": 156,
+          "transitional_lt_065_count": 18880,
+          "transitional_lt_065_pct": 89.41,
+          "silhouette": 0.0699,
+          "dbi": 1.5803,
+          "chi": 4194.97
+        }
+      ],
+      "transitional_threshold_max_u": 0.65,
+      "transitional_k4_count": 15853,
+      "transitional_k4_pct": 75.07
+    },
+    "pca_2d": {
+      "explained_variance_ratio": [
+        0.4411,
+        0.2319
+      ],
+      "cumulative_variance": 0.673
+    },
+    "k4_comparison": {
+      "kmeans_k4": {
+        "silhouette": 0.2995,
+        "dbi": 1.0333,
+        "chi": 9990.05,
+        "cluster_counts": {
+          "0": 7015,
+          "1": 1599,
+          "2": 1062,
+          "3": 11441
+        },
+        "cluster_pcts": {
+          "0": 33.22,
+          "1": 7.57,
+          "2": 5.03,
+          "3": 54.18
+        },
+        "min_cluster_pct": 5.03,
+        "max_cluster_pct": 54.18,
+        "has_degenerate_cluster": false
+      },
+      "gmm_k4": {
+        "silhouette": 0.2778,
+        "dbi": 1.1892,
+        "chi": 7393.11,
+        "cluster_counts": {
+          "0": 1054,
+          "1": 14679,
+          "2": 4292,
+          "3": 1092
+        },
+        "cluster_pcts": {
+          "0": 4.99,
+          "1": 69.51,
+          "2": 20.32,
+          "3": 5.17
+        },
+        "min_cluster_pct": 4.99,
+        "max_cluster_pct": 69.51,
+        "has_degenerate_cluster": false
+      }
+    },
+    "primary_model": "kmeans_k4",
+    "primary_rationale": "H3 primary=kmeans_k4: KMeans k=4 (Silhouette=0.2995, DBI=1.0333, CHI=9990.05, sizes=5.03%..54.18%, degenerate=no) vs GMM k=4 (Silhouette=0.2778, DBI=1.1892, CHI=7393.11, sizes=4.99%..69.51%, degenerate=no).",
+    "typology_profiles": {
+      "High-Speed Metro": {
+        "cluster_id": 2,
+        "count": 1062,
+        "pct": 5.03,
+        "median_avg_d_mbps": 51.05,
+        "median_avg_u_mbps": 21.34,
+        "median_avg_lat_ms": 25.6,
+        "median_bts_density_per_km2": 0.4334,
+        "median_dist_nearest_bts_km": 1.61,
+        "median_population_total": 39338.0,
+        "pct_has_bts": 100.0,
+        "pct_urban": 82.11,
+        "underperforming_rate": 1.41
+      },
+      "Adequate Access (Unmapped-BTS / Semi-Urban)": {
+        "cluster_id": 3,
+        "count": 11441,
+        "pct": 54.18,
+        "median_avg_d_mbps": 49.01,
+        "median_avg_u_mbps": 20.55,
+        "median_avg_lat_ms": 29.94,
+        "median_bts_density_per_km2": 0.0,
+        "median_dist_nearest_bts_km": 35.74,
+        "median_population_total": 7342.0,
+        "pct_has_bts": 0.24,
+        "pct_urban": 38.6,
+        "underperforming_rate": 1.01
+      },
+      "High-Latency Rural / Transitional": {
+        "cluster_id": 0,
+        "count": 7015,
+        "pct": 33.22,
+        "median_avg_d_mbps": 25.73,
+        "median_avg_u_mbps": 9.75,
+        "median_avg_lat_ms": 40.86,
+        "median_bts_density_per_km2": 0.0,
+        "median_dist_nearest_bts_km": 78.75,
+        "median_population_total": 1720.0,
+        "pct_has_bts": 0.04,
+        "pct_urban": 3.69,
+        "underperforming_rate": 38.43
+      },
+      "Populated Blankspot / Critical Deficit": {
+        "cluster_id": 1,
+        "count": 1599,
+        "pct": 7.57,
+        "median_avg_d_mbps": 3.66,
+        "median_avg_u_mbps": 0.94,
+        "median_avg_lat_ms": 635.57,
+        "median_bts_density_per_km2": 0.0,
+        "median_dist_nearest_bts_km": 162.6,
+        "median_population_total": 743.0,
+        "pct_has_bts": 0.0,
+        "pct_urban": 2.0,
+        "underperforming_rate": 99.87
+      }
+    }
+  },
+  "kabkota": {
+    "n_total": 514,
+    "n_measured": 508,
+    "n_unmapped_small_kota": 6,
+    "unmapped_small_kota": [
+      {
+        "adm2_pcode": "ID1271",
+        "adm2_name": "Kota Sibolga",
+        "area_sqkm": 10.86130146,
+        "h3_cell_count": 0
+      },
+      {
+        "adm2_pcode": "ID1274",
+        "adm2_name": "Kota Tebing Tinggi",
+        "area_sqkm": 39.9309146,
+        "h3_cell_count": 0
+      },
+      {
+        "adm2_pcode": "ID1374",
+        "adm2_name": "Kota Padang Panjang",
+        "area_sqkm": 21.0920394,
+        "h3_cell_count": 0
+      },
+      {
+        "adm2_pcode": "ID3277",
+        "adm2_name": "Kota Cimahi",
+        "area_sqkm": 41.14510486,
+        "h3_cell_count": 0
+      },
+      {
+        "adm2_pcode": "ID3371",
+        "adm2_name": "Kota Magelang",
+        "area_sqkm": 17.8734787,
+        "h3_cell_count": 0
+      },
+      {
+        "adm2_pcode": "ID3576",
+        "adm2_name": "Kota Mojokerto",
+        "area_sqkm": 20.21015534,
+        "h3_cell_count": 0
+      }
+    ],
+    "scaling": {
+      "pipeline": "log1p_skew_gt_1 + robust_iqr_or_std_fallback + standardize_continuous (binary passthrough)",
+      "note": "Continuous features are log1p/robust-scaled then standardized (ddof=0 std=1.0); binary has_bts stays {0.0, 1.0}, matching H3 clust_* identically.",
+      "log1p_robust_meta": {
+        "log1p_columns": [
+          "avg_lat_ms",
+          "bts_density_per_km2",
+          "dist_nearest_bts_km",
+          "population_total"
+        ],
+        "binary_columns": [
+          "has_bts"
+        ],
+        "standardize_continuous": true,
+        "features": {
+          "avg_d_mbps": {
+            "log1p_applied": false,
+            "skew_before": -0.0969,
+            "skew_after": -0.0969,
+            "scaler_method": "robust_iqr",
+            "scaler_center": 44.09485,
+            "scaler_scale": 13.411134,
+            "standardized_post_robust": true,
+            "scaled_std": 1.0
+          },
+          "avg_u_mbps": {
+            "log1p_applied": false,
+            "skew_before": -1.0474,
+            "skew_after": -1.0474,
+            "scaler_method": "robust_iqr",
+            "scaler_center": 19.104537,
+            "scaler_scale": 4.844756,
+            "standardized_post_robust": true,
+            "scaled_std": 1.0
+          },
+          "avg_lat_ms": {
+            "log1p_applied": true,
+            "skew_before": 4.9254,
+            "skew_after": 2.0362,
+            "scaler_method": "robust_iqr",
+            "scaler_center": 3.515234,
+            "scaler_scale": 0.571851,
+            "standardized_post_robust": true,
+            "scaled_std": 1.0
+          },
+          "has_bts": {
+            "log1p_applied": false,
+            "skew_before": 0.428,
+            "skew_after": 0.428,
+            "scaler_method": "binary_passthrough",
+            "scaler_center": 0.0,
+            "scaler_scale": 1.0,
+            "standardized_post_robust": false,
+            "scaled_std": 0.488994
+          },
+          "bts_density_per_km2": {
+            "log1p_applied": true,
+            "skew_before": 10.3863,
+            "skew_after": 4.6647,
+            "scaler_method": "robust_iqr",
+            "scaler_center": 0.0,
+            "scaler_scale": 0.00623,
+            "standardized_post_robust": true,
+            "scaled_std": 1.0
+          },
+          "lte_plus_ratio": {
+            "log1p_applied": false,
+            "skew_before": 0.5363,
+            "skew_after": 0.5363,
+            "scaler_method": "robust_iqr",
+            "scaler_center": 0.0,
+            "scaler_scale": 0.991129,
+            "standardized_post_robust": true,
+            "scaled_std": 1.0
+          },
+          "dist_nearest_bts_km": {
+            "log1p_applied": true,
+            "skew_before": 1.7283,
+            "skew_after": -0.6343,
+            "scaler_method": "robust_iqr",
+            "scaler_center": 3.670598,
+            "scaler_scale": 1.986795,
+            "standardized_post_robust": true,
+            "scaled_std": 1.0
+          },
+          "population_total": {
+            "log1p_applied": true,
+            "skew_before": 3.5921,
+            "skew_after": 0.0649,
+            "scaler_method": "robust_iqr",
+            "scaler_center": 12.586322,
+            "scaler_scale": 1.436261,
+            "standardized_post_robust": true,
+            "scaled_std": 1.0
+          }
+        }
+      }
+    },
+    "kmeans_sweep": [
+      {
+        "k": 2,
+        "inertia": 2283.89,
+        "silhouette": 0.376,
+        "dbi": 1.105,
+        "chi": 308.75
+      },
+      {
+        "k": 3,
+        "inertia": 1809.79,
+        "silhouette": 0.3519,
+        "dbi": 1.057,
+        "chi": 260.58
+      },
+      {
+        "k": 4,
+        "inertia": 1355.8,
+        "silhouette": 0.3765,
+        "dbi": 0.9417,
+        "chi": 287.68
+      },
+      {
+        "k": 5,
+        "inertia": 1176.35,
+        "silhouette": 0.2865,
+        "dbi": 1.0984,
+        "chi": 267.37
+      },
+      {
+        "k": 6,
+        "inertia": 1044.89,
+        "silhouette": 0.2593,
+        "dbi": 1.1884,
+        "chi": 252.96
+      },
+      {
+        "k": 7,
+        "inertia": 949.68,
+        "silhouette": 0.2463,
+        "dbi": 1.2462,
+        "chi": 239.84
+      },
+      {
+        "k": 8,
+        "inertia": 890.9,
+        "silhouette": 0.234,
+        "dbi": 1.2671,
+        "chi": 223.42
+      }
+    ],
+    "gmm": {
+      "sweep": [
+        {
+          "k": 2,
+          "bic": 862.26,
+          "aic": 485.74,
+          "mean_entropy": 0.0,
+          "mean_max_posterior": 1.0,
+          "silhouette": 0.3659,
+          "dbi": 1.1428,
+          "chi": 281.15
+        },
+        {
+          "k": 3,
+          "bic": -1779.92,
+          "aic": -2346.8,
+          "mean_entropy": 0.0361,
+          "mean_max_posterior": 0.9848,
+          "silhouette": 0.2462,
+          "dbi": 1.4812,
+          "chi": 188.52
+        },
+        {
+          "k": 4,
+          "bic": -1279.88,
+          "aic": -2037.13,
+          "mean_entropy": 0.0055,
+          "mean_max_posterior": 0.9974,
+          "silhouette": 0.1259,
+          "dbi": 1.2724,
+          "chi": 149.16
+        },
+        {
+          "k": 5,
+          "bic": -1973.65,
+          "aic": -2921.28,
+          "mean_entropy": 0.0092,
+          "mean_max_posterior": 0.9965,
+          "silhouette": 0.1348,
+          "dbi": 1.5268,
+          "chi": 139.83
+        },
+        {
+          "k": 6,
+          "bic": -1725.63,
+          "aic": -2863.63,
+          "mean_entropy": 0.0475,
+          "mean_max_posterior": 0.9807,
+          "silhouette": 0.1287,
+          "dbi": 1.3652,
+          "chi": 145.44
+        },
+        {
+          "k": 7,
+          "bic": -1742.19,
+          "aic": -3070.56,
+          "mean_entropy": 0.1505,
+          "mean_max_posterior": 0.9441,
+          "silhouette": 0.1288,
+          "dbi": 1.5002,
+          "chi": 143.09
+        },
+        {
+          "k": 8,
+          "bic": -1984.58,
+          "aic": -3503.32,
+          "mean_entropy": 0.1578,
+          "mean_max_posterior": 0.9377,
+          "silhouette": 0.0982,
+          "dbi": 2.0613,
+          "chi": 131.68
+        }
+      ],
+      "bic_optimal_k": 8
+    },
+    "fcm": {
+      "m": 2.0,
+      "sweep": [
+        {
+          "k": 2,
+          "fpc": 0.7088,
+          "n_iter": 18,
+          "transitional_lt_065_count": 75,
+          "transitional_lt_065_pct": 14.76,
+          "silhouette": 0.3763,
+          "dbi": 1.1044,
+          "chi": 308.4
+        },
+        {
+          "k": 3,
+          "fpc": 0.5316,
+          "n_iter": 39,
+          "transitional_lt_065_count": 251,
+          "transitional_lt_065_pct": 49.41,
+          "silhouette": 0.2651,
+          "dbi": 1.2397,
+          "chi": 245.61
+        },
+        {
+          "k": 4,
+          "fpc": 0.4459,
+          "n_iter": 102,
+          "transitional_lt_065_count": 347,
+          "transitional_lt_065_pct": 68.31,
+          "silhouette": 0.2674,
+          "dbi": 1.305,
+          "chi": 227.24
+        },
+        {
+          "k": 5,
+          "fpc": 0.4203,
+          "n_iter": 95,
+          "transitional_lt_065_count": 367,
+          "transitional_lt_065_pct": 72.24,
+          "silhouette": 0.2461,
+          "dbi": 1.2572,
+          "chi": 249.83
+        },
+        {
+          "k": 6,
+          "fpc": 0.3524,
+          "n_iter": 112,
+          "transitional_lt_065_count": 417,
+          "transitional_lt_065_pct": 82.09,
+          "silhouette": 0.1919,
+          "dbi": 1.5373,
+          "chi": 217.46
+        }
+      ],
+      "transitional_threshold_max_u": 0.65,
+      "transitional_k4_count": 347,
+      "transitional_k4_pct": 68.31
+    },
+    "pca_2d": {
+      "explained_variance_ratio": [
+        0.5656,
+        0.1498
+      ],
+      "cumulative_variance": 0.7154
+    },
+    "k4_comparison": {
+      "kmeans_k4": {
+        "silhouette": 0.3765,
+        "dbi": 0.9417,
+        "chi": 287.68,
+        "cluster_counts": {
+          "0": 163,
+          "1": 57,
+          "2": 263,
+          "3": 25
+        },
+        "cluster_pcts": {
+          "0": 32.09,
+          "1": 11.22,
+          "2": 51.77,
+          "3": 4.92
+        },
+        "min_cluster_pct": 4.92,
+        "max_cluster_pct": 51.77,
+        "has_degenerate_cluster": false
+      },
+      "gmm_k4": {
+        "silhouette": 0.1259,
+        "dbi": 1.2724,
+        "chi": 149.16,
+        "cluster_counts": {
+          "0": 189,
+          "1": 295,
+          "2": 14,
+          "3": 10
+        },
+        "cluster_pcts": {
+          "0": 37.2,
+          "1": 58.07,
+          "2": 2.76,
+          "3": 1.97
+        },
+        "min_cluster_pct": 1.97,
+        "max_cluster_pct": 58.07,
+        "has_degenerate_cluster": false
+      }
+    },
+    "primary_model": "kmeans_k4",
+    "primary_rationale": "Kab/Kota primary=kmeans_k4: KMeans k=4 (Silhouette=0.3765, DBI=0.9417, CHI=287.68, sizes=4.92%..51.77%, degenerate=no) vs GMM k=4 (Silhouette=0.1259, DBI=1.2724, CHI=149.16, sizes=1.97%..58.07%, degenerate=no).",
+    "typology_profiles": {
+      "High-Speed Metro": {
+        "cluster_id": 3,
+        "count": 25,
+        "pct": 4.92,
+        "median_avg_d_mbps": 68.74,
+        "median_avg_u_mbps": 25.06,
+        "median_avg_lat_ms": 21.57,
+        "median_bts_density_per_km2": 6.298,
+        "median_dist_nearest_bts_km": 0.29,
+        "median_population_total": 1504914.0,
+        "pct_has_bts": 100.0,
+        "pct_urban": 100.0,
+        "underperforming_rate": 0.0
+      },
+      "Adequate Access (Unmapped-BTS / Semi-Urban)": {
+        "cluster_id": 0,
+        "count": 163,
+        "pct": 32.09,
+        "median_avg_d_mbps": 48.75,
+        "median_avg_u_mbps": 20.54,
+        "median_avg_lat_ms": 28.35,
+        "median_bts_density_per_km2": 0.0262,
+        "median_dist_nearest_bts_km": 9.08,
+        "median_population_total": 736452.0,
+        "pct_has_bts": 100.0,
+        "pct_urban": 66.87,
+        "underperforming_rate": 2.86
+      },
+      "High-Latency Rural / Transitional": {
+        "cluster_id": 2,
+        "count": 263,
+        "pct": 51.77,
+        "median_avg_d_mbps": 42.29,
+        "median_avg_u_mbps": 18.56,
+        "median_avg_lat_ms": 35.49,
+        "median_bts_density_per_km2": 0.0,
+        "median_dist_nearest_bts_km": 66.28,
+        "median_population_total": 261420.0,
+        "pct_has_bts": 4.18,
+        "pct_urban": 26.62,
+        "underperforming_rate": 12.5
+      },
+      "Populated Blankspot / Critical Deficit": {
+        "cluster_id": 1,
+        "count": 57,
+        "pct": 11.22,
+        "median_avg_d_mbps": 29.7,
+        "median_avg_u_mbps": 11.59,
+        "median_avg_lat_ms": 133.62,
+        "median_bts_density_per_km2": 0.0,
+        "median_dist_nearest_bts_km": 166.37,
+        "median_population_total": 111340.0,
+        "pct_has_bts": 3.51,
+        "pct_urban": 1.75,
+        "underperforming_rate": 73.47
+      }
+    }
+  }
+}

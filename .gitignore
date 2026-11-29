@@ -1,0 +1,16 @@
+# Large raw & intermediate data files (>50 MB / GitHub limit)
+raw_data/
+data/01_raw/
+data/02_refined/*.parquet
+data/03_produced/maps/dataset_kabkota_final.gpkg
+database/*.sqlite
+*.shp.zip
+
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+*$py.class
+.ipynb_checkpoints/
+.venv/
+venv/
+.env

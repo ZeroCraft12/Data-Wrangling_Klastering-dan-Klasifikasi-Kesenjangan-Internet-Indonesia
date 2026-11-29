@@ -1,0 +1,132 @@
+{
+  "sources": {
+    "ookla_land": {
+      "rows": 1175498,
+      "null_columns": {
+        "avg_lat_down_ms": {
+          "null_count": 22798,
+          "null_pct": 1.9394
+        },
+        "avg_lat_up_ms": {
+          "null_count": 12330,
+          "null_pct": 1.0489
+        }
+      },
+      "mechanism": "MNAR",
+      "note": "avg_lat_down_ms and avg_lat_up_ms are missing on single-phase/older clients; unmeasured populated cells in Step 2 are MNAR blankspots."
+    },
+    "ookla_clean": {
+      "rows": 1175414,
+      "null_columns": {
+        "avg_lat_down_ms": {
+          "null_count": 22786,
+          "null_pct": 1.9386
+        },
+        "avg_lat_up_ms": {
+          "null_count": 12321,
+          "null_pct": 1.0482
+        }
+      },
+      "mechanism": "MNAR"
+    },
+    "opencellid_clean": {
+      "rows": 64141,
+      "null_columns": {},
+      "mechanism": "Complete (0 nulls)",
+      "note": "unit=0, averageSignal=0, changeable=1 are upstream sentinel/deprecated fields."
+    },
+    "kontur_res8": {
+      "rows": 874919,
+      "null_columns": {},
+      "mechanism": "Complete (0 nulls)"
+    },
+    "bps_provinsi_38": {
+      "rows": 38,
+      "null_columns": {
+        "bps_desa_bts_urban_2021": {
+          "null_count": 4,
+          "null_pct": 10.5263
+        },
+        "bps_desa_bts_rural_2021": {
+          "null_count": 5,
+          "null_pct": 13.1579
+        },
+        "bps_desa_bts_2021": {
+          "null_count": 4,
+          "null_pct": 10.5263
+        },
+        "bps_pct_penduduk_internet_rural_2025": {
+          "null_count": 1,
+          "null_pct": 2.6316
+        },
+        "bps_pct_penduduk_ponsel_rural_2025": {
+          "null_count": 1,
+          "null_pct": 2.6316
+        },
+        "bps_pct_rt_internet_rural_2025": {
+          "null_count": 1,
+          "null_pct": 2.6316
+        },
+        "bps_pct_rt_ponsel_rural_2025": {
+          "null_count": 1,
+          "null_pct": 2.6316
+        },
+        "bps_pct_rt_komputer_rural_2025": {
+          "null_count": 1,
+          "null_pct": 2.6316
+        },
+        "bps_konsumsi_telko_rt_rural_2025": {
+          "null_count": 1,
+          "null_pct": 2.6316
+        },
+        "bps_pct_rt_pengeluaran_telko_rural_2025": {
+          "null_count": 1,
+          "null_pct": 2.6316
+        }
+      },
+      "papua_4dob_2021_bts_structural_nulls": 4,
+      "mechanism": "MAR (structural)",
+      "note": "4 Papua DOBs lack 2021 BTS data (split occurred in 2022) and ID31 DKI Jakarta has no rural area."
+    },
+    "bps_provinsi_34_codab": {
+      "rows": 34,
+      "null_columns": {
+        "bps_pct_penduduk_internet_rural_2025": {
+          "null_count": 1,
+          "null_pct": 2.9412
+        },
+        "bps_pct_penduduk_ponsel_rural_2025": {
+          "null_count": 1,
+          "null_pct": 2.9412
+        },
+        "bps_pct_rt_internet_rural_2025": {
+          "null_count": 1,
+          "null_pct": 2.9412
+        },
+        "bps_pct_rt_ponsel_rural_2025": {
+          "null_count": 1,
+          "null_pct": 2.9412
+        },
+        "bps_pct_rt_komputer_rural_2025": {
+          "null_count": 1,
+          "null_pct": 2.9412
+        },
+        "bps_konsumsi_telko_rt_rural_2025": {
+          "null_count": 1,
+          "null_pct": 2.9412
+        },
+        "bps_pct_rt_pengeluaran_telko_rural_2025": {
+          "null_count": 1,
+          "null_pct": 2.9412
+        },
+        "bps_desa_bts_rural_2021": {
+          "null_count": 1,
+          "null_pct": 2.9412
+        }
+      },
+      "dki_jakarta_rural_structural_nulls": 8,
+      "modeling_total_cols_null_count": 0,
+      "mechanism": "MAR (structural rural-only on ID31; 0 nulls on all total/province-wide columns)"
+    }
+  }
+}

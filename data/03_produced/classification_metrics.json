@@ -1,0 +1,5217 @@
+{
+  "dataset": {
+    "measured_rows": 21117,
+    "measured_pos": 4423,
+    "measured_pos_rate": 0.2095,
+    "full_rows": 47888,
+    "mnar_rows": 26768,
+    "n_features": 26,
+    "n_provinces": 34,
+    "predictor_columns": [
+      "has_bts",
+      "bts_count",
+      "bts_density_per_km2",
+      "bts_per_1k_pop",
+      "dist_nearest_bts_km",
+      "lte_count",
+      "nr_5g_count",
+      "legacy_2g3g_count",
+      "lte_plus_ratio",
+      "operator_diversity",
+      "population_total",
+      "pop_density_per_km2",
+      "h3_area_km2",
+      "center_lat",
+      "center_lon",
+      "is_jawa",
+      "is_kota",
+      "bps_pct_desa_4g5g_2025",
+      "bps_pct_desa_nosignal_2025",
+      "bps_pct_penduduk_internet_2025",
+      "bps_pct_rt_internet_2025",
+      "bps_pct_penduduk_ponsel_2025",
+      "bps_pct_rt_komputer_2025",
+      "bps_konsumsi_telko_rt_2025",
+      "bps_sdg_441b_tik_2025",
+      "bps_desa_bts_2021"
+    ]
+  },
+  "primary_cv": {
+    "cv_scheme": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)",
+    "folds": [
+      {
+        "fold": 0,
+        "n_val": 3840,
+        "n_provinces_val": 7,
+        "val_pos_rate": 0.2247
+      },
+      {
+        "fold": 1,
+        "n_val": 4549,
+        "n_provinces_val": 8,
+        "val_pos_rate": 0.202
+      },
+      {
+        "fold": 2,
+        "n_val": 4047,
+        "n_provinces_val": 7,
+        "val_pos_rate": 0.2098
+      },
+      {
+        "fold": 3,
+        "n_val": 4268,
+        "n_provinces_val": 6,
+        "val_pos_rate": 0.1961
+      },
+      {
+        "fold": 4,
+        "n_val": 4413,
+        "n_provinces_val": 6,
+        "val_pos_rate": 0.2164
+      }
+    ],
+    "models": {
+      "dummy_majority": {
+        "label": "Dummy (Most Frequent)",
+        "oof_metrics": {
+          "n_cells": 21117,
+          "n_pos": 4423,
+          "pos_rate": 0.2095,
+          "f1_pos": 0.0,
+          "f1_macro": 0.4415,
+          "pr_auc": 0.2027,
+          "roc_auc": 0.4829,
+          "precision_pos": 0.0,
+          "recall_pos": 0.0,
+          "accuracy": 0.7905,
+          "fpr": 0.0,
+          "brier_score": 0.165637,
+          "ece_10bin": 0.000106,
+          "mean_pred_prob": 0.209558,
+          "confusion_matrix": {
+            "tn": 16694,
+            "fp": 0,
+            "fn": 4423,
+            "tp": 0
+          }
+        },
+        "fold_mean_std": {
+          "f1_pos": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "f1_macro": {
+            "mean": 0.4414,
+            "std": 0.0035
+          },
+          "pr_auc": {
+            "mean": 0.2098,
+            "std": 0.0113
+          },
+          "roc_auc": {
+            "mean": 0.5,
+            "std": 0.0
+          },
+          "precision_pos": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "recall_pos": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "accuracy": {
+            "mean": 0.7902,
+            "std": 0.0113
+          },
+          "brier_score": {
+            "mean": 0.1658,
+            "std": 0.0066
+          },
+          "ece_10bin": {
+            "mean": 0.0108,
+            "std": 0.0073
+          }
+        },
+        "tuned_thresholds": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "median_threshold": 0.5,
+        "timing_sec": {
+          "wall_clock_cv": 0.12,
+          "fit_sum": 0.09,
+          "predict_sum": 0.0
+        },
+        "per_fold": [
+          {
+            "n_cells": 3840,
+            "n_pos": 863,
+            "pos_rate": 0.2247,
+            "f1_pos": 0.0,
+            "f1_macro": 0.4367,
+            "pr_auc": 0.2247,
+            "roc_auc": 0.5,
+            "precision_pos": 0.0,
+            "recall_pos": 0.0,
+            "accuracy": 0.7753,
+            "fpr": 0.0,
+            "brier_score": 0.174581,
+            "ece_10bin": 0.018685,
+            "mean_pred_prob": 0.206054,
+            "confusion_matrix": {
+              "tn": 2977,
+              "fp": 0,
+              "fn": 863,
+              "tp": 0
+            },
+            "fold": 0,
+            "threshold": 0.5
+          },
+          {
+            "n_cells": 4549,
+            "n_pos": 919,
+            "pos_rate": 0.202,
+            "f1_pos": 0.0,
+            "f1_macro": 0.4438,
+            "pr_auc": 0.202,
+            "roc_auc": 0.5,
+            "precision_pos": 0.0,
+            "recall_pos": 0.0,
+            "accuracy": 0.798,
+            "fpr": 0.0,
+            "brier_score": 0.161299,
+            "ece_10bin": 0.00947,
+            "mean_pred_prob": 0.211492,
+            "confusion_matrix": {
+              "tn": 3630,
+              "fp": 0,
+              "fn": 919,
+              "tp": 0
+            },
+            "fold": 1,
+            "threshold": 0.5
+          },
+          {
+            "n_cells": 4047,
+            "n_pos": 849,
+            "pos_rate": 0.2098,
+            "f1_pos": 0.0,
+            "f1_macro": 0.4414,
+            "pr_auc": 0.2098,
+            "roc_auc": 0.5,
+            "precision_pos": 0.0,
+            "recall_pos": 0.0,
+            "accuracy": 0.7902,
+            "fpr": 0.0,
+            "brier_score": 0.165775,
+            "ece_10bin": 0.000412,
+            "mean_pred_prob": 0.209373,
+            "confusion_matrix": {
+              "tn": 3198,
+              "fp": 0,
+              "fn": 849,
+              "tp": 0
+            },
+            "fold": 2,
+            "threshold": 0.5
+          },
+          {
+            "n_cells": 4268,
+            "n_pos": 837,
+            "pos_rate": 0.1961,
+            "f1_pos": 0.0,
+            "f1_macro": 0.4456,
+            "pr_auc": 0.1961,
+            "roc_auc": 0.5,
+            "precision_pos": 0.0,
+            "recall_pos": 0.0,
+            "accuracy": 0.8039,
+            "fpr": 0.0,
+            "brier_score": 0.157931,
+            "ece_10bin": 0.016721,
+            "mean_pred_prob": 0.212832,
+            "confusion_matrix": {
+              "tn": 3431,
+              "fp": 0,
+              "fn": 837,
+              "tp": 0
+            },
+            "fold": 3,
+            "threshold": 0.5
+          },
+          {
+            "n_cells": 4413,
+            "n_pos": 955,
+            "pos_rate": 0.2164,
+            "f1_pos": 0.0,
+            "f1_macro": 0.4393,
+            "pr_auc": 0.2164,
+            "roc_auc": 0.5,
+            "precision_pos": 0.0,
+            "recall_pos": 0.0,
+            "accuracy": 0.7836,
+            "fpr": 0.0,
+            "brier_score": 0.169652,
+            "ece_10bin": 0.008791,
+            "mean_pred_prob": 0.207615,
+            "confusion_matrix": {
+              "tn": 3458,
+              "fp": 0,
+              "fn": 955,
+              "tp": 0
+            },
+            "fold": 4,
+            "threshold": 0.5
+          }
+        ],
+        "calibration_raw": {
+          "brier_score": 0.165637,
+          "ece_10bin": 0.000106,
+          "mean_pred_prob": 0.209558,
+          "reliability_curve": [
+            {
+              "bin_lower": 0.0,
+              "bin_upper": 0.1,
+              "n": 0,
+              "mean_pred": null,
+              "frac_pos": null
+            },
+            {
+              "bin_lower": 0.1,
+              "bin_upper": 0.2,
+              "n": 0,
+              "mean_pred": null,
+              "frac_pos": null
+            },
+            {
+              "bin_lower": 0.2,
+              "bin_upper": 0.3,
+              "n": 21117,
+              "mean_pred": 0.209558,
+              "frac_pos": 0.209452
+            },
+            {
+              "bin_lower": 0.3,
+              "bin_upper": 0.4,
+              "n": 0,
+              "mean_pred": null,
+              "frac_pos": null
+            },
+            {
+              "bin_lower": 0.4,
+              "bin_upper": 0.5,
+              "n": 0,
+              "mean_pred": null,
+              "frac_pos": null
+            },
+            {
+              "bin_lower": 0.5,
+              "bin_upper": 0.6,
+              "n": 0,
+              "mean_pred": null,
+              "frac_pos": null
+            },
+            {
+              "bin_lower": 0.6,
+              "bin_upper": 0.7,
+              "n": 0,
+              "mean_pred": null,
+              "frac_pos": null
+            },
+            {
+              "bin_lower": 0.7,
+              "bin_upper": 0.8,
+              "n": 0,
+              "mean_pred": null,
+              "frac_pos": null
+            },
+            {
+              "bin_lower": 0.8,
+              "bin_upper": 0.9,
+              "n": 0,
+              "mean_pred": null,
+              "frac_pos": null
+            },
+            {
+              "bin_lower": 0.9,
+              "bin_upper": 1.0,
+              "n": 0,
+              "mean_pred": null,
+              "frac_pos": null
+            }
+          ]
+        },
+        "calibration_calibrated": {
+          "brier_score": 0.165637,
+          "ece_10bin": 0.000106,
+          "mean_pred_prob": 0.209558,
+          "reliability_curve": [
+            {
+              "bin_lower": 0.0,
+              "bin_upper": 0.1,
+              "n": 0,
+              "mean_pred": null,
+              "frac_pos": null
+            },
+            {
+              "bin_lower": 0.1,
+              "bin_upper": 0.2,
+              "n": 0,
+              "mean_pred": null,
+              "frac_pos": null
+            },
+            {
+              "bin_lower": 0.2,
+              "bin_upper": 0.3,
+              "n": 21117,
+              "mean_pred": 0.209558,
+              "frac_pos": 0.209452
+            },
+            {
+              "bin_lower": 0.3,
+              "bin_upper": 0.4,
+              "n": 0,
+              "mean_pred": null,
+              "frac_pos": null
+            },
+            {
+              "bin_lower": 0.4,
+              "bin_upper": 0.5,
+              "n": 0,
+              "mean_pred": null,
+              "frac_pos": null
+            },
+            {
+              "bin_lower": 0.5,
+              "bin_upper": 0.6,
+              "n": 0,
+              "mean_pred": null,
+              "frac_pos": null
+            },
+            {
+              "bin_lower": 0.6,
+              "bin_upper": 0.7,
+              "n": 0,
+              "mean_pred": null,
+              "frac_pos": null
+            },
+            {
+              "bin_lower": 0.7,
+              "bin_upper": 0.8,
+              "n": 0,
+              "mean_pred": null,
+              "frac_pos": null
+            },
+            {
+              "bin_lower": 0.8,
+              "bin_upper": 0.9,
+              "n": 0,
+              "mean_pred": null,
+              "frac_pos": null
+            },
+            {
+              "bin_lower": 0.9,
+              "bin_upper": 1.0,
+              "n": 0,
+              "mean_pred": null,
+              "frac_pos": null
+            }
+          ]
+        },
+        "bootstrap_95ci": {
+          "method": "province_cluster_bootstrap",
+          "n_clusters": 34,
+          "n_boot": 1000,
+          "pr_auc_ci95": [
+            0.1542,
+            0.2669
+          ],
+          "roc_auc_ci95": [
+            0.3693,
+            0.605
+          ],
+          "f1_pos_ci95": [
+            0.0,
+            0.0
+          ],
+          "f1_macro_ci95": [
+            0.4201,
+            0.4589
+          ],
+          "brier_score_ci95": [
+            0.1321,
+            0.2043
+          ]
+        },
+        "bootstrap_95ci_cell_iid": {
+          "method": "cell_iid_bootstrap",
+          "n_boot": 1000,
+          "pr_auc_ci95": [
+            0.1966,
+            0.2094
+          ],
+          "roc_auc_ci95": [
+            0.4739,
+            0.4923
+          ],
+          "f1_pos_ci95": [
+            0.0,
+            0.0
+          ],
+          "f1_macro_ci95": [
+            0.4398,
+            0.4432
+          ],
+          "brier_score_ci95": [
+            0.1625,
+            0.1689
+          ]
+        },
+        "slice_error_analysis": {
+          "by_pulau": {
+            "Bali & Nusa Tenggara": {
+              "n_cells": 1448,
+              "n_pos": 373,
+              "pos_rate": 0.2576,
+              "f1_pos": 0.0,
+              "f1_macro": 0.4261,
+              "pr_auc": 0.3004,
+              "roc_auc": 0.5959,
+              "precision_pos": 0.0,
+              "recall_pos": 0.0,
+              "accuracy": 0.7424,
+              "fpr": 0.0,
+              "brier_score": 0.192842,
+              "ece_10bin": 0.045748,
+              "mean_pred_prob": 0.211849,
+              "confusion_matrix": {
+                "tn": 1075,
+                "fp": 0,
+                "fn": 373,
+                "tp": 0
+              }
+            },
+            "Jawa": {
+              "n_cells": 3898,
+              "n_pos": 90,
+              "pos_rate": 0.0231,
+              "f1_pos": 0.0,
+              "f1_macro": 0.4942,
+              "pr_auc": 0.0256,
+              "roc_auc": 0.5489,
+              "precision_pos": 0.0,
+              "recall_pos": 0.0,
+              "accuracy": 0.9769,
+              "fpr": 0.0,
+              "brier_score": 0.056904,
+              "ece_10bin": 0.185359,
+              "mean_pred_prob": 0.208448,
+              "confusion_matrix": {
+                "tn": 3808,
+                "fp": 0,
+                "fn": 90,
+                "tp": 0
+              }
+            },
+            "Kalimantan": {
+              "n_cells": 4251,
+              "n_pos": 1217,
+              "pos_rate": 0.2863,
+              "f1_pos": 0.0,
+              "f1_macro": 0.4165,
+              "pr_auc": 0.2652,
+              "roc_auc": 0.4487,
+              "precision_pos": 0.0,
+              "recall_pos": 0.0,
+              "accuracy": 0.7137,
+              "fpr": 0.0,
+              "brier_score": 0.210252,
+              "ece_10bin": 0.076111,
+              "mean_pred_prob": 0.210174,
+              "confusion_matrix": {
+                "tn": 3034,
+                "fp": 0,
+                "fn": 1217,
+                "tp": 0
+              }
+            },
+            "Maluku & Papua": {
+              "n_cells": 1888,
+              "n_pos": 1240,
+              "pos_rate": 0.6568,
+              "f1_pos": 0.0,
+              "f1_macro": 0.2555,
+              "pr_auc": 0.6154,
+              "roc_auc": 0.409,
+              "precision_pos": 0.0,
+              "recall_pos": 0.0,
+              "accuracy": 0.3432,
+              "fpr": 0.0,
+              "brier_score": 0.427222,
+              "ece_10bin": 0.448881,
+              "mean_pred_prob": 0.207899,
+              "confusion_matrix": {
+                "tn": 648,
+                "fp": 0,
+                "fn": 1240,
+                "tp": 0
+              }
+            },
+            "Sulawesi": {
+              "n_cells": 2713,
+              "n_pos": 526,
+              "pos_rate": 0.1939,
+              "f1_pos": 0.0,
+              "f1_macro": 0.4463,
+              "pr_auc": 0.1905,
+              "roc_auc": 0.4489,
+              "precision_pos": 0.0,
+              "recall_pos": 0.0,
+              "accuracy": 0.8061,
+              "fpr": 0.0,
+              "brier_score": 0.156678,
+              "ece_10bin": 0.017169,
+              "mean_pred_prob": 0.21105,
+              "confusion_matrix": {
+                "tn": 2187,
+                "fp": 0,
+                "fn": 526,
+                "tp": 0
+              }
+            },
+            "Sumatera": {
+              "n_cells": 6919,
+              "n_pos": 977,
+              "pos_rate": 0.1412,
+              "f1_pos": 0.0,
+              "f1_macro": 0.462,
+              "pr_auc": 0.1386,
+              "roc_auc": 0.4802,
+              "precision_pos": 0.0,
+              "recall_pos": 0.0,
+              "accuracy": 0.8588,
+              "fpr": 0.0,
+              "brier_score": 0.125923,
+              "ece_10bin": 0.067987,
+              "mean_pred_prob": 0.209192,
+              "confusion_matrix": {
+                "tn": 5942,
+                "fp": 0,
+                "fn": 977,
+                "tp": 0
+              }
+            }
+          },
+          "by_is_urban": {
+            "urban": {
+              "n_cells": 5579,
+              "n_pos": 117,
+              "pos_rate": 0.021,
+              "f1_pos": 0.0,
+              "f1_macro": 0.4947,
+              "pr_auc": 0.019,
+              "roc_auc": 0.4319,
+              "precision_pos": 0.0,
+              "recall_pos": 0.0,
+              "accuracy": 0.979,
+              "fpr": 0.0,
+              "brier_score": 0.055881,
+              "ece_10bin": 0.187941,
+              "mean_pred_prob": 0.208913,
+              "confusion_matrix": {
+                "tn": 5462,
+                "fp": 0,
+                "fn": 117,
+                "tp": 0
+              }
+            },
+            "rural": {
+              "n_cells": 15538,
+              "n_pos": 4306,
+              "pos_rate": 0.2771,
+              "f1_pos": 0.0,
+              "f1_macro": 0.4196,
+              "pr_auc": 0.2533,
+              "roc_auc": 0.4466,
+              "precision_pos": 0.0,
+              "recall_pos": 0.0,
+              "accuracy": 0.7229,
+              "fpr": 0.0,
+              "brier_score": 0.205045,
+              "ece_10bin": 0.067338,
+              "mean_pred_prob": 0.209789,
+              "confusion_matrix": {
+                "tn": 11232,
+                "fp": 0,
+                "fn": 4306,
+                "tp": 0
+              }
+            }
+          }
+        }
+      },
+      "logreg_balanced": {
+        "label": "Logistic Regression",
+        "oof_metrics": {
+          "n_cells": 21117,
+          "n_pos": 4423,
+          "pos_rate": 0.2095,
+          "f1_pos": 0.5862,
+          "f1_macro": 0.7257,
+          "pr_auc": 0.6177,
+          "roc_auc": 0.8549,
+          "precision_pos": 0.5108,
+          "recall_pos": 0.6875,
+          "accuracy": 0.7967,
+          "fpr": 0.1744,
+          "brier_score": 0.117264,
+          "ece_10bin": 0.027775,
+          "mean_pred_prob": 0.203403,
+          "confusion_matrix": {
+            "tn": 13782,
+            "fp": 2912,
+            "fn": 1382,
+            "tp": 3041
+          }
+        },
+        "fold_mean_std": {
+          "f1_pos": {
+            "mean": 0.5836,
+            "std": 0.1029
+          },
+          "f1_macro": {
+            "mean": 0.7241,
+            "std": 0.0654
+          },
+          "pr_auc": {
+            "mean": 0.6099,
+            "std": 0.1419
+          },
+          "roc_auc": {
+            "mean": 0.8574,
+            "std": 0.0648
+          },
+          "precision_pos": {
+            "mean": 0.529,
+            "std": 0.1152
+          },
+          "recall_pos": {
+            "mean": 0.6821,
+            "std": 0.1743
+          },
+          "accuracy": {
+            "mean": 0.7979,
+            "std": 0.0556
+          },
+          "brier_score": {
+            "mean": 0.1172,
+            "std": 0.0176
+          },
+          "ece_10bin": {
+            "mean": 0.0514,
+            "std": 0.0192
+          }
+        },
+        "tuned_thresholds": [
+          0.29,
+          0.25,
+          0.23,
+          0.29,
+          0.24
+        ],
+        "median_threshold": 0.25,
+        "timing_sec": {
+          "wall_clock_cv": 11.86,
+          "fit_sum": 11.81,
+          "predict_sum": 0.02
+        },
+        "per_fold": [
+          {
+            "n_cells": 3840,
+            "n_pos": 863,
+            "pos_rate": 0.2247,
+            "f1_pos": 0.6958,
+            "f1_macro": 0.802,
+            "pr_auc": 0.7764,
+            "roc_auc": 0.9218,
+            "precision_pos": 0.6746,
+            "recall_pos": 0.7184,
+            "accuracy": 0.8589,
+            "fpr": 0.1004,
+            "brier_score": 0.094795,
+            "ece_10bin": 0.043931,
+            "mean_pred_prob": 0.231463,
+            "confusion_matrix": {
+              "tn": 2678,
+              "fp": 299,
+              "fn": 243,
+              "tp": 620
+            },
+            "fold": 0,
+            "threshold": 0.29
+          },
+          {
+            "n_cells": 4549,
+            "n_pos": 919,
+            "pos_rate": 0.202,
+            "f1_pos": 0.5809,
+            "f1_macro": 0.6932,
+            "pr_auc": 0.6393,
+            "roc_auc": 0.8869,
+            "precision_pos": 0.4262,
+            "recall_pos": 0.9119,
+            "accuracy": 0.7342,
+            "fpr": 0.3107,
+            "brier_score": 0.1104,
+            "ece_10bin": 0.07578,
+            "mean_pred_prob": 0.251446,
+            "confusion_matrix": {
+              "tn": 2502,
+              "fp": 1128,
+              "fn": 81,
+              "tp": 838
+            },
+            "fold": 1,
+            "threshold": 0.25
+          },
+          {
+            "n_cells": 4047,
+            "n_pos": 849,
+            "pos_rate": 0.2098,
+            "f1_pos": 0.5143,
+            "f1_macro": 0.6742,
+            "pr_auc": 0.4838,
+            "roc_auc": 0.7944,
+            "precision_pos": 0.4373,
+            "recall_pos": 0.6243,
+            "accuracy": 0.7527,
+            "fpr": 0.2133,
+            "brier_score": 0.136928,
+            "ece_10bin": 0.035023,
+            "mean_pred_prob": 0.192444,
+            "confusion_matrix": {
+              "tn": 2516,
+              "fp": 682,
+              "fn": 319,
+              "tp": 530
+            },
+            "fold": 2,
+            "threshold": 0.23
+          },
+          {
+            "n_cells": 4268,
+            "n_pos": 837,
+            "pos_rate": 0.1961,
+            "f1_pos": 0.4536,
+            "f1_macro": 0.664,
+            "pr_auc": 0.4454,
+            "roc_auc": 0.7814,
+            "precision_pos": 0.4769,
+            "recall_pos": 0.4325,
+            "accuracy": 0.7957,
+            "fpr": 0.1157,
+            "brier_score": 0.133345,
+            "ece_10bin": 0.03448,
+            "mean_pred_prob": 0.173566,
+            "confusion_matrix": {
+              "tn": 3034,
+              "fp": 397,
+              "fn": 475,
+              "tp": 362
+            },
+            "fold": 3,
+            "threshold": 0.29
+          },
+          {
+            "n_cells": 4413,
+            "n_pos": 955,
+            "pos_rate": 0.2164,
+            "f1_pos": 0.6735,
+            "f1_macro": 0.7873,
+            "pr_auc": 0.7045,
+            "roc_auc": 0.9023,
+            "precision_pos": 0.6299,
+            "recall_pos": 0.7236,
+            "accuracy": 0.8482,
+            "fpr": 0.1174,
+            "brier_score": 0.110307,
+            "ece_10bin": 0.067964,
+            "mean_pred_prob": 0.16837,
+            "confusion_matrix": {
+              "tn": 3052,
+              "fp": 406,
+              "fn": 264,
+              "tp": 691
+            },
+            "fold": 4,
+            "threshold": 0.24
+          }
+        ],
+        "calibration_raw": {
+          "brier_score": 0.148335,
+          "ece_10bin": 0.160846,
+          "mean_pred_prob": 0.370299,
+          "reliability_curve": [
+            {
+              "bin_lower": 0.0,
+              "bin_upper": 0.1,
+              "n": 5354,
+              "mean_pred": 0.041881,
+              "frac_pos": 0.008965
+            },
+            {
+              "bin_lower": 0.1,
+              "bin_upper": 0.2,
+              "n": 2780,
+              "mean_pred": 0.147269,
+              "frac_pos": 0.044604
+            },
+            {
+              "bin_lower": 0.2,
+              "bin_upper": 0.3,
+              "n": 2381,
+              "mean_pred": 0.24815,
+              "frac_pos": 0.088198
+            },
+            {
+              "bin_lower": 0.3,
+              "bin_upper": 0.4,
+              "n": 2065,
+              "mean_pred": 0.349,
+              "frac_pos": 0.162712
+            },
+            {
+              "bin_lower": 0.4,
+              "bin_upper": 0.5,
+              "n": 1729,
+              "mean_pred": 0.449425,
+              "frac_pos": 0.210526
+            },
+            {
+              "bin_lower": 0.5,
+              "bin_upper": 0.6,
+              "n": 1461,
+              "mean_pred": 0.548121,
+              "frac_pos": 0.282683
+            },
+            {
+              "bin_lower": 0.6,
+              "bin_upper": 0.7,
+              "n": 1400,
+              "mean_pred": 0.64852,
+              "frac_pos": 0.362143
+            },
+            {
+              "bin_lower": 0.7,
+              "bin_upper": 0.8,
+              "n": 1238,
+              "mean_pred": 0.749533,
+              "frac_pos": 0.433764
+            },
+            {
+              "bin_lower": 0.8,
+              "bin_upper": 0.9,
+              "n": 1240,
+              "mean_pred": 0.850829,
+              "frac_pos": 0.610484
+            },
+            {
+              "bin_lower": 0.9,
+              "bin_upper": 1.0,
+              "n": 1469,
+              "mean_pred": 0.956901,
+              "frac_pos": 0.767189
+            }
+          ]
+        },
+        "calibration_calibrated": {
+          "brier_score": 0.117264,
+          "ece_10bin": 0.027775,
+          "mean_pred_prob": 0.203403,
+          "reliability_curve": [
+            {
+              "bin_lower": 0.0,
+              "bin_upper": 0.1,
+              "n": 8626,
+              "mean_pred": 0.046833,
+              "frac_pos": 0.02678
+            },
+            {
+              "bin_lower": 0.1,
+              "bin_upper": 0.2,
+              "n": 4842,
+              "mean_pred": 0.145932,
+              "frac_pos": 0.144775
+            },
+            {
+              "bin_lower": 0.2,
+              "bin_upper": 0.3,
+              "n": 2786,
+              "mean_pred": 0.245039,
+              "frac_pos": 0.278536
+            },
+            {
+              "bin_lower": 0.3,
+              "bin_upper": 0.4,
+              "n": 1658,
+              "mean_pred": 0.346946,
+              "frac_pos": 0.381182
+            },
+            {
+              "bin_lower": 0.4,
+              "bin_upper": 0.5,
+              "n": 1167,
+              "mean_pred": 0.448106,
+              "frac_pos": 0.515853
+            },
+            {
+              "bin_lower": 0.5,
+              "bin_upper": 0.6,
+              "n": 752,
+              "mean_pred": 0.54553,
+              "frac_pos": 0.671543
+            },
+            {
+              "bin_lower": 0.6,
+              "bin_upper": 0.7,
+              "n": 497,
+              "mean_pred": 0.643404,
+              "frac_pos": 0.710262
+            },
+            {
+              "bin_lower": 0.7,
+              "bin_upper": 0.8,
+              "n": 274,
+              "mean_pred": 0.743952,
+              "frac_pos": 0.711679
+            },
+            {
+              "bin_lower": 0.8,
+              "bin_upper": 0.9,
+              "n": 182,
+              "mean_pred": 0.854764,
+              "frac_pos": 0.752747
+            },
+            {
+              "bin_lower": 0.9,
+              "bin_upper": 1.0,
+              "n": 333,
+              "mean_pred": 0.944159,
+              "frac_pos": 0.873874
+            }
+          ]
+        },
+        "bootstrap_95ci": {
+          "method": "province_cluster_bootstrap",
+          "n_clusters": 34,
+          "n_boot": 1000,
+          "pr_auc_ci95": [
+            0.4925,
+            0.7166
+          ],
+          "roc_auc_ci95": [
+            0.8154,
+            0.8889
+          ],
+          "f1_pos_ci95": [
+            0.5049,
+            0.6659
+          ],
+          "f1_macro_ci95": [
+            0.6842,
+            0.7679
+          ],
+          "brier_score_ci95": [
+            0.0926,
+            0.1422
+          ]
+        },
+        "bootstrap_95ci_cell_iid": {
+          "method": "cell_iid_bootstrap",
+          "n_boot": 1000,
+          "pr_auc_ci95": [
+            0.6028,
+            0.6327
+          ],
+          "roc_auc_ci95": [
+            0.8491,
+            0.8603
+          ],
+          "f1_pos_ci95": [
+            0.5756,
+            0.5981
+          ],
+          "f1_macro_ci95": [
+            0.7191,
+            0.7328
+          ],
+          "brier_score_ci95": [
+            0.1145,
+            0.1201
+          ]
+        },
+        "slice_error_analysis": {
+          "by_pulau": {
+            "Bali & Nusa Tenggara": {
+              "n_cells": 1448,
+              "n_pos": 373,
+              "pos_rate": 0.2576,
+              "f1_pos": 0.5211,
+              "f1_macro": 0.6861,
+              "pr_auc": 0.5455,
+              "roc_auc": 0.8073,
+              "precision_pos": 0.5701,
+              "recall_pos": 0.4799,
+              "accuracy": 0.7728,
+              "fpr": 0.1256,
+              "brier_score": 0.158582,
+              "ece_10bin": 0.079919,
+              "mean_pred_prob": 0.184393,
+              "confusion_matrix": {
+                "tn": 940,
+                "fp": 135,
+                "fn": 194,
+                "tp": 179
+              }
+            },
+            "Jawa": {
+              "n_cells": 3898,
+              "n_pos": 90,
+              "pos_rate": 0.0231,
+              "f1_pos": 0.2482,
+              "f1_macro": 0.6174,
+              "pr_auc": 0.2303,
+              "roc_auc": 0.8976,
+              "precision_pos": 0.3617,
+              "recall_pos": 0.1889,
+              "accuracy": 0.9736,
+              "fpr": 0.0079,
+              "brier_score": 0.020356,
+              "ece_10bin": 0.023018,
+              "mean_pred_prob": 0.044722,
+              "confusion_matrix": {
+                "tn": 3778,
+                "fp": 30,
+                "fn": 73,
+                "tp": 17
+              }
+            },
+            "Kalimantan": {
+              "n_cells": 4251,
+              "n_pos": 1217,
+              "pos_rate": 0.2863,
+              "f1_pos": 0.5599,
+              "f1_macro": 0.6309,
+              "pr_auc": 0.5317,
+              "roc_auc": 0.7633,
+              "precision_pos": 0.4337,
+              "recall_pos": 0.7896,
+              "accuracy": 0.6446,
+              "fpr": 0.4136,
+              "brier_score": 0.169535,
+              "ece_10bin": 0.024468,
+              "mean_pred_prob": 0.277147,
+              "confusion_matrix": {
+                "tn": 1779,
+                "fp": 1255,
+                "fn": 256,
+                "tp": 961
+              }
+            },
+            "Maluku & Papua": {
+              "n_cells": 1888,
+              "n_pos": 1240,
+              "pos_rate": 0.6568,
+              "f1_pos": 0.8165,
+              "f1_macro": 0.587,
+              "pr_auc": 0.8291,
+              "roc_auc": 0.745,
+              "precision_pos": 0.7065,
+              "recall_pos": 0.9669,
+              "accuracy": 0.7145,
+              "fpr": 0.7685,
+              "brier_score": 0.193932,
+              "ece_10bin": 0.104931,
+              "mean_pred_prob": 0.598849,
+              "confusion_matrix": {
+                "tn": 150,
+                "fp": 498,
+                "fn": 41,
+                "tp": 1199
+              }
+            },
+            "Sulawesi": {
+              "n_cells": 2713,
+              "n_pos": 526,
+              "pos_rate": 0.1939,
+              "f1_pos": 0.514,
+              "f1_macro": 0.6786,
+              "pr_auc": 0.4653,
+              "roc_auc": 0.7839,
+              "precision_pos": 0.4266,
+              "recall_pos": 0.6464,
+              "accuracy": 0.763,
+              "fpr": 0.209,
+              "brier_score": 0.130385,
+              "ece_10bin": 0.044755,
+              "mean_pred_prob": 0.21147,
+              "confusion_matrix": {
+                "tn": 1730,
+                "fp": 457,
+                "fn": 186,
+                "tp": 340
+              }
+            },
+            "Sumatera": {
+              "n_cells": 6919,
+              "n_pos": 977,
+              "pos_rate": 0.1412,
+              "f1_pos": 0.3712,
+              "f1_macro": 0.6368,
+              "pr_auc": 0.3682,
+              "roc_auc": 0.7831,
+              "precision_pos": 0.3912,
+              "recall_pos": 0.3531,
+              "accuracy": 0.831,
+              "fpr": 0.0904,
+              "brier_score": 0.105033,
+              "ece_10bin": 0.020287,
+              "mean_pred_prob": 0.140401,
+              "confusion_matrix": {
+                "tn": 5405,
+                "fp": 537,
+                "fn": 632,
+                "tp": 345
+              }
+            }
+          },
+          "by_is_urban": {
+            "urban": {
+              "n_cells": 5579,
+              "n_pos": 117,
+              "pos_rate": 0.021,
+              "f1_pos": 0.3619,
+              "f1_macro": 0.6748,
+              "pr_auc": 0.2708,
+              "roc_auc": 0.8947,
+              "precision_pos": 0.4086,
+              "recall_pos": 0.3248,
+              "accuracy": 0.976,
+              "fpr": 0.0101,
+              "brier_score": 0.018051,
+              "ece_10bin": 0.027249,
+              "mean_pred_prob": 0.045027,
+              "confusion_matrix": {
+                "tn": 5407,
+                "fp": 55,
+                "fn": 79,
+                "tp": 38
+              }
+            },
+            "rural": {
+              "n_cells": 15538,
+              "n_pos": 4306,
+              "pos_rate": 0.2771,
+              "f1_pos": 0.5908,
+              "f1_macro": 0.6959,
+              "pr_auc": 0.6252,
+              "roc_auc": 0.8005,
+              "precision_pos": 0.5125,
+              "recall_pos": 0.6974,
+              "accuracy": 0.7323,
+              "fpr": 0.2544,
+              "brier_score": 0.152887,
+              "ece_10bin": 0.030658,
+              "mean_pred_prob": 0.260269,
+              "confusion_matrix": {
+                "tn": 8375,
+                "fp": 2857,
+                "fn": 1303,
+                "tp": 3003
+              }
+            }
+          }
+        }
+      },
+      "svc_rbf": {
+        "label": "SVC (RBF + Platt)",
+        "oof_metrics": {
+          "n_cells": 21117,
+          "n_pos": 4423,
+          "pos_rate": 0.2095,
+          "f1_pos": 0.4909,
+          "f1_macro": 0.6296,
+          "pr_auc": 0.479,
+          "roc_auc": 0.7996,
+          "precision_pos": 0.369,
+          "recall_pos": 0.733,
+          "accuracy": 0.6816,
+          "fpr": 0.332,
+          "brier_score": 0.13484,
+          "ece_10bin": 0.037562,
+          "mean_pred_prob": 0.21511,
+          "confusion_matrix": {
+            "tn": 11151,
+            "fp": 5543,
+            "fn": 1181,
+            "tp": 3242
+          }
+        },
+        "fold_mean_std": {
+          "f1_pos": {
+            "mean": 0.4633,
+            "std": 0.1331
+          },
+          "f1_macro": {
+            "mean": 0.6096,
+            "std": 0.0795
+          },
+          "pr_auc": {
+            "mean": 0.5325,
+            "std": 0.1181
+          },
+          "roc_auc": {
+            "mean": 0.833,
+            "std": 0.0511
+          },
+          "precision_pos": {
+            "mean": 0.3852,
+            "std": 0.0584
+          },
+          "recall_pos": {
+            "mean": 0.7263,
+            "std": 0.3354
+          },
+          "accuracy": {
+            "mean": 0.6813,
+            "std": 0.1022
+          },
+          "brier_score": {
+            "mean": 0.1364,
+            "std": 0.0289
+          },
+          "ece_10bin": {
+            "mean": 0.0773,
+            "std": 0.0395
+          }
+        },
+        "tuned_thresholds": [
+          0.24,
+          0.13,
+          0.14,
+          0.31,
+          0.13
+        ],
+        "median_threshold": 0.14,
+        "timing_sec": {
+          "wall_clock_cv": 159.79,
+          "fit_sum": 689.19,
+          "predict_sum": 28.7
+        },
+        "per_fold": [
+          {
+            "n_cells": 3840,
+            "n_pos": 863,
+            "pos_rate": 0.2247,
+            "f1_pos": 0.2471,
+            "f1_macro": 0.5523,
+            "pr_auc": 0.4319,
+            "roc_auc": 0.8077,
+            "precision_pos": 0.4206,
+            "recall_pos": 0.175,
+            "accuracy": 0.7604,
+            "fpr": 0.0699,
+            "brier_score": 0.176246,
+            "ece_10bin": 0.128886,
+            "mean_pred_prob": 0.099285,
+            "confusion_matrix": {
+              "tn": 2769,
+              "fp": 208,
+              "fn": 712,
+              "tp": 151
+            },
+            "fold": 0,
+            "threshold": 0.24
+          },
+          {
+            "n_cells": 4549,
+            "n_pos": 919,
+            "pos_rate": 0.202,
+            "f1_pos": 0.5322,
+            "f1_macro": 0.6325,
+            "pr_auc": 0.6436,
+            "roc_auc": 0.8845,
+            "precision_pos": 0.3685,
+            "recall_pos": 0.9576,
+            "accuracy": 0.6599,
+            "fpr": 0.4154,
+            "brier_score": 0.108126,
+            "ece_10bin": 0.053844,
+            "mean_pred_prob": 0.235942,
+            "confusion_matrix": {
+              "tn": 2122,
+              "fp": 1508,
+              "fn": 39,
+              "tp": 880
+            },
+            "fold": 1,
+            "threshold": 0.13
+          },
+          {
+            "n_cells": 4047,
+            "n_pos": 849,
+            "pos_rate": 0.2098,
+            "f1_pos": 0.449,
+            "f1_macro": 0.5053,
+            "pr_auc": 0.4612,
+            "roc_auc": 0.7936,
+            "precision_pos": 0.2941,
+            "recall_pos": 0.9482,
+            "accuracy": 0.5117,
+            "fpr": 0.6041,
+            "brier_score": 0.153817,
+            "ece_10bin": 0.109759,
+            "mean_pred_prob": 0.319544,
+            "confusion_matrix": {
+              "tn": 1266,
+              "fp": 1932,
+              "fn": 44,
+              "tp": 805
+            },
+            "fold": 2,
+            "threshold": 0.14
+          },
+          {
+            "n_cells": 4268,
+            "n_pos": 837,
+            "pos_rate": 0.1961,
+            "f1_pos": 0.4892,
+            "f1_macro": 0.6571,
+            "pr_auc": 0.448,
+            "roc_auc": 0.787,
+            "precision_pos": 0.3972,
+            "recall_pos": 0.6368,
+            "accuracy": 0.7392,
+            "fpr": 0.2358,
+            "brier_score": 0.132289,
+            "ece_10bin": 0.038902,
+            "mean_pred_prob": 0.231396,
+            "confusion_matrix": {
+              "tn": 2622,
+              "fp": 809,
+              "fn": 304,
+              "tp": 533
+            },
+            "fold": 3,
+            "threshold": 0.31
+          },
+          {
+            "n_cells": 4413,
+            "n_pos": 955,
+            "pos_rate": 0.2164,
+            "f1_pos": 0.5992,
+            "f1_macro": 0.7008,
+            "pr_auc": 0.6777,
+            "roc_auc": 0.892,
+            "precision_pos": 0.4456,
+            "recall_pos": 0.9141,
+            "accuracy": 0.7353,
+            "fpr": 0.3141,
+            "brier_score": 0.111412,
+            "ece_10bin": 0.055213,
+            "mean_pred_prob": 0.182897,
+            "confusion_matrix": {
+              "tn": 2372,
+              "fp": 1086,
+              "fn": 82,
+              "tp": 873
+            },
+            "fold": 4,
+            "threshold": 0.13
+          }
+        ],
+        "calibration_raw": {
+          "brier_score": 0.165607,
+          "ece_10bin": 0.175491,
+          "mean_pred_prob": 0.384944,
+          "reliability_curve": [
+            {
+              "bin_lower": 0.0,
+              "bin_upper": 0.1,
+              "n": 2598,
+              "mean_pred": 0.061543,
+              "frac_pos": 0.008853
+            },
+            {
+              "bin_lower": 0.1,
+              "bin_upper": 0.2,
+              "n": 3641,
+              "mean_pred": 0.152936,
+              "frac_pos": 0.024444
+            },
+            {
+              "bin_lower": 0.2,
+              "bin_upper": 0.3,
+              "n": 3173,
+              "mean_pred": 0.24769,
+              "frac_pos": 0.045698
+            },
+            {
+              "bin_lower": 0.3,
+              "bin_upper": 0.4,
+              "n": 2770,
+              "mean_pred": 0.342012,
+              "frac_pos": 0.285921
+            },
+            {
+              "bin_lower": 0.4,
+              "bin_upper": 0.5,
+              "n": 1871,
+              "mean_pred": 0.448654,
+              "frac_pos": 0.177445
+            },
+            {
+              "bin_lower": 0.5,
+              "bin_upper": 0.6,
+              "n": 1858,
+              "mean_pred": 0.549776,
+              "frac_pos": 0.258342
+            },
+            {
+              "bin_lower": 0.6,
+              "bin_upper": 0.7,
+              "n": 1994,
+              "mean_pred": 0.649511,
+              "frac_pos": 0.363089
+            },
+            {
+              "bin_lower": 0.7,
+              "bin_upper": 0.8,
+              "n": 1895,
+              "mean_pred": 0.749071,
+              "frac_pos": 0.509235
+            },
+            {
+              "bin_lower": 0.8,
+              "bin_upper": 0.9,
+              "n": 1303,
+              "mean_pred": 0.837027,
+              "frac_pos": 0.66462
+            },
+            {
+              "bin_lower": 0.9,
+              "bin_upper": 1.0,
+              "n": 14,
+              "mean_pred": 0.903905,
+              "frac_pos": 0.5
+            }
+          ]
+        },
+        "calibration_calibrated": {
+          "brier_score": 0.13484,
+          "ece_10bin": 0.037562,
+          "mean_pred_prob": 0.21511,
+          "reliability_curve": [
+            {
+              "bin_lower": 0.0,
+              "bin_upper": 0.1,
+              "n": 9279,
+              "mean_pred": 0.050764,
+              "frac_pos": 0.082013
+            },
+            {
+              "bin_lower": 0.1,
+              "bin_upper": 0.2,
+              "n": 3482,
+              "mean_pred": 0.143192,
+              "frac_pos": 0.116312
+            },
+            {
+              "bin_lower": 0.2,
+              "bin_upper": 0.3,
+              "n": 2217,
+              "mean_pred": 0.247762,
+              "frac_pos": 0.207488
+            },
+            {
+              "bin_lower": 0.3,
+              "bin_upper": 0.4,
+              "n": 1931,
+              "mean_pred": 0.349388,
+              "frac_pos": 0.315898
+            },
+            {
+              "bin_lower": 0.4,
+              "bin_upper": 0.5,
+              "n": 1516,
+              "mean_pred": 0.449003,
+              "frac_pos": 0.416227
+            },
+            {
+              "bin_lower": 0.5,
+              "bin_upper": 0.6,
+              "n": 1347,
+              "mean_pred": 0.550185,
+              "frac_pos": 0.585004
+            },
+            {
+              "bin_lower": 0.6,
+              "bin_upper": 0.7,
+              "n": 883,
+              "mean_pred": 0.640574,
+              "frac_pos": 0.594564
+            },
+            {
+              "bin_lower": 0.7,
+              "bin_upper": 0.8,
+              "n": 269,
+              "mean_pred": 0.747118,
+              "frac_pos": 0.483271
+            },
+            {
+              "bin_lower": 0.8,
+              "bin_upper": 0.9,
+              "n": 193,
+              "mean_pred": 0.831588,
+              "frac_pos": 0.585492
+            },
+            {
+              "bin_lower": 0.9,
+              "bin_upper": 1.0,
+              "n": 0,
+              "mean_pred": null,
+              "frac_pos": null
+            }
+          ]
+        },
+        "bootstrap_95ci": {
+          "method": "province_cluster_bootstrap",
+          "n_clusters": 34,
+          "n_boot": 1000,
+          "pr_auc_ci95": [
+            0.4026,
+            0.586
+          ],
+          "roc_auc_ci95": [
+            0.7131,
+            0.8669
+          ],
+          "f1_pos_ci95": [
+            0.4079,
+            0.5549
+          ],
+          "f1_macro_ci95": [
+            0.5698,
+            0.676
+          ],
+          "brier_score_ci95": [
+            0.097,
+            0.1818
+          ]
+        },
+        "bootstrap_95ci_cell_iid": {
+          "method": "cell_iid_bootstrap",
+          "n_boot": 1000,
+          "pr_auc_ci95": [
+            0.4645,
+            0.4941
+          ],
+          "roc_auc_ci95": [
+            0.7933,
+            0.8059
+          ],
+          "f1_pos_ci95": [
+            0.4806,
+            0.5014
+          ],
+          "f1_macro_ci95": [
+            0.6227,
+            0.6367
+          ],
+          "brier_score_ci95": [
+            0.132,
+            0.1377
+          ]
+        },
+        "slice_error_analysis": {
+          "by_pulau": {
+            "Bali & Nusa Tenggara": {
+              "n_cells": 1448,
+              "n_pos": 373,
+              "pos_rate": 0.2576,
+              "f1_pos": 0.5613,
+              "f1_macro": 0.6345,
+              "pr_auc": 0.536,
+              "roc_auc": 0.811,
+              "precision_pos": 0.414,
+              "recall_pos": 0.8713,
+              "accuracy": 0.6492,
+              "fpr": 0.4279,
+              "brier_score": 0.153,
+              "ece_10bin": 0.07159,
+              "mean_pred_prob": 0.310463,
+              "confusion_matrix": {
+                "tn": 615,
+                "fp": 460,
+                "fn": 48,
+                "tp": 325
+              }
+            },
+            "Jawa": {
+              "n_cells": 3898,
+              "n_pos": 90,
+              "pos_rate": 0.0231,
+              "f1_pos": 0.2749,
+              "f1_macro": 0.6234,
+              "pr_auc": 0.2287,
+              "roc_auc": 0.8417,
+              "precision_pos": 0.199,
+              "recall_pos": 0.4444,
+              "accuracy": 0.9459,
+              "fpr": 0.0423,
+              "brier_score": 0.021611,
+              "ece_10bin": 0.037397,
+              "mean_pred_prob": 0.060486,
+              "confusion_matrix": {
+                "tn": 3647,
+                "fp": 161,
+                "fn": 50,
+                "tp": 40
+              }
+            },
+            "Kalimantan": {
+              "n_cells": 4251,
+              "n_pos": 1217,
+              "pos_rate": 0.2863,
+              "f1_pos": 0.521,
+              "f1_macro": 0.5038,
+              "pr_auc": 0.477,
+              "roc_auc": 0.7443,
+              "precision_pos": 0.3602,
+              "recall_pos": 0.9417,
+              "accuracy": 0.5044,
+              "fpr": 0.6711,
+              "brier_score": 0.184666,
+              "ece_10bin": 0.070753,
+              "mean_pred_prob": 0.357038,
+              "confusion_matrix": {
+                "tn": 998,
+                "fp": 2036,
+                "fn": 71,
+                "tp": 1146
+              }
+            },
+            "Maluku & Papua": {
+              "n_cells": 1888,
+              "n_pos": 1240,
+              "pos_rate": 0.6568,
+              "f1_pos": 0.5926,
+              "f1_macro": 0.461,
+              "pr_auc": 0.7227,
+              "roc_auc": 0.5635,
+              "precision_pos": 0.6276,
+              "recall_pos": 0.5613,
+              "accuracy": 0.4931,
+              "fpr": 0.6373,
+              "brier_score": 0.359867,
+              "ece_10bin": 0.327682,
+              "mean_pred_prob": 0.336472,
+              "confusion_matrix": {
+                "tn": 235,
+                "fp": 413,
+                "fn": 544,
+                "tp": 696
+              }
+            },
+            "Sulawesi": {
+              "n_cells": 2713,
+              "n_pos": 526,
+              "pos_rate": 0.1939,
+              "f1_pos": 0.436,
+              "f1_macro": 0.5503,
+              "pr_auc": 0.4877,
+              "roc_auc": 0.8099,
+              "precision_pos": 0.2946,
+              "recall_pos": 0.8384,
+              "accuracy": 0.5794,
+              "fpr": 0.4829,
+              "brier_score": 0.125845,
+              "ece_10bin": 0.036832,
+              "mean_pred_prob": 0.230713,
+              "confusion_matrix": {
+                "tn": 1131,
+                "fp": 1056,
+                "fn": 85,
+                "tp": 441
+              }
+            },
+            "Sumatera": {
+              "n_cells": 6919,
+              "n_pos": 977,
+              "pos_rate": 0.1412,
+              "f1_pos": 0.3976,
+              "f1_macro": 0.6158,
+              "pr_auc": 0.357,
+              "roc_auc": 0.7775,
+              "precision_pos": 0.2954,
+              "recall_pos": 0.608,
+              "accuracy": 0.7398,
+              "fpr": 0.2385,
+              "brier_score": 0.10634,
+              "ece_10bin": 0.015753,
+              "mean_pred_prob": 0.15583,
+              "confusion_matrix": {
+                "tn": 4525,
+                "fp": 1417,
+                "fn": 383,
+                "tp": 594
+              }
+            }
+          },
+          "by_is_urban": {
+            "urban": {
+              "n_cells": 5579,
+              "n_pos": 117,
+              "pos_rate": 0.021,
+              "f1_pos": 0.2366,
+              "f1_macro": 0.6091,
+              "pr_auc": 0.1903,
+              "roc_auc": 0.8179,
+              "precision_pos": 0.2138,
+              "recall_pos": 0.265,
+              "accuracy": 0.9642,
+              "fpr": 0.0209,
+              "brier_score": 0.019994,
+              "ece_10bin": 0.030613,
+              "mean_pred_prob": 0.051483,
+              "confusion_matrix": {
+                "tn": 5348,
+                "fp": 114,
+                "fn": 86,
+                "tp": 31
+              }
+            },
+            "rural": {
+              "n_cells": 15538,
+              "n_pos": 4306,
+              "pos_rate": 0.2771,
+              "f1_pos": 0.4961,
+              "f1_macro": 0.5681,
+              "pr_auc": 0.4854,
+              "roc_auc": 0.726,
+              "precision_pos": 0.3716,
+              "recall_pos": 0.7457,
+              "accuracy": 0.5801,
+              "fpr": 0.4834,
+              "brier_score": 0.176076,
+              "ece_10bin": 0.055649,
+              "mean_pred_prob": 0.273861,
+              "confusion_matrix": {
+                "tn": 5803,
+                "fp": 5429,
+                "fn": 1095,
+                "tp": 3211
+              }
+            }
+          }
+        }
+      },
+      "rf_balanced": {
+        "label": "Random Forest",
+        "oof_metrics": {
+          "n_cells": 21117,
+          "n_pos": 4423,
+          "pos_rate": 0.2095,
+          "f1_pos": 0.5919,
+          "f1_macro": 0.7251,
+          "pr_auc": 0.6091,
+          "roc_auc": 0.8572,
+          "precision_pos": 0.4986,
+          "recall_pos": 0.7282,
+          "accuracy": 0.7897,
+          "fpr": 0.194,
+          "brier_score": 0.116176,
+          "ece_10bin": 0.009723,
+          "mean_pred_prob": 0.210516,
+          "confusion_matrix": {
+            "tn": 13455,
+            "fp": 3239,
+            "fn": 1202,
+            "tp": 3221
+          }
+        },
+        "fold_mean_std": {
+          "f1_pos": {
+            "mean": 0.5928,
+            "std": 0.078
+          },
+          "f1_macro": {
+            "mean": 0.7255,
+            "std": 0.0543
+          },
+          "pr_auc": {
+            "mean": 0.606,
+            "std": 0.1362
+          },
+          "roc_auc": {
+            "mean": 0.8559,
+            "std": 0.0597
+          },
+          "precision_pos": {
+            "mean": 0.5133,
+            "std": 0.1139
+          },
+          "recall_pos": {
+            "mean": 0.7239,
+            "std": 0.1065
+          },
+          "accuracy": {
+            "mean": 0.7903,
+            "std": 0.0468
+          },
+          "brier_score": {
+            "mean": 0.1164,
+            "std": 0.0197
+          },
+          "ece_10bin": {
+            "mean": 0.0338,
+            "std": 0.023
+          }
+        },
+        "tuned_thresholds": [
+          0.3,
+          0.27,
+          0.34,
+          0.29,
+          0.27
+        ],
+        "median_threshold": 0.29,
+        "timing_sec": {
+          "wall_clock_cv": 61.36,
+          "fit_sum": 60.19,
+          "predict_sum": 1.05
+        },
+        "per_fold": [
+          {
+            "n_cells": 3840,
+            "n_pos": 863,
+            "pos_rate": 0.2247,
+            "f1_pos": 0.6643,
+            "f1_macro": 0.7859,
+            "pr_auc": 0.7482,
+            "roc_auc": 0.9105,
+            "precision_pos": 0.6922,
+            "recall_pos": 0.6385,
+            "accuracy": 0.8549,
+            "fpr": 0.0823,
+            "brier_score": 0.101624,
+            "ece_10bin": 0.05661,
+            "mean_pred_prob": 0.171795,
+            "confusion_matrix": {
+              "tn": 2732,
+              "fp": 245,
+              "fn": 312,
+              "tp": 551
+            },
+            "fold": 0,
+            "threshold": 0.3
+          },
+          {
+            "n_cells": 4549,
+            "n_pos": 919,
+            "pos_rate": 0.202,
+            "f1_pos": 0.6238,
+            "f1_macro": 0.7399,
+            "pr_auc": 0.6471,
+            "roc_auc": 0.8862,
+            "precision_pos": 0.4912,
+            "recall_pos": 0.8542,
+            "accuracy": 0.7918,
+            "fpr": 0.224,
+            "brier_score": 0.104043,
+            "ece_10bin": 0.021054,
+            "mean_pred_prob": 0.206358,
+            "confusion_matrix": {
+              "tn": 2817,
+              "fp": 813,
+              "fn": 134,
+              "tp": 785
+            },
+            "fold": 1,
+            "threshold": 0.27
+          },
+          {
+            "n_cells": 4047,
+            "n_pos": 849,
+            "pos_rate": 0.2098,
+            "f1_pos": 0.5278,
+            "f1_macro": 0.675,
+            "pr_auc": 0.4611,
+            "roc_auc": 0.7931,
+            "precision_pos": 0.4282,
+            "recall_pos": 0.6879,
+            "accuracy": 0.7418,
+            "fpr": 0.2439,
+            "brier_score": 0.14415,
+            "ece_10bin": 0.05979,
+            "mean_pred_prob": 0.269575,
+            "confusion_matrix": {
+              "tn": 2418,
+              "fp": 780,
+              "fn": 265,
+              "tp": 584
+            },
+            "fold": 2,
+            "threshold": 0.34
+          },
+          {
+            "n_cells": 4268,
+            "n_pos": 837,
+            "pos_rate": 0.1961,
+            "f1_pos": 0.4924,
+            "f1_macro": 0.663,
+            "pr_auc": 0.4632,
+            "roc_auc": 0.7892,
+            "precision_pos": 0.4083,
+            "recall_pos": 0.6201,
+            "accuracy": 0.7493,
+            "fpr": 0.2192,
+            "brier_score": 0.130389,
+            "ece_10bin": 0.008492,
+            "mean_pred_prob": 0.19921,
+            "confusion_matrix": {
+              "tn": 2679,
+              "fp": 752,
+              "fn": 318,
+              "tp": 519
+            },
+            "fold": 3,
+            "threshold": 0.29
+          },
+          {
+            "n_cells": 4413,
+            "n_pos": 955,
+            "pos_rate": 0.2164,
+            "f1_pos": 0.6555,
+            "f1_macro": 0.7639,
+            "pr_auc": 0.7106,
+            "roc_auc": 0.9003,
+            "precision_pos": 0.5465,
+            "recall_pos": 0.8188,
+            "accuracy": 0.8137,
+            "fpr": 0.1877,
+            "brier_score": 0.101947,
+            "ece_10bin": 0.023075,
+            "mean_pred_prob": 0.205267,
+            "confusion_matrix": {
+              "tn": 2809,
+              "fp": 649,
+              "fn": 173,
+              "tp": 782
+            },
+            "fold": 4,
+            "threshold": 0.27
+          }
+        ],
+        "calibration_raw": {
+          "brier_score": 0.132482,
+          "ece_10bin": 0.116283,
+          "mean_pred_prob": 0.324967,
+          "reliability_curve": [
+            {
+              "bin_lower": 0.0,
+              "bin_upper": 0.1,
+              "n": 5311,
+              "mean_pred": 0.045022,
+              "frac_pos": 0.009038
+            },
+            {
+              "bin_lower": 0.1,
+              "bin_upper": 0.2,
+              "n": 3284,
+              "mean_pred": 0.147242,
+              "frac_pos": 0.044458
+            },
+            {
+              "bin_lower": 0.2,
+              "bin_upper": 0.3,
+              "n": 2458,
+              "mean_pred": 0.244823,
+              "frac_pos": 0.108218
+            },
+            {
+              "bin_lower": 0.3,
+              "bin_upper": 0.4,
+              "n": 1916,
+              "mean_pred": 0.350337,
+              "frac_pos": 0.169102
+            },
+            {
+              "bin_lower": 0.4,
+              "bin_upper": 0.5,
+              "n": 2204,
+              "mean_pred": 0.451642,
+              "frac_pos": 0.250454
+            },
+            {
+              "bin_lower": 0.5,
+              "bin_upper": 0.6,
+              "n": 2317,
+              "mean_pred": 0.548409,
+              "frac_pos": 0.359517
+            },
+            {
+              "bin_lower": 0.6,
+              "bin_upper": 0.7,
+              "n": 1692,
+              "mean_pred": 0.650788,
+              "frac_pos": 0.521868
+            },
+            {
+              "bin_lower": 0.7,
+              "bin_upper": 0.8,
+              "n": 1308,
+              "mean_pred": 0.745833,
+              "frac_pos": 0.641437
+            },
+            {
+              "bin_lower": 0.8,
+              "bin_upper": 0.9,
+              "n": 627,
+              "mean_pred": 0.835543,
+              "frac_pos": 0.848485
+            },
+            {
+              "bin_lower": 0.9,
+              "bin_upper": 1.0,
+              "n": 0,
+              "mean_pred": null,
+              "frac_pos": null
+            }
+          ]
+        },
+        "calibration_calibrated": {
+          "brier_score": 0.116176,
+          "ece_10bin": 0.009723,
+          "mean_pred_prob": 0.210516,
+          "reliability_curve": [
+            {
+              "bin_lower": 0.0,
+              "bin_upper": 0.1,
+              "n": 10215,
+              "mean_pred": 0.031392,
+              "frac_pos": 0.035732
+            },
+            {
+              "bin_lower": 0.1,
+              "bin_upper": 0.2,
+              "n": 2534,
+              "mean_pred": 0.146175,
+              "frac_pos": 0.148777
+            },
+            {
+              "bin_lower": 0.2,
+              "bin_upper": 0.3,
+              "n": 2075,
+              "mean_pred": 0.249951,
+              "frac_pos": 0.25012
+            },
+            {
+              "bin_lower": 0.3,
+              "bin_upper": 0.4,
+              "n": 1908,
+              "mean_pred": 0.348277,
+              "frac_pos": 0.321803
+            },
+            {
+              "bin_lower": 0.4,
+              "bin_upper": 0.5,
+              "n": 1386,
+              "mean_pred": 0.443272,
+              "frac_pos": 0.425685
+            },
+            {
+              "bin_lower": 0.5,
+              "bin_upper": 0.6,
+              "n": 1020,
+              "mean_pred": 0.548784,
+              "frac_pos": 0.564706
+            },
+            {
+              "bin_lower": 0.6,
+              "bin_upper": 0.7,
+              "n": 950,
+              "mean_pred": 0.647366,
+              "frac_pos": 0.606316
+            },
+            {
+              "bin_lower": 0.7,
+              "bin_upper": 0.8,
+              "n": 880,
+              "mean_pred": 0.750275,
+              "frac_pos": 0.772727
+            },
+            {
+              "bin_lower": 0.8,
+              "bin_upper": 0.9,
+              "n": 149,
+              "mean_pred": 0.817736,
+              "frac_pos": 0.845638
+            },
+            {
+              "bin_lower": 0.9,
+              "bin_upper": 1.0,
+              "n": 0,
+              "mean_pred": null,
+              "frac_pos": null
+            }
+          ]
+        },
+        "bootstrap_95ci": {
+          "method": "province_cluster_bootstrap",
+          "n_clusters": 34,
+          "n_boot": 1000,
+          "pr_auc_ci95": [
+            0.4787,
+            0.7121
+          ],
+          "roc_auc_ci95": [
+            0.8186,
+            0.889
+          ],
+          "f1_pos_ci95": [
+            0.5184,
+            0.6615
+          ],
+          "f1_macro_ci95": [
+            0.6888,
+            0.7625
+          ],
+          "brier_score_ci95": [
+            0.0906,
+            0.1418
+          ]
+        },
+        "bootstrap_95ci_cell_iid": {
+          "method": "cell_iid_bootstrap",
+          "n_boot": 1000,
+          "pr_auc_ci95": [
+            0.5927,
+            0.6245
+          ],
+          "roc_auc_ci95": [
+            0.8517,
+            0.8629
+          ],
+          "f1_pos_ci95": [
+            0.5815,
+            0.6029
+          ],
+          "f1_macro_ci95": [
+            0.7187,
+            0.7321
+          ],
+          "brier_score_ci95": [
+            0.1134,
+            0.1187
+          ]
+        },
+        "slice_error_analysis": {
+          "by_pulau": {
+            "Bali & Nusa Tenggara": {
+              "n_cells": 1448,
+              "n_pos": 373,
+              "pos_rate": 0.2576,
+              "f1_pos": 0.5796,
+              "f1_macro": 0.6873,
+              "pr_auc": 0.5535,
+              "roc_auc": 0.8077,
+              "precision_pos": 0.4774,
+              "recall_pos": 0.7373,
+              "accuracy": 0.7244,
+              "fpr": 0.28,
+              "brier_score": 0.149362,
+              "ece_10bin": 0.022289,
+              "mean_pred_prob": 0.2427,
+              "confusion_matrix": {
+                "tn": 774,
+                "fp": 301,
+                "fn": 98,
+                "tp": 275
+              }
+            },
+            "Jawa": {
+              "n_cells": 3898,
+              "n_pos": 90,
+              "pos_rate": 0.0231,
+              "f1_pos": 0.2319,
+              "f1_macro": 0.609,
+              "pr_auc": 0.239,
+              "roc_auc": 0.8575,
+              "precision_pos": 0.3333,
+              "recall_pos": 0.1778,
+              "accuracy": 0.9728,
+              "fpr": 0.0084,
+              "brier_score": 0.019922,
+              "ece_10bin": 0.004537,
+              "mean_pred_prob": 0.021748,
+              "confusion_matrix": {
+                "tn": 3776,
+                "fp": 32,
+                "fn": 74,
+                "tp": 16
+              }
+            },
+            "Kalimantan": {
+              "n_cells": 4251,
+              "n_pos": 1217,
+              "pos_rate": 0.2863,
+              "f1_pos": 0.5804,
+              "f1_macro": 0.6308,
+              "pr_auc": 0.5091,
+              "roc_auc": 0.775,
+              "precision_pos": 0.4342,
+              "recall_pos": 0.8751,
+              "accuracy": 0.6377,
+              "fpr": 0.4575,
+              "brier_score": 0.17111,
+              "ece_10bin": 0.0573,
+              "mean_pred_prob": 0.343585,
+              "confusion_matrix": {
+                "tn": 1646,
+                "fp": 1388,
+                "fn": 152,
+                "tp": 1065
+              }
+            },
+            "Maluku & Papua": {
+              "n_cells": 1888,
+              "n_pos": 1240,
+              "pos_rate": 0.6568,
+              "f1_pos": 0.813,
+              "f1_macro": 0.649,
+              "pr_auc": 0.8406,
+              "roc_auc": 0.7679,
+              "precision_pos": 0.7359,
+              "recall_pos": 0.9081,
+              "accuracy": 0.7256,
+              "fpr": 0.6235,
+              "brier_score": 0.192105,
+              "ece_10bin": 0.109032,
+              "mean_pred_prob": 0.547761,
+              "confusion_matrix": {
+                "tn": 244,
+                "fp": 404,
+                "fn": 114,
+                "tp": 1126
+              }
+            },
+            "Sulawesi": {
+              "n_cells": 2713,
+              "n_pos": 526,
+              "pos_rate": 0.1939,
+              "f1_pos": 0.5234,
+              "f1_macro": 0.696,
+              "pr_auc": 0.4783,
+              "roc_auc": 0.8173,
+              "precision_pos": 0.4745,
+              "recall_pos": 0.5837,
+              "accuracy": 0.794,
+              "fpr": 0.1555,
+              "brier_score": 0.123802,
+              "ece_10bin": 0.017162,
+              "mean_pred_prob": 0.185861,
+              "confusion_matrix": {
+                "tn": 1847,
+                "fp": 340,
+                "fn": 219,
+                "tp": 307
+              }
+            },
+            "Sumatera": {
+              "n_cells": 6919,
+              "n_pos": 977,
+              "pos_rate": 0.1412,
+              "f1_pos": 0.3958,
+              "f1_macro": 0.6413,
+              "pr_auc": 0.3551,
+              "roc_auc": 0.7811,
+              "precision_pos": 0.3582,
+              "recall_pos": 0.4422,
+              "accuracy": 0.8094,
+              "fpr": 0.1303,
+              "brier_score": 0.106,
+              "ece_10bin": 0.016193,
+              "mean_pred_prob": 0.146012,
+              "confusion_matrix": {
+                "tn": 5168,
+                "fp": 774,
+                "fn": 545,
+                "tp": 432
+              }
+            }
+          },
+          "by_is_urban": {
+            "urban": {
+              "n_cells": 5579,
+              "n_pos": 117,
+              "pos_rate": 0.021,
+              "f1_pos": 0.2553,
+              "f1_macro": 0.6213,
+              "pr_auc": 0.2412,
+              "roc_auc": 0.8647,
+              "precision_pos": 0.338,
+              "recall_pos": 0.2051,
+              "accuracy": 0.9749,
+              "fpr": 0.0086,
+              "brier_score": 0.018363,
+              "ece_10bin": 0.003079,
+              "mean_pred_prob": 0.022612,
+              "confusion_matrix": {
+                "tn": 5415,
+                "fp": 47,
+                "fn": 93,
+                "tp": 24
+              }
+            },
+            "rural": {
+              "n_cells": 15538,
+              "n_pos": 4306,
+              "pos_rate": 0.2771,
+              "f1_pos": 0.5978,
+              "f1_macro": 0.6934,
+              "pr_auc": 0.6166,
+              "roc_auc": 0.8057,
+              "precision_pos": 0.5004,
+              "recall_pos": 0.7425,
+              "accuracy": 0.7232,
+              "fpr": 0.2842,
+              "brier_score": 0.151297,
+              "ece_10bin": 0.013238,
+              "mean_pred_prob": 0.277983,
+              "confusion_matrix": {
+                "tn": 8040,
+                "fp": 3192,
+                "fn": 1109,
+                "tp": 3197
+              }
+            }
+          }
+        }
+      },
+      "lgbm_balanced": {
+        "label": "LightGBM",
+        "oof_metrics": {
+          "n_cells": 21117,
+          "n_pos": 4423,
+          "pos_rate": 0.2095,
+          "f1_pos": 0.5797,
+          "f1_macro": 0.7134,
+          "pr_auc": 0.5759,
+          "roc_auc": 0.8469,
+          "precision_pos": 0.477,
+          "recall_pos": 0.7389,
+          "accuracy": 0.7756,
+          "fpr": 0.2146,
+          "brier_score": 0.120714,
+          "ece_10bin": 0.018877,
+          "mean_pred_prob": 0.218579,
+          "confusion_matrix": {
+            "tn": 13111,
+            "fp": 3583,
+            "fn": 1155,
+            "tp": 3268
+          }
+        },
+        "fold_mean_std": {
+          "f1_pos": {
+            "mean": 0.5832,
+            "std": 0.0867
+          },
+          "f1_macro": {
+            "mean": 0.7151,
+            "std": 0.0636
+          },
+          "pr_auc": {
+            "mean": 0.5844,
+            "std": 0.1354
+          },
+          "roc_auc": {
+            "mean": 0.8464,
+            "std": 0.0605
+          },
+          "precision_pos": {
+            "mean": 0.4974,
+            "std": 0.1287
+          },
+          "recall_pos": {
+            "mean": 0.7347,
+            "std": 0.1089
+          },
+          "accuracy": {
+            "mean": 0.7769,
+            "std": 0.0582
+          },
+          "brier_score": {
+            "mean": 0.1208,
+            "std": 0.0165
+          },
+          "ece_10bin": {
+            "mean": 0.0468,
+            "std": 0.0074
+          }
+        },
+        "tuned_thresholds": [
+          0.28,
+          0.27,
+          0.33,
+          0.3,
+          0.27
+        ],
+        "median_threshold": 0.28,
+        "timing_sec": {
+          "wall_clock_cv": 24.14,
+          "fit_sum": 23.83,
+          "predict_sum": 0.27
+        },
+        "per_fold": [
+          {
+            "n_cells": 3840,
+            "n_pos": 863,
+            "pos_rate": 0.2247,
+            "f1_pos": 0.6778,
+            "f1_macro": 0.794,
+            "pr_auc": 0.7466,
+            "roc_auc": 0.9009,
+            "precision_pos": 0.7,
+            "recall_pos": 0.657,
+            "accuracy": 0.8596,
+            "fpr": 0.0816,
+            "brier_score": 0.106024,
+            "ece_10bin": 0.058307,
+            "mean_pred_prob": 0.166432,
+            "confusion_matrix": {
+              "tn": 2734,
+              "fp": 243,
+              "fn": 296,
+              "tp": 567
+            },
+            "fold": 0,
+            "threshold": 0.28
+          },
+          {
+            "n_cells": 4549,
+            "n_pos": 919,
+            "pos_rate": 0.202,
+            "f1_pos": 0.6046,
+            "f1_macro": 0.7186,
+            "pr_auc": 0.6153,
+            "roc_auc": 0.8817,
+            "precision_pos": 0.4578,
+            "recall_pos": 0.8901,
+            "accuracy": 0.7648,
+            "fpr": 0.2669,
+            "brier_score": 0.109663,
+            "ece_10bin": 0.042315,
+            "mean_pred_prob": 0.224072,
+            "confusion_matrix": {
+              "tn": 2661,
+              "fp": 969,
+              "fn": 101,
+              "tp": 818
+            },
+            "fold": 1,
+            "threshold": 0.27
+          },
+          {
+            "n_cells": 4047,
+            "n_pos": 849,
+            "pos_rate": 0.2098,
+            "f1_pos": 0.5123,
+            "f1_macro": 0.6672,
+            "pr_auc": 0.4648,
+            "roc_auc": 0.7884,
+            "precision_pos": 0.4216,
+            "recall_pos": 0.6525,
+            "accuracy": 0.7393,
+            "fpr": 0.2376,
+            "brier_score": 0.139879,
+            "ece_10bin": 0.048253,
+            "mean_pred_prob": 0.258038,
+            "confusion_matrix": {
+              "tn": 2438,
+              "fp": 760,
+              "fn": 295,
+              "tp": 554
+            },
+            "fold": 2,
+            "threshold": 0.33
+          },
+          {
+            "n_cells": 4268,
+            "n_pos": 837,
+            "pos_rate": 0.1961,
+            "f1_pos": 0.4752,
+            "f1_macro": 0.6385,
+            "pr_auc": 0.4272,
+            "roc_auc": 0.7732,
+            "precision_pos": 0.3699,
+            "recall_pos": 0.6643,
+            "accuracy": 0.7123,
+            "fpr": 0.276,
+            "brier_score": 0.137589,
+            "ece_10bin": 0.046023,
+            "mean_pred_prob": 0.242133,
+            "confusion_matrix": {
+              "tn": 2484,
+              "fp": 947,
+              "fn": 281,
+              "tp": 556
+            },
+            "fold": 3,
+            "threshold": 0.3
+          },
+          {
+            "n_cells": 4413,
+            "n_pos": 955,
+            "pos_rate": 0.2164,
+            "f1_pos": 0.6463,
+            "f1_macro": 0.7574,
+            "pr_auc": 0.6681,
+            "roc_auc": 0.8877,
+            "precision_pos": 0.5379,
+            "recall_pos": 0.8094,
+            "accuracy": 0.8083,
+            "fpr": 0.192,
+            "brier_score": 0.110995,
+            "ece_10bin": 0.038955,
+            "mean_pred_prob": 0.199324,
+            "confusion_matrix": {
+              "tn": 2794,
+              "fp": 664,
+              "fn": 182,
+              "tp": 773
+            },
+            "fold": 4,
+            "threshold": 0.27
+          }
+        ],
+        "calibration_raw": {
+          "brier_score": 0.151118,
+          "ece_10bin": 0.129955,
+          "mean_pred_prob": 0.338963,
+          "reliability_curve": [
+            {
+              "bin_lower": 0.0,
+              "bin_upper": 0.1,
+              "n": 7848,
+              "mean_pred": 0.021573,
+              "frac_pos": 0.022171
+            },
+            {
+              "bin_lower": 0.1,
+              "bin_upper": 0.2,
+              "n": 2105,
+              "mean_pred": 0.145597,
+              "frac_pos": 0.08361
+            },
+            {
+              "bin_lower": 0.2,
+              "bin_upper": 0.3,
+              "n": 1543,
+              "mean_pred": 0.247403,
+              "frac_pos": 0.129618
+            },
+            {
+              "bin_lower": 0.3,
+              "bin_upper": 0.4,
+              "n": 1319,
+              "mean_pred": 0.347856,
+              "frac_pos": 0.183472
+            },
+            {
+              "bin_lower": 0.4,
+              "bin_upper": 0.5,
+              "n": 1204,
+              "mean_pred": 0.450463,
+              "frac_pos": 0.23588
+            },
+            {
+              "bin_lower": 0.5,
+              "bin_upper": 0.6,
+              "n": 1316,
+              "mean_pred": 0.549797,
+              "frac_pos": 0.288754
+            },
+            {
+              "bin_lower": 0.6,
+              "bin_upper": 0.7,
+              "n": 1421,
+              "mean_pred": 0.651752,
+              "frac_pos": 0.346939
+            },
+            {
+              "bin_lower": 0.7,
+              "bin_upper": 0.8,
+              "n": 1548,
+              "mean_pred": 0.75112,
+              "frac_pos": 0.44509
+            },
+            {
+              "bin_lower": 0.8,
+              "bin_upper": 0.9,
+              "n": 1701,
+              "mean_pred": 0.850879,
+              "frac_pos": 0.570253
+            },
+            {
+              "bin_lower": 0.9,
+              "bin_upper": 1.0,
+              "n": 1112,
+              "mean_pred": 0.934722,
+              "frac_pos": 0.732914
+            }
+          ]
+        },
+        "calibration_calibrated": {
+          "brier_score": 0.120714,
+          "ece_10bin": 0.018877,
+          "mean_pred_prob": 0.218579,
+          "reliability_curve": [
+            {
+              "bin_lower": 0.0,
+              "bin_upper": 0.1,
+              "n": 8172,
+              "mean_pred": 0.030932,
+              "frac_pos": 0.024229
+            },
+            {
+              "bin_lower": 0.1,
+              "bin_upper": 0.2,
+              "n": 3639,
+              "mean_pred": 0.14631,
+              "frac_pos": 0.114042
+            },
+            {
+              "bin_lower": 0.2,
+              "bin_upper": 0.3,
+              "n": 2568,
+              "mean_pred": 0.247884,
+              "frac_pos": 0.224688
+            },
+            {
+              "bin_lower": 0.3,
+              "bin_upper": 0.4,
+              "n": 2315,
+              "mean_pred": 0.348761,
+              "frac_pos": 0.328726
+            },
+            {
+              "bin_lower": 0.4,
+              "bin_upper": 0.5,
+              "n": 1796,
+              "mean_pred": 0.446122,
+              "frac_pos": 0.440423
+            },
+            {
+              "bin_lower": 0.5,
+              "bin_upper": 0.6,
+              "n": 1492,
+              "mean_pred": 0.548008,
+              "frac_pos": 0.577748
+            },
+            {
+              "bin_lower": 0.6,
+              "bin_upper": 0.7,
+              "n": 796,
+              "mean_pred": 0.644703,
+              "frac_pos": 0.697236
+            },
+            {
+              "bin_lower": 0.7,
+              "bin_upper": 0.8,
+              "n": 293,
+              "mean_pred": 0.737998,
+              "frac_pos": 0.795222
+            },
+            {
+              "bin_lower": 0.8,
+              "bin_upper": 0.9,
+              "n": 46,
+              "mean_pred": 0.832653,
+              "frac_pos": 0.673913
+            },
+            {
+              "bin_lower": 0.9,
+              "bin_upper": 1.0,
+              "n": 0,
+              "mean_pred": null,
+              "frac_pos": null
+            }
+          ]
+        },
+        "bootstrap_95ci": {
+          "method": "province_cluster_bootstrap",
+          "n_clusters": 34,
+          "n_boot": 1000,
+          "pr_auc_ci95": [
+            0.468,
+            0.6791
+          ],
+          "roc_auc_ci95": [
+            0.8063,
+            0.8797
+          ],
+          "f1_pos_ci95": [
+            0.5079,
+            0.6511
+          ],
+          "f1_macro_ci95": [
+            0.6755,
+            0.7523
+          ],
+          "brier_score_ci95": [
+            0.0954,
+            0.1467
+          ]
+        },
+        "bootstrap_95ci_cell_iid": {
+          "method": "cell_iid_bootstrap",
+          "n_boot": 1000,
+          "pr_auc_ci95": [
+            0.5595,
+            0.5924
+          ],
+          "roc_auc_ci95": [
+            0.8409,
+            0.8529
+          ],
+          "f1_pos_ci95": [
+            0.5688,
+            0.5902
+          ],
+          "f1_macro_ci95": [
+            0.7063,
+            0.7204
+          ],
+          "brier_score_ci95": [
+            0.1182,
+            0.123
+          ]
+        },
+        "slice_error_analysis": {
+          "by_pulau": {
+            "Bali & Nusa Tenggara": {
+              "n_cells": 1448,
+              "n_pos": 373,
+              "pos_rate": 0.2576,
+              "f1_pos": 0.5317,
+              "f1_macro": 0.6282,
+              "pr_auc": 0.4912,
+              "roc_auc": 0.7657,
+              "precision_pos": 0.4077,
+              "recall_pos": 0.7641,
+              "accuracy": 0.6533,
+              "fpr": 0.3851,
+              "brier_score": 0.165696,
+              "ece_10bin": 0.057818,
+              "mean_pred_prob": 0.291191,
+              "confusion_matrix": {
+                "tn": 661,
+                "fp": 414,
+                "fn": 88,
+                "tp": 285
+              }
+            },
+            "Jawa": {
+              "n_cells": 3898,
+              "n_pos": 90,
+              "pos_rate": 0.0231,
+              "f1_pos": 0.2533,
+              "f1_macro": 0.6193,
+              "pr_auc": 0.2382,
+              "roc_auc": 0.8977,
+              "precision_pos": 0.3167,
+              "recall_pos": 0.2111,
+              "accuracy": 0.9713,
+              "fpr": 0.0108,
+              "brier_score": 0.019895,
+              "ece_10bin": 0.007381,
+              "mean_pred_prob": 0.030044,
+              "confusion_matrix": {
+                "tn": 3767,
+                "fp": 41,
+                "fn": 71,
+                "tp": 19
+              }
+            },
+            "Kalimantan": {
+              "n_cells": 4251,
+              "n_pos": 1217,
+              "pos_rate": 0.2863,
+              "f1_pos": 0.5729,
+              "f1_macro": 0.6372,
+              "pr_auc": 0.5064,
+              "roc_auc": 0.7636,
+              "precision_pos": 0.4393,
+              "recall_pos": 0.8233,
+              "accuracy": 0.6486,
+              "fpr": 0.4216,
+              "brier_score": 0.170233,
+              "ece_10bin": 0.023888,
+              "mean_pred_prob": 0.310173,
+              "confusion_matrix": {
+                "tn": 1755,
+                "fp": 1279,
+                "fn": 215,
+                "tp": 1002
+              }
+            },
+            "Maluku & Papua": {
+              "n_cells": 1888,
+              "n_pos": 1240,
+              "pos_rate": 0.6568,
+              "f1_pos": 0.8185,
+              "f1_macro": 0.655,
+              "pr_auc": 0.8289,
+              "roc_auc": 0.7497,
+              "precision_pos": 0.7382,
+              "recall_pos": 0.9185,
+              "accuracy": 0.7325,
+              "fpr": 0.6235,
+              "brier_score": 0.215607,
+              "ece_10bin": 0.176135,
+              "mean_pred_prob": 0.480644,
+              "confusion_matrix": {
+                "tn": 244,
+                "fp": 404,
+                "fn": 101,
+                "tp": 1139
+              }
+            },
+            "Sulawesi": {
+              "n_cells": 2713,
+              "n_pos": 526,
+              "pos_rate": 0.1939,
+              "f1_pos": 0.5128,
+              "f1_macro": 0.6773,
+              "pr_auc": 0.4622,
+              "roc_auc": 0.8019,
+              "precision_pos": 0.4241,
+              "recall_pos": 0.6483,
+              "accuracy": 0.7612,
+              "fpr": 0.2117,
+              "brier_score": 0.127513,
+              "ece_10bin": 0.027889,
+              "mean_pred_prob": 0.218343,
+              "confusion_matrix": {
+                "tn": 1724,
+                "fp": 463,
+                "fn": 185,
+                "tp": 341
+              }
+            },
+            "Sumatera": {
+              "n_cells": 6919,
+              "n_pos": 977,
+              "pos_rate": 0.1412,
+              "f1_pos": 0.3949,
+              "f1_macro": 0.6327,
+              "pr_auc": 0.3394,
+              "roc_auc": 0.7716,
+              "precision_pos": 0.3292,
+              "recall_pos": 0.4933,
+              "accuracy": 0.7865,
+              "fpr": 0.1653,
+              "brier_score": 0.109117,
+              "ece_10bin": 0.041038,
+              "mean_pred_prob": 0.181906,
+              "confusion_matrix": {
+                "tn": 4960,
+                "fp": 982,
+                "fn": 495,
+                "tp": 482
+              }
+            }
+          },
+          "by_is_urban": {
+            "urban": {
+              "n_cells": 5579,
+              "n_pos": 117,
+              "pos_rate": 0.021,
+              "f1_pos": 0.2741,
+              "f1_macro": 0.6305,
+              "pr_auc": 0.2065,
+              "roc_auc": 0.848,
+              "precision_pos": 0.3375,
+              "recall_pos": 0.2308,
+              "accuracy": 0.9744,
+              "fpr": 0.0097,
+              "brier_score": 0.018731,
+              "ece_10bin": 0.003186,
+              "mean_pred_prob": 0.024024,
+              "confusion_matrix": {
+                "tn": 5409,
+                "fp": 53,
+                "fn": 90,
+                "tp": 27
+              }
+            },
+            "rural": {
+              "n_cells": 15538,
+              "n_pos": 4306,
+              "pos_rate": 0.2771,
+              "f1_pos": 0.5852,
+              "f1_macro": 0.6777,
+              "pr_auc": 0.5829,
+              "roc_auc": 0.7914,
+              "precision_pos": 0.4787,
+              "recall_pos": 0.7527,
+              "accuracy": 0.7043,
+              "fpr": 0.3143,
+              "brier_score": 0.157332,
+              "ece_10bin": 0.024702,
+              "mean_pred_prob": 0.288435,
+              "confusion_matrix": {
+                "tn": 7702,
+                "fp": 3530,
+                "fn": 1065,
+                "tp": 3241
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "secondary_cv_groupkfold": {
+    "cv_scheme": "GroupKFold(n_splits=5)",
+    "folds": [
+      {
+        "fold": 0,
+        "n_val": 4168,
+        "n_provinces_val": 7,
+        "val_pos_rate": 0.1639
+      },
+      {
+        "fold": 1,
+        "n_val": 4308,
+        "n_provinces_val": 7,
+        "val_pos_rate": 0.2874
+      },
+      {
+        "fold": 2,
+        "n_val": 4154,
+        "n_provinces_val": 6,
+        "val_pos_rate": 0.1543
+      },
+      {
+        "fold": 3,
+        "n_val": 4258,
+        "n_provinces_val": 7,
+        "val_pos_rate": 0.2095
+      },
+      {
+        "fold": 4,
+        "n_val": 4229,
+        "n_provinces_val": 7,
+        "val_pos_rate": 0.2291
+      }
+    ],
+    "models": {
+      "dummy_majority": {
+        "label": "Dummy (Most Frequent)",
+        "oof_metrics": {
+          "n_cells": 21117,
+          "n_pos": 4423,
+          "pos_rate": 0.2095,
+          "f1_pos": 0.0,
+          "f1_macro": 0.4415,
+          "pr_auc": 0.1826,
+          "roc_auc": 0.4197,
+          "precision_pos": 0.0,
+          "recall_pos": 0.0,
+          "accuracy": 0.7905,
+          "fpr": 0.0,
+          "brier_score": 0.166897,
+          "ece_10bin": 0.039747,
+          "mean_pred_prob": 0.209258,
+          "confusion_matrix": {
+            "tn": 16694,
+            "fp": 0,
+            "fn": 4423,
+            "tp": 0
+          }
+        },
+        "fold_mean_std": {
+          "f1_pos": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "f1_macro": {
+            "mean": 0.4413,
+            "std": 0.017
+          },
+          "pr_auc": {
+            "mean": 0.2088,
+            "std": 0.0538
+          },
+          "roc_auc": {
+            "mean": 0.5,
+            "std": 0.0
+          },
+          "precision_pos": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "recall_pos": {
+            "mean": 0.0,
+            "std": 0.0
+          },
+          "accuracy": {
+            "mean": 0.7912,
+            "std": 0.0538
+          },
+          "brier_score": {
+            "mean": 0.1665,
+            "std": 0.0319
+          },
+          "ece_10bin": {
+            "mean": 0.0496,
+            "std": 0.0382
+          }
+        },
+        "tuned_thresholds": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "median_threshold": 0.5,
+        "timing_sec": {
+          "wall_clock_cv": 0.03,
+          "fit_sum": 0.01,
+          "predict_sum": 0.0
+        },
+        "per_fold": [
+          {
+            "n_cells": 4168,
+            "n_pos": 683,
+            "pos_rate": 0.1639,
+            "f1_pos": 0.0,
+            "f1_macro": 0.4554,
+            "pr_auc": 0.1639,
+            "roc_auc": 0.5,
+            "precision_pos": 0.0,
+            "recall_pos": 0.0,
+            "accuracy": 0.8361,
+            "fpr": 0.0,
+            "brier_score": 0.140241,
+            "ece_10bin": 0.056794,
+            "mean_pred_prob": 0.220662,
+            "confusion_matrix": {
+              "tn": 3485,
+              "fp": 0,
+              "fn": 683,
+              "tp": 0
+            },
+            "fold": 0,
+            "threshold": 0.5
+          },
+          {
+            "n_cells": 4308,
+            "n_pos": 1238,
+            "pos_rate": 0.2874,
+            "f1_pos": 0.0,
+            "f1_macro": 0.4161,
+            "pr_auc": 0.2874,
+            "roc_auc": 0.5,
+            "precision_pos": 0.0,
+            "recall_pos": 0.0,
+            "accuracy": 0.7126,
+            "fpr": 0.0,
+            "brier_score": 0.214372,
+            "ece_10bin": 0.097891,
+            "mean_pred_prob": 0.189482,
+            "confusion_matrix": {
+              "tn": 3070,
+              "fp": 0,
+              "fn": 1238,
+              "tp": 0
+            },
+            "fold": 1,
+            "threshold": 0.5
+          },
+          {
+            "n_cells": 4154,
+            "n_pos": 641,
+            "pos_rate": 0.1543,
+            "f1_pos": 0.0,
+            "f1_macro": 0.4582,
+            "pr_auc": 0.1543,
+            "roc_auc": 0.5,
+            "precision_pos": 0.0,
+            "recall_pos": 0.0,
+            "accuracy": 0.8457,
+            "fpr": 0.0,
+            "brier_score": 0.13521,
+            "ece_10bin": 0.068647,
+            "mean_pred_prob": 0.222956,
+            "confusion_matrix": {
+              "tn": 3513,
+              "fp": 0,
+              "fn": 641,
+              "tp": 0
+            },
+            "fold": 2,
+            "threshold": 0.5
+          },
+          {
+            "n_cells": 4258,
+            "n_pos": 892,
+            "pos_rate": 0.2095,
+            "f1_pos": 0.0,
+            "f1_macro": 0.4415,
+            "pr_auc": 0.2095,
+            "roc_auc": 0.5,
+            "precision_pos": 0.0,
+            "recall_pos": 0.0,
+            "accuracy": 0.7905,
+            "fpr": 0.0,
+            "brier_score": 0.165603,
+            "ece_10bin": 4.5e-05,
+            "mean_pred_prob": 0.209443,
+            "confusion_matrix": {
+              "tn": 3366,
+              "fp": 0,
+              "fn": 892,
+              "tp": 0
+            },
+            "fold": 3,
+            "threshold": 0.5
+          },
+          {
+            "n_cells": 4229,
+            "n_pos": 969,
+            "pos_rate": 0.2291,
+            "f1_pos": 0.0,
+            "f1_macro": 0.4353,
+            "pr_auc": 0.2291,
+            "roc_auc": 0.5,
+            "precision_pos": 0.0,
+            "recall_pos": 0.0,
+            "accuracy": 0.7709,
+            "fpr": 0.0,
+            "brier_score": 0.177236,
+            "ece_10bin": 0.024608,
+            "mean_pred_prob": 0.204524,
+            "confusion_matrix": {
+              "tn": 3260,
+              "fp": 0,
+              "fn": 969,
+              "tp": 0
+            },
+            "fold": 4,
+            "threshold": 0.5
+          }
+        ]
+      },
+      "logreg_balanced": {
+        "label": "Logistic Regression",
+        "oof_metrics": {
+          "n_cells": 21117,
+          "n_pos": 4423,
+          "pos_rate": 0.2095,
+          "f1_pos": 0.5909,
+          "f1_macro": 0.7263,
+          "pr_auc": 0.5624,
+          "roc_auc": 0.8249,
+          "precision_pos": 0.5046,
+          "recall_pos": 0.7126,
+          "accuracy": 0.7933,
+          "fpr": 0.1853,
+          "brier_score": 0.132549,
+          "ece_10bin": 0.03013,
+          "mean_pred_prob": 0.205595,
+          "confusion_matrix": {
+            "tn": 13600,
+            "fp": 3094,
+            "fn": 1271,
+            "tp": 3152
+          }
+        },
+        "fold_mean_std": {
+          "f1_pos": {
+            "mean": 0.5909,
+            "std": 0.0563
+          },
+          "f1_macro": {
+            "mean": 0.7219,
+            "std": 0.0563
+          },
+          "pr_auc": {
+            "mean": 0.6087,
+            "std": 0.1011
+          },
+          "roc_auc": {
+            "mean": 0.8547,
+            "std": 0.041
+          },
+          "precision_pos": {
+            "mean": 0.5307,
+            "std": 0.0974
+          },
+          "recall_pos": {
+            "mean": 0.6908,
+            "std": 0.1143
+          },
+          "accuracy": {
+            "mean": 0.7941,
+            "std": 0.0878
+          },
+          "brier_score": {
+            "mean": 0.1323,
+            "std": 0.0391
+          },
+          "ece_10bin": {
+            "mean": 0.0538,
+            "std": 0.0468
+          }
+        },
+        "tuned_thresholds": [
+          0.25,
+          0.22,
+          0.24,
+          0.28,
+          0.27
+        ],
+        "median_threshold": 0.25,
+        "timing_sec": {
+          "wall_clock_cv": 6.55,
+          "fit_sum": 6.51,
+          "predict_sum": 0.02
+        },
+        "per_fold": [
+          {
+            "n_cells": 4168,
+            "n_pos": 683,
+            "pos_rate": 0.1639,
+            "f1_pos": 0.5443,
+            "f1_macro": 0.7161,
+            "pr_auc": 0.5068,
+            "roc_auc": 0.8614,
+            "precision_pos": 0.4652,
+            "recall_pos": 0.6559,
+            "accuracy": 0.8201,
+            "fpr": 0.1478,
+            "brier_score": 0.103021,
+            "ece_10bin": 0.029398,
+            "mean_pred_prob": 0.156173,
+            "confusion_matrix": {
+              "tn": 2970,
+              "fp": 515,
+              "fn": 235,
+              "tp": 448
+            },
+            "fold": 0,
+            "threshold": 0.25
+          },
+          {
+            "n_cells": 4308,
+            "n_pos": 1238,
+            "pos_rate": 0.2874,
+            "f1_pos": 0.6042,
+            "f1_macro": 0.6588,
+            "pr_auc": 0.6307,
+            "roc_auc": 0.8234,
+            "precision_pos": 0.4592,
+            "recall_pos": 0.8829,
+            "accuracy": 0.6676,
+            "fpr": 0.4192,
+            "brier_score": 0.193802,
+            "ece_10bin": 0.129643,
+            "mean_pred_prob": 0.224855,
+            "confusion_matrix": {
+              "tn": 1783,
+              "fp": 1287,
+              "fn": 145,
+              "tp": 1093
+            },
+            "fold": 1,
+            "threshold": 0.22
+          },
+          {
+            "n_cells": 4154,
+            "n_pos": 641,
+            "pos_rate": 0.1543,
+            "f1_pos": 0.5984,
+            "f1_macro": 0.7636,
+            "pr_auc": 0.6611,
+            "roc_auc": 0.892,
+            "precision_pos": 0.6141,
+            "recall_pos": 0.5835,
+            "accuracy": 0.8792,
+            "fpr": 0.0669,
+            "brier_score": 0.127081,
+            "ece_10bin": 0.067568,
+            "mean_pred_prob": 0.221877,
+            "confusion_matrix": {
+              "tn": 3278,
+              "fp": 235,
+              "fn": 267,
+              "tp": 374
+            },
+            "fold": 2,
+            "threshold": 0.24
+          },
+          {
+            "n_cells": 4258,
+            "n_pos": 892,
+            "pos_rate": 0.2095,
+            "f1_pos": 0.6743,
+            "f1_macro": 0.7926,
+            "pr_auc": 0.7384,
+            "roc_auc": 0.8943,
+            "precision_pos": 0.6578,
+            "recall_pos": 0.6917,
+            "accuracy": 0.86,
+            "fpr": 0.0954,
+            "brier_score": 0.095327,
+            "ece_10bin": 0.014547,
+            "mean_pred_prob": 0.197591,
+            "confusion_matrix": {
+              "tn": 3045,
+              "fp": 321,
+              "fn": 275,
+              "tp": 617
+            },
+            "fold": 3,
+            "threshold": 0.28
+          },
+          {
+            "n_cells": 4229,
+            "n_pos": 969,
+            "pos_rate": 0.2291,
+            "f1_pos": 0.5333,
+            "f1_macro": 0.6782,
+            "pr_auc": 0.5064,
+            "roc_auc": 0.8022,
+            "precision_pos": 0.4572,
+            "recall_pos": 0.6398,
+            "accuracy": 0.7434,
+            "fpr": 0.2258,
+            "brier_score": 0.142101,
+            "ece_10bin": 0.027881,
+            "mean_pred_prob": 0.226748,
+            "confusion_matrix": {
+              "tn": 2524,
+              "fp": 736,
+              "fn": 349,
+              "tp": 620
+            },
+            "fold": 4,
+            "threshold": 0.27
+          }
+        ]
+      },
+      "svc_rbf": {
+        "label": "SVC (RBF + Platt)",
+        "oof_metrics": {
+          "n_cells": 21117,
+          "n_pos": 4423,
+          "pos_rate": 0.2095,
+          "f1_pos": 0.4816,
+          "f1_macro": 0.6059,
+          "pr_auc": 0.5069,
+          "roc_auc": 0.8046,
+          "precision_pos": 0.347,
+          "recall_pos": 0.7872,
+          "accuracy": 0.6451,
+          "fpr": 0.3926,
+          "brier_score": 0.132147,
+          "ece_10bin": 0.04209,
+          "mean_pred_prob": 0.196186,
+          "confusion_matrix": {
+            "tn": 10140,
+            "fp": 6554,
+            "fn": 941,
+            "tp": 3482
+          }
+        },
+        "fold_mean_std": {
+          "f1_pos": {
+            "mean": 0.455,
+            "std": 0.1199
+          },
+          "f1_macro": {
+            "mean": 0.5785,
+            "std": 0.0791
+          },
+          "pr_auc": {
+            "mean": 0.5369,
+            "std": 0.1053
+          },
+          "roc_auc": {
+            "mean": 0.829,
+            "std": 0.048
+          },
+          "precision_pos": {
+            "mean": 0.3428,
+            "std": 0.032
+          },
+          "recall_pos": {
+            "mean": 0.7811,
+            "std": 0.3277
+          },
+          "accuracy": {
+            "mean": 0.646,
+            "std": 0.1157
+          },
+          "brier_score": {
+            "mean": 0.1318,
+            "std": 0.0337
+          },
+          "ece_10bin": {
+            "mean": 0.0635,
+            "std": 0.0341
+          }
+        },
+        "tuned_thresholds": [
+          0.14,
+          0.12,
+          0.13,
+          0.18,
+          0.14
+        ],
+        "median_threshold": 0.14,
+        "timing_sec": {
+          "wall_clock_cv": 122.51,
+          "fit_sum": 557.22,
+          "predict_sum": 25.99
+        },
+        "per_fold": [
+          {
+            "n_cells": 4168,
+            "n_pos": 683,
+            "pos_rate": 0.1639,
+            "f1_pos": 0.4678,
+            "f1_macro": 0.6006,
+            "pr_auc": 0.5092,
+            "roc_auc": 0.8656,
+            "precision_pos": 0.31,
+            "recall_pos": 0.9531,
+            "accuracy": 0.6447,
+            "fpr": 0.4158,
+            "brier_score": 0.103082,
+            "ece_10bin": 0.043898,
+            "mean_pred_prob": 0.195329,
+            "confusion_matrix": {
+              "tn": 2036,
+              "fp": 1449,
+              "fn": 32,
+              "tp": 651
+            },
+            "fold": 0,
+            "threshold": 0.14
+          },
+          {
+            "n_cells": 4308,
+            "n_pos": 1238,
+            "pos_rate": 0.2874,
+            "f1_pos": 0.5198,
+            "f1_macro": 0.4709,
+            "pr_auc": 0.6296,
+            "roc_auc": 0.8312,
+            "precision_pos": 0.3527,
+            "recall_pos": 0.9879,
+            "accuracy": 0.4754,
+            "fpr": 0.7313,
+            "brier_score": 0.156215,
+            "ece_10bin": 0.078953,
+            "mean_pred_prob": 0.28096,
+            "confusion_matrix": {
+              "tn": 825,
+              "fp": 2245,
+              "fn": 15,
+              "tp": 1223
+            },
+            "fold": 1,
+            "threshold": 0.12
+          },
+          {
+            "n_cells": 4154,
+            "n_pos": 641,
+            "pos_rate": 0.1543,
+            "f1_pos": 0.5288,
+            "f1_macro": 0.6862,
+            "pr_auc": 0.6389,
+            "roc_auc": 0.8824,
+            "precision_pos": 0.3831,
+            "recall_pos": 0.8534,
+            "accuracy": 0.7653,
+            "fpr": 0.2508,
+            "brier_score": 0.090002,
+            "ece_10bin": 0.041941,
+            "mean_pred_prob": 0.140403,
+            "confusion_matrix": {
+              "tn": 2632,
+              "fp": 881,
+              "fn": 94,
+              "tp": 547
+            },
+            "fold": 2,
+            "threshold": 0.13
+          },
+          {
+            "n_cells": 4258,
+            "n_pos": 892,
+            "pos_rate": 0.2095,
+            "f1_pos": 0.2446,
+            "f1_macro": 0.5434,
+            "pr_auc": 0.3804,
+            "roc_auc": 0.7633,
+            "precision_pos": 0.3103,
+            "recall_pos": 0.2018,
+            "accuracy": 0.7388,
+            "fpr": 0.1188,
+            "brier_score": 0.167251,
+            "ece_10bin": 0.116637,
+            "mean_pred_prob": 0.104114,
+            "confusion_matrix": {
+              "tn": 2966,
+              "fp": 400,
+              "fn": 712,
+              "tp": 180
+            },
+            "fold": 3,
+            "threshold": 0.18
+          },
+          {
+            "n_cells": 4229,
+            "n_pos": 969,
+            "pos_rate": 0.2291,
+            "f1_pos": 0.5139,
+            "f1_macro": 0.5912,
+            "pr_auc": 0.5264,
+            "roc_auc": 0.8023,
+            "precision_pos": 0.3581,
+            "recall_pos": 0.9092,
+            "accuracy": 0.6058,
+            "fpr": 0.4844,
+            "brier_score": 0.142329,
+            "ece_10bin": 0.036301,
+            "mean_pred_prob": 0.258173,
+            "confusion_matrix": {
+              "tn": 1681,
+              "fp": 1579,
+              "fn": 88,
+              "tp": 881
+            },
+            "fold": 4,
+            "threshold": 0.14
+          }
+        ]
+      },
+      "rf_balanced": {
+        "label": "Random Forest",
+        "oof_metrics": {
+          "n_cells": 21117,
+          "n_pos": 4423,
+          "pos_rate": 0.2095,
+          "f1_pos": 0.5882,
+          "f1_macro": 0.7252,
+          "pr_auc": 0.6024,
+          "roc_auc": 0.8555,
+          "precision_pos": 0.5051,
+          "recall_pos": 0.704,
+          "accuracy": 0.7935,
+          "fpr": 0.1828,
+          "brier_score": 0.116921,
+          "ece_10bin": 0.009166,
+          "mean_pred_prob": 0.208535,
+          "confusion_matrix": {
+            "tn": 13643,
+            "fp": 3051,
+            "fn": 1309,
+            "tp": 3114
+          }
+        },
+        "fold_mean_std": {
+          "f1_pos": {
+            "mean": 0.5845,
+            "std": 0.055
+          },
+          "f1_macro": {
+            "mean": 0.7211,
+            "std": 0.0416
+          },
+          "pr_auc": {
+            "mean": 0.5963,
+            "std": 0.1001
+          },
+          "roc_auc": {
+            "mean": 0.8519,
+            "std": 0.0409
+          },
+          "precision_pos": {
+            "mean": 0.5108,
+            "std": 0.0595
+          },
+          "recall_pos": {
+            "mean": 0.6891,
+            "std": 0.0824
+          },
+          "accuracy": {
+            "mean": 0.7941,
+            "std": 0.0649
+          },
+          "brier_score": {
+            "mean": 0.1167,
+            "std": 0.0313
+          },
+          "ece_10bin": {
+            "mean": 0.0304,
+            "std": 0.0208
+          }
+        },
+        "tuned_thresholds": [
+          0.34,
+          0.29,
+          0.29,
+          0.27,
+          0.31
+        ],
+        "median_threshold": 0.29,
+        "timing_sec": {
+          "wall_clock_cv": 62.61,
+          "fit_sum": 61.3,
+          "predict_sum": 1.17
+        },
+        "per_fold": [
+          {
+            "n_cells": 4168,
+            "n_pos": 683,
+            "pos_rate": 0.1639,
+            "f1_pos": 0.5364,
+            "f1_macro": 0.7135,
+            "pr_auc": 0.4934,
+            "roc_auc": 0.8612,
+            "precision_pos": 0.4697,
+            "recall_pos": 0.6252,
+            "accuracy": 0.8229,
+            "fpr": 0.1383,
+            "brier_score": 0.102403,
+            "ece_10bin": 0.010909,
+            "mean_pred_prob": 0.166921,
+            "confusion_matrix": {
+              "tn": 3003,
+              "fp": 482,
+              "fn": 256,
+              "tp": 427
+            },
+            "fold": 0,
+            "threshold": 0.34
+          },
+          {
+            "n_cells": 4308,
+            "n_pos": 1238,
+            "pos_rate": 0.2874,
+            "f1_pos": 0.6289,
+            "f1_macro": 0.7059,
+            "pr_auc": 0.6196,
+            "roc_auc": 0.8293,
+            "precision_pos": 0.5149,
+            "recall_pos": 0.8078,
+            "accuracy": 0.7261,
+            "fpr": 0.3068,
+            "brier_score": 0.14908,
+            "ece_10bin": 0.029576,
+            "mean_pred_prob": 0.276116,
+            "confusion_matrix": {
+              "tn": 2128,
+              "fp": 942,
+              "fn": 238,
+              "tp": 1000
+            },
+            "fold": 1,
+            "threshold": 0.29
+          },
+          {
+            "n_cells": 4154,
+            "n_pos": 641,
+            "pos_rate": 0.1543,
+            "f1_pos": 0.5987,
+            "f1_macro": 0.7606,
+            "pr_auc": 0.6566,
+            "roc_auc": 0.8886,
+            "precision_pos": 0.5726,
+            "recall_pos": 0.6271,
+            "accuracy": 0.8702,
+            "fpr": 0.0854,
+            "brier_score": 0.083043,
+            "ece_10bin": 0.023367,
+            "mean_pred_prob": 0.139991,
+            "confusion_matrix": {
+              "tn": 3213,
+              "fp": 300,
+              "fn": 239,
+              "tp": 402
+            },
+            "fold": 2,
+            "threshold": 0.29
+          },
+          {
+            "n_cells": 4258,
+            "n_pos": 892,
+            "pos_rate": 0.2095,
+            "f1_pos": 0.6406,
+            "f1_macro": 0.7626,
+            "pr_auc": 0.718,
+            "roc_auc": 0.8875,
+            "precision_pos": 0.5628,
+            "recall_pos": 0.7433,
+            "accuracy": 0.8253,
+            "fpr": 0.153,
+            "brier_score": 0.097898,
+            "ece_10bin": 0.022443,
+            "mean_pred_prob": 0.201472,
+            "confusion_matrix": {
+              "tn": 2851,
+              "fp": 515,
+              "fn": 229,
+              "tp": 663
+            },
+            "fold": 3,
+            "threshold": 0.27
+          },
+          {
+            "n_cells": 4229,
+            "n_pos": 969,
+            "pos_rate": 0.2291,
+            "f1_pos": 0.5177,
+            "f1_macro": 0.6631,
+            "pr_auc": 0.4938,
+            "roc_auc": 0.7928,
+            "precision_pos": 0.4338,
+            "recall_pos": 0.6419,
+            "accuracy": 0.7259,
+            "fpr": 0.2491,
+            "brier_score": 0.150903,
+            "ece_10bin": 0.065651,
+            "mean_pred_prob": 0.255147,
+            "confusion_matrix": {
+              "tn": 2448,
+              "fp": 812,
+              "fn": 347,
+              "tp": 622
+            },
+            "fold": 4,
+            "threshold": 0.31
+          }
+        ]
+      },
+      "lgbm_balanced": {
+        "label": "LightGBM",
+        "oof_metrics": {
+          "n_cells": 21117,
+          "n_pos": 4423,
+          "pos_rate": 0.2095,
+          "f1_pos": 0.5742,
+          "f1_macro": 0.7077,
+          "pr_auc": 0.5727,
+          "roc_auc": 0.8441,
+          "precision_pos": 0.4672,
+          "recall_pos": 0.7447,
+          "accuracy": 0.7687,
+          "fpr": 0.225,
+          "brier_score": 0.121233,
+          "ece_10bin": 0.01411,
+          "mean_pred_prob": 0.219094,
+          "confusion_matrix": {
+            "tn": 12938,
+            "fp": 3756,
+            "fn": 1129,
+            "tp": 3294
+          }
+        },
+        "fold_mean_std": {
+          "f1_pos": {
+            "mean": 0.5716,
+            "std": 0.0382
+          },
+          "f1_macro": {
+            "mean": 0.7044,
+            "std": 0.0322
+          },
+          "pr_auc": {
+            "mean": 0.571,
+            "std": 0.0676
+          },
+          "roc_auc": {
+            "mean": 0.8412,
+            "std": 0.0378
+          },
+          "precision_pos": {
+            "mean": 0.4689,
+            "std": 0.0462
+          },
+          "recall_pos": {
+            "mean": 0.7374,
+            "std": 0.0541
+          },
+          "accuracy": {
+            "mean": 0.7692,
+            "std": 0.0584
+          },
+          "brier_score": {
+            "mean": 0.1209,
+            "std": 0.029
+          },
+          "ece_10bin": {
+            "mean": 0.031,
+            "std": 0.0047
+          }
+        },
+        "tuned_thresholds": [
+          0.29,
+          0.26,
+          0.29,
+          0.27,
+          0.29
+        ],
+        "median_threshold": 0.29,
+        "timing_sec": {
+          "wall_clock_cv": 24.4,
+          "fit_sum": 24.09,
+          "predict_sum": 0.27
+        },
+        "per_fold": [
+          {
+            "n_cells": 4168,
+            "n_pos": 683,
+            "pos_rate": 0.1639,
+            "f1_pos": 0.524,
+            "f1_macro": 0.6919,
+            "pr_auc": 0.5052,
+            "roc_auc": 0.8522,
+            "precision_pos": 0.4094,
+            "recall_pos": 0.7277,
+            "accuracy": 0.7833,
+            "fpr": 0.2057,
+            "brier_score": 0.105053,
+            "ece_10bin": 0.027131,
+            "mean_pred_prob": 0.190485,
+            "confusion_matrix": {
+              "tn": 2768,
+              "fp": 717,
+              "fn": 186,
+              "tp": 497
+            },
+            "fold": 0,
+            "threshold": 0.29
+          },
+          {
+            "n_cells": 4308,
+            "n_pos": 1238,
+            "pos_rate": 0.2874,
+            "f1_pos": 0.6081,
+            "f1_macro": 0.687,
+            "pr_auc": 0.6146,
+            "roc_auc": 0.8118,
+            "precision_pos": 0.4937,
+            "recall_pos": 0.7916,
+            "accuracy": 0.7068,
+            "fpr": 0.3274,
+            "brier_score": 0.155663,
+            "ece_10bin": 0.035434,
+            "mean_pred_prob": 0.261999,
+            "confusion_matrix": {
+              "tn": 2065,
+              "fp": 1005,
+              "fn": 258,
+              "tp": 980
+            },
+            "fold": 1,
+            "threshold": 0.26
+          },
+          {
+            "n_cells": 4154,
+            "n_pos": 641,
+            "pos_rate": 0.1543,
+            "f1_pos": 0.5925,
+            "f1_macro": 0.7526,
+            "pr_auc": 0.6422,
+            "roc_auc": 0.8883,
+            "precision_pos": 0.5267,
+            "recall_pos": 0.6771,
+            "accuracy": 0.8563,
+            "fpr": 0.111,
+            "brier_score": 0.084671,
+            "ece_10bin": 0.036344,
+            "mean_pred_prob": 0.167395,
+            "confusion_matrix": {
+              "tn": 3123,
+              "fp": 390,
+              "fn": 207,
+              "tp": 434
+            },
+            "fold": 2,
+            "threshold": 0.29
+          },
+          {
+            "n_cells": 4258,
+            "n_pos": 892,
+            "pos_rate": 0.2095,
+            "f1_pos": 0.5963,
+            "f1_macro": 0.7199,
+            "pr_auc": 0.6002,
+            "roc_auc": 0.859,
+            "precision_pos": 0.4771,
+            "recall_pos": 0.7948,
+            "accuracy": 0.7745,
+            "fpr": 0.2308,
+            "brier_score": 0.114972,
+            "ece_10bin": 0.030195,
+            "mean_pred_prob": 0.221352,
+            "confusion_matrix": {
+              "tn": 2589,
+              "fp": 777,
+              "fn": 183,
+              "tp": 709
+            },
+            "fold": 3,
+            "threshold": 0.27
+          },
+          {
+            "n_cells": 4229,
+            "n_pos": 969,
+            "pos_rate": 0.2291,
+            "f1_pos": 0.5371,
+            "f1_macro": 0.6708,
+            "pr_auc": 0.4926,
+            "roc_auc": 0.7945,
+            "precision_pos": 0.4374,
+            "recall_pos": 0.6956,
+            "accuracy": 0.7252,
+            "fpr": 0.266,
+            "brier_score": 0.144324,
+            "ece_10bin": 0.025983,
+            "mean_pred_prob": 0.25209,
+            "confusion_matrix": {
+              "tn": 2393,
+              "fp": 867,
+              "fn": 295,
+              "tp": 674
+            },
+            "fold": 4,
+            "threshold": 0.29
+          }
+        ]
+      }
+    }
+  },
+  "cv_benchmark_comparison": [
+    {
+      "model": "dummy_majority",
+      "label": "Dummy (Most Frequent)",
+      "sgkf_pr_auc": 0.2027,
+      "gkf_pr_auc": 0.1826,
+      "sgkf_roc_auc": 0.4829,
+      "gkf_roc_auc": 0.4197,
+      "sgkf_f1_pos": 0.0,
+      "gkf_f1_pos": 0.0,
+      "sgkf_f1_macro": 0.4415,
+      "gkf_f1_macro": 0.4415,
+      "sgkf_brier_score": 0.165637,
+      "sgkf_ece_10bin": 0.000106
+    },
+    {
+      "model": "logreg_balanced",
+      "label": "Logistic Regression",
+      "sgkf_pr_auc": 0.6177,
+      "gkf_pr_auc": 0.5624,
+      "sgkf_roc_auc": 0.8549,
+      "gkf_roc_auc": 0.8249,
+      "sgkf_f1_pos": 0.5862,
+      "gkf_f1_pos": 0.5909,
+      "sgkf_f1_macro": 0.7257,
+      "gkf_f1_macro": 0.7263,
+      "sgkf_brier_score": 0.117264,
+      "sgkf_ece_10bin": 0.027775
+    },
+    {
+      "model": "svc_rbf",
+      "label": "SVC (RBF + Platt)",
+      "sgkf_pr_auc": 0.479,
+      "gkf_pr_auc": 0.5069,
+      "sgkf_roc_auc": 0.7996,
+      "gkf_roc_auc": 0.8046,
+      "sgkf_f1_pos": 0.4909,
+      "gkf_f1_pos": 0.4816,
+      "sgkf_f1_macro": 0.6296,
+      "gkf_f1_macro": 0.6059,
+      "sgkf_brier_score": 0.13484,
+      "sgkf_ece_10bin": 0.037562
+    },
+    {
+      "model": "rf_balanced",
+      "label": "Random Forest",
+      "sgkf_pr_auc": 0.6091,
+      "gkf_pr_auc": 0.6024,
+      "sgkf_roc_auc": 0.8572,
+      "gkf_roc_auc": 0.8555,
+      "sgkf_f1_pos": 0.5919,
+      "gkf_f1_pos": 0.5882,
+      "sgkf_f1_macro": 0.7251,
+      "gkf_f1_macro": 0.7252,
+      "sgkf_brier_score": 0.116176,
+      "sgkf_ece_10bin": 0.009723
+    },
+    {
+      "model": "lgbm_balanced",
+      "label": "LightGBM",
+      "sgkf_pr_auc": 0.5759,
+      "gkf_pr_auc": 0.5727,
+      "sgkf_roc_auc": 0.8469,
+      "gkf_roc_auc": 0.8441,
+      "sgkf_f1_pos": 0.5797,
+      "gkf_f1_pos": 0.5742,
+      "sgkf_f1_macro": 0.7134,
+      "gkf_f1_macro": 0.7077,
+      "sgkf_brier_score": 0.120714,
+      "sgkf_ece_10bin": 0.018877
+    }
+  ],
+  "ablation_study": [
+    {
+      "subset": "spatial_geo_only",
+      "label": "Spatial / Geo Only",
+      "n_features": 5,
+      "pr_auc": 0.4098,
+      "roc_auc": 0.7261,
+      "f1_pos": 0.4417,
+      "brier_score": 0.146787,
+      "ece_10bin": 0.017583,
+      "delta_pr_auc_vs_full": -0.1993
+    },
+    {
+      "subset": "bps_macro_only",
+      "label": "BPS Macro Only",
+      "n_features": 11,
+      "pr_auc": 0.4691,
+      "roc_auc": 0.7513,
+      "f1_pos": 0.4526,
+      "brier_score": 0.140801,
+      "ece_10bin": 0.027986,
+      "delta_pr_auc_vs_full": -0.14
+    },
+    {
+      "subset": "local_infra_pop_only",
+      "label": "Local Infra & Population Only",
+      "n_features": 12,
+      "pr_auc": 0.5691,
+      "roc_auc": 0.8362,
+      "f1_pos": 0.573,
+      "brier_score": 0.122296,
+      "ece_10bin": 0.008769,
+      "delta_pr_auc_vs_full": -0.04
+    },
+    {
+      "subset": "geo_plus_bps_no_local",
+      "label": "Geo + BPS Macro (No Local Infra/Pop)",
+      "n_features": 14,
+      "pr_auc": 0.431,
+      "roc_auc": 0.7408,
+      "f1_pos": 0.4654,
+      "brier_score": 0.144524,
+      "ece_10bin": 0.021241,
+      "delta_pr_auc_vs_full": -0.1781
+    },
+    {
+      "subset": "full_all_26_features",
+      "label": "Full All 26 Features",
+      "n_features": 26,
+      "pr_auc": 0.6091,
+      "roc_auc": 0.8572,
+      "f1_pos": 0.5919,
+      "brier_score": 0.116176,
+      "ece_10bin": 0.009723,
+      "delta_pr_auc_vs_full": 0.0
+    }
+  ],
+  "best_model": {
+    "name": "rf_balanced",
+    "label": "Random Forest",
+    "selection_criterion": "primary OOF PR-AUC (tie-break F1_pos) among tree candidates",
+    "median_threshold": 0.29,
+    "platt_coef": 1.322683,
+    "platt_intercept": -0.776469,
+    "refit_time_sec": 3.5
+  },
+  "shap": {
+    "mode": "tree_path_dependent_approximate",
+    "compute_time_sec": 8.07,
+    "top_10_features": [
+      {
+        "rank": 1,
+        "feature": "pop_density_per_km2",
+        "mean_abs_shap": 0.116649,
+        "mean_shap": -0.047231,
+        "std_shap": 0.121456,
+        "corr_with_feature": -0.2803,
+        "direction": "negative"
+      },
+      {
+        "rank": 2,
+        "feature": "population_total",
+        "mean_abs_shap": 0.098185,
+        "mean_shap": -0.041928,
+        "std_shap": 0.103789,
+        "corr_with_feature": -0.2627,
+        "direction": "negative"
+      },
+      {
+        "rank": 3,
+        "feature": "dist_nearest_bts_km",
+        "mean_abs_shap": 0.039291,
+        "mean_shap": -0.015977,
+        "std_shap": 0.047532,
+        "corr_with_feature": 0.5902,
+        "direction": "positive"
+      },
+      {
+        "rank": 4,
+        "feature": "center_lon",
+        "mean_abs_shap": 0.032932,
+        "mean_shap": -0.016925,
+        "std_shap": 0.037858,
+        "corr_with_feature": 0.5449,
+        "direction": "positive"
+      },
+      {
+        "rank": 5,
+        "feature": "bps_pct_desa_nosignal_2025",
+        "mean_abs_shap": 0.031915,
+        "mean_shap": -0.007717,
+        "std_shap": 0.034296,
+        "corr_with_feature": 0.4437,
+        "direction": "positive"
+      },
+      {
+        "rank": 6,
+        "feature": "bps_pct_desa_4g5g_2025",
+        "mean_abs_shap": 0.031057,
+        "mean_shap": -0.008207,
+        "std_shap": 0.035673,
+        "corr_with_feature": -0.7423,
+        "direction": "negative"
+      },
+      {
+        "rank": 7,
+        "feature": "bps_sdg_441b_tik_2025",
+        "mean_abs_shap": 0.03019,
+        "mean_shap": -0.007991,
+        "std_shap": 0.035438,
+        "corr_with_feature": -0.6642,
+        "direction": "negative"
+      },
+      {
+        "rank": 8,
+        "feature": "center_lat",
+        "mean_abs_shap": 0.02342,
+        "mean_shap": -0.012325,
+        "std_shap": 0.030736,
+        "corr_with_feature": -0.0179,
+        "direction": "negative"
+      },
+      {
+        "rank": 9,
+        "feature": "h3_area_km2",
+        "mean_abs_shap": 0.021365,
+        "mean_shap": -0.011797,
+        "std_shap": 0.027423,
+        "corr_with_feature": 0.014,
+        "direction": "positive"
+      },
+      {
+        "rank": 10,
+        "feature": "bps_pct_penduduk_internet_2025",
+        "mean_abs_shap": 0.01767,
+        "mean_shap": -0.004793,
+        "std_shap": 0.020804,
+        "corr_with_feature": -0.7158,
+        "direction": "negative"
+      }
+    ]
+  },
+  "nowcasting_mnar": {
+    "total_mnar_cells": 26768,
+    "pred_underperforming_cells": 25226,
+    "pct_cells_at_risk": 94.24,
+    "total_mnar_population": 9227343.0,
+    "population_at_risk_expected_calibrated": 4961254.6,
+    "pct_population_at_risk_expected_calibrated": 53.77,
+    "population_at_risk_province_ci95": [
+      2546610.0,
+      9110192.8
+    ],
+    "population_high_confidence_ge_070": 3182680.0,
+    "population_moderate_high_ge_050": 4866200.0,
+    "population_at_risk_threshold": 6920575.0,
+    "population_at_risk": 6920575.0,
+    "pct_population_at_risk": 75.0,
+    "population_at_risk_note": "population_at_risk_expected_calibrated (sum(population_total * calibrated risk_prob_underperforming)) is the primary estimator; population_at_risk is kept equal to population_at_risk_threshold (hard cutoff at tuned threshold) for schema continuity.",
+    "mean_risk_prob": 0.6919,
+    "median_risk_prob": 0.7105,
+    "by_pulau": [
+      {
+        "pulau": "Maluku & Papua",
+        "mnar_cells": 7216,
+        "pred_underperforming_cells": 7196,
+        "population_total": 2805610.0,
+        "population_at_risk": 2738186.0,
+        "expected_pop_at_risk": 2254307.7,
+        "mean_risk_prob": 0.9097,
+        "median_risk_prob": 0.9533,
+        "pct_cells_at_risk": 99.72,
+        "pct_pop_at_risk": 97.6,
+        "pct_expected_pop_at_risk": 80.35
+      },
+      {
+        "pulau": "Kalimantan",
+        "mnar_cells": 8372,
+        "pred_underperforming_cells": 8014,
+        "population_total": 1650276.0,
+        "population_at_risk": 1261719.0,
+        "expected_pop_at_risk": 856055.3,
+        "mean_risk_prob": 0.6835,
+        "median_risk_prob": 0.7238,
+        "pct_cells_at_risk": 95.72,
+        "pct_pop_at_risk": 76.46,
+        "pct_expected_pop_at_risk": 51.87
+      },
+      {
+        "pulau": "Sulawesi",
+        "mnar_cells": 3342,
+        "pred_underperforming_cells": 3152,
+        "population_total": 1168294.0,
+        "population_at_risk": 799006.0,
+        "expected_pop_at_risk": 503739.7,
+        "mean_risk_prob": 0.6028,
+        "median_risk_prob": 0.6275,
+        "pct_cells_at_risk": 94.31,
+        "pct_pop_at_risk": 68.39,
+        "pct_expected_pop_at_risk": 43.12
+      },
+      {
+        "pulau": "Bali & Nusa Tenggara",
+        "mnar_cells": 1442,
+        "pred_underperforming_cells": 1349,
+        "population_total": 914833.0,
+        "population_at_risk": 784223.0,
+        "expected_pop_at_risk": 505341.4,
+        "mean_risk_prob": 0.6255,
+        "median_risk_prob": 0.6426,
+        "pct_cells_at_risk": 93.55,
+        "pct_pop_at_risk": 85.72,
+        "pct_expected_pop_at_risk": 55.24
+      },
+      {
+        "pulau": "Sumatera",
+        "mnar_cells": 5841,
+        "pred_underperforming_cells": 5090,
+        "population_total": 2337378.0,
+        "population_at_risk": 1269110.0,
+        "expected_pop_at_risk": 792695.5,
+        "mean_risk_prob": 0.5274,
+        "median_risk_prob": 0.5503,
+        "pct_cells_at_risk": 87.14,
+        "pct_pop_at_risk": 54.3,
+        "pct_expected_pop_at_risk": 33.91
+      },
+      {
+        "pulau": "Jawa",
+        "mnar_cells": 555,
+        "pred_underperforming_cells": 425,
+        "population_total": 350952.0,
+        "population_at_risk": 68331.0,
+        "expected_pop_at_risk": 49115.1,
+        "mean_risk_prob": 0.4275,
+        "median_risk_prob": 0.4783,
+        "pct_cells_at_risk": 76.58,
+        "pct_pop_at_risk": 19.47,
+        "pct_expected_pop_at_risk": 13.99
+      }
+    ],
+    "by_province": [
+      {
+        "adm1_pcode": "ID94",
+        "adm1_name": "Papua",
+        "mnar_cells": 3130,
+        "pred_underperforming_cells": 3130,
+        "population_total": 2106131.0,
+        "population_at_risk": 2106131.0,
+        "expected_pop_at_risk": 1723390.9,
+        "mean_risk_prob": 0.9618,
+        "median_risk_prob": 0.9822,
+        "pct_cells_at_risk": 100.0,
+        "pct_pop_at_risk": 100.0,
+        "pct_expected_pop_at_risk": 81.83
+      },
+      {
+        "adm1_pcode": "ID91",
+        "adm1_name": "Papua Barat",
+        "mnar_cells": 2003,
+        "pred_underperforming_cells": 2003,
+        "population_total": 193592.0,
+        "population_at_risk": 193592.0,
+        "expected_pop_at_risk": 174320.5,
+        "mean_risk_prob": 0.9257,
+        "median_risk_prob": 0.9471,
+        "pct_cells_at_risk": 100.0,
+        "pct_pop_at_risk": 100.0,
+        "pct_expected_pop_at_risk": 90.05
+      },
+      {
+        "adm1_pcode": "ID65",
+        "adm1_name": "Kalimantan Utara",
+        "mnar_cells": 1116,
+        "pred_underperforming_cells": 1115,
+        "population_total": 122759.0,
+        "population_at_risk": 120201.0,
+        "expected_pop_at_risk": 90498.1,
+        "mean_risk_prob": 0.8146,
+        "median_risk_prob": 0.8678,
+        "pct_cells_at_risk": 99.91,
+        "pct_pop_at_risk": 97.92,
+        "pct_expected_pop_at_risk": 73.72
+      },
+      {
+        "adm1_pcode": "ID82",
+        "adm1_name": "Maluku Utara",
+        "mnar_cells": 795,
+        "pred_underperforming_cells": 793,
+        "population_total": 215642.0,
+        "population_at_risk": 209839.0,
+        "expected_pop_at_risk": 170516.8,
+        "mean_risk_prob": 0.7696,
+        "median_risk_prob": 0.7867,
+        "pct_cells_at_risk": 99.75,
+        "pct_pop_at_risk": 97.31,
+        "pct_expected_pop_at_risk": 79.07
+      },
+      {
+        "adm1_pcode": "ID72",
+        "adm1_name": "Sulawesi Tengah",
+        "mnar_cells": 1279,
+        "pred_underperforming_cells": 1265,
+        "population_total": 314131.0,
+        "population_at_risk": 281824.0,
+        "expected_pop_at_risk": 193355.0,
+        "mean_risk_prob": 0.6837,
+        "median_risk_prob": 0.6875,
+        "pct_cells_at_risk": 98.91,
+        "pct_pop_at_risk": 89.72,
+        "pct_expected_pop_at_risk": 61.55
+      },
+      {
+        "adm1_pcode": "ID64",
+        "adm1_name": "Kalimantan Timur",
+        "mnar_cells": 2144,
+        "pred_underperforming_cells": 2119,
+        "population_total": 240303.0,
+        "population_at_risk": 206090.0,
+        "expected_pop_at_risk": 139835.6,
+        "mean_risk_prob": 0.727,
+        "median_risk_prob": 0.7684,
+        "pct_cells_at_risk": 98.83,
+        "pct_pop_at_risk": 85.76,
+        "pct_expected_pop_at_risk": 58.19
+      },
+      {
+        "adm1_pcode": "ID81",
+        "adm1_name": "Maluku",
+        "mnar_cells": 1288,
+        "pred_underperforming_cells": 1270,
+        "population_total": 290245.0,
+        "population_at_risk": 228624.0,
+        "expected_pop_at_risk": 186079.6,
+        "mean_risk_prob": 0.8448,
+        "median_risk_prob": 0.9053,
+        "pct_cells_at_risk": 98.6,
+        "pct_pop_at_risk": 78.77,
+        "pct_expected_pop_at_risk": 64.11
+      },
+      {
+        "adm1_pcode": "ID53",
+        "adm1_name": "Nusa Tenggara Timur",
+        "mnar_cells": 994,
+        "pred_underperforming_cells": 971,
+        "population_total": 810034.0,
+        "population_at_risk": 722944.0,
+        "expected_pop_at_risk": 462759.9,
+        "mean_risk_prob": 0.6682,
+        "median_risk_prob": 0.6913,
+        "pct_cells_at_risk": 97.69,
+        "pct_pop_at_risk": 89.25,
+        "pct_expected_pop_at_risk": 57.13
+      },
+      {
+        "adm1_pcode": "ID75",
+        "adm1_name": "Gorontalo",
+        "mnar_cells": 239,
+        "pred_underperforming_cells": 233,
+        "population_total": 74796.0,
+        "population_at_risk": 52323.0,
+        "expected_pop_at_risk": 32344.1,
+        "mean_risk_prob": 0.6391,
+        "median_risk_prob": 0.6622,
+        "pct_cells_at_risk": 97.49,
+        "pct_pop_at_risk": 69.95,
+        "pct_expected_pop_at_risk": 43.24
+      },
+      {
+        "adm1_pcode": "ID74",
+        "adm1_name": "Sulawesi Tenggara",
+        "mnar_cells": 669,
+        "pred_underperforming_cells": 637,
+        "population_total": 224214.0,
+        "population_at_risk": 160620.0,
+        "expected_pop_at_risk": 97064.9,
+        "mean_risk_prob": 0.5502,
+        "median_risk_prob": 0.5711,
+        "pct_cells_at_risk": 95.22,
+        "pct_pop_at_risk": 71.64,
+        "pct_expected_pop_at_risk": 43.29
+      },
+      {
+        "adm1_pcode": "ID52",
+        "adm1_name": "Nusa Tenggara Barat",
+        "mnar_cells": 399,
+        "pred_underperforming_cells": 378,
+        "population_total": 102287.0,
+        "population_at_risk": 61279.0,
+        "expected_pop_at_risk": 42397.6,
+        "mean_risk_prob": 0.5794,
+        "median_risk_prob": 0.6002,
+        "pct_cells_at_risk": 94.74,
+        "pct_pop_at_risk": 59.91,
+        "pct_expected_pop_at_risk": 41.45
+      },
+      {
+        "adm1_pcode": "ID76",
+        "adm1_name": "Sulawesi Barat",
+        "mnar_cells": 297,
+        "pred_underperforming_cells": 280,
+        "population_total": 161444.0,
+        "population_at_risk": 109439.0,
+        "expected_pop_at_risk": 62519.3,
+        "mean_risk_prob": 0.5155,
+        "median_risk_prob": 0.5367,
+        "pct_cells_at_risk": 94.28,
+        "pct_pop_at_risk": 67.79,
+        "pct_expected_pop_at_risk": 38.73
+      },
+      {
+        "adm1_pcode": "ID62",
+        "adm1_name": "Kalimantan Tengah",
+        "mnar_cells": 2335,
+        "pred_underperforming_cells": 2201,
+        "population_total": 384973.0,
+        "population_at_risk": 267861.0,
+        "expected_pop_at_risk": 168101.5,
+        "mean_risk_prob": 0.6385,
+        "median_risk_prob": 0.6721,
+        "pct_cells_at_risk": 94.26,
+        "pct_pop_at_risk": 69.58,
+        "pct_expected_pop_at_risk": 43.67
+      },
+      {
+        "adm1_pcode": "ID11",
+        "adm1_name": "Aceh",
+        "mnar_cells": 878,
+        "pred_underperforming_cells": 826,
+        "population_total": 157381.0,
+        "population_at_risk": 86814.0,
+        "expected_pop_at_risk": 52009.0,
+        "mean_risk_prob": 0.532,
+        "median_risk_prob": 0.5552,
+        "pct_cells_at_risk": 94.08,
+        "pct_pop_at_risk": 55.16,
+        "pct_expected_pop_at_risk": 33.05
+      },
+      {
+        "adm1_pcode": "ID61",
+        "adm1_name": "Kalimantan Barat",
+        "mnar_cells": 2236,
+        "pred_underperforming_cells": 2102,
+        "population_total": 737837.0,
+        "population_at_risk": 585656.0,
+        "expected_pop_at_risk": 409034.4,
+        "mean_risk_prob": 0.6519,
+        "median_risk_prob": 0.6781,
+        "pct_cells_at_risk": 94.01,
+        "pct_pop_at_risk": 79.37,
+        "pct_expected_pop_at_risk": 55.44
+      },
+      {
+        "adm1_pcode": "ID14",
+        "adm1_name": "Riau",
+        "mnar_cells": 958,
+        "pred_underperforming_cells": 877,
+        "population_total": 512278.0,
+        "population_at_risk": 366878.0,
+        "expected_pop_at_risk": 208983.7,
+        "mean_risk_prob": 0.5067,
+        "median_risk_prob": 0.5202,
+        "pct_cells_at_risk": 91.54,
+        "pct_pop_at_risk": 71.62,
+        "pct_expected_pop_at_risk": 40.79
+      },
+      {
+        "adm1_pcode": "ID13",
+        "adm1_name": "Sumatera Barat",
+        "mnar_cells": 601,
+        "pred_underperforming_cells": 545,
+        "population_total": 175172.0,
+        "population_at_risk": 102884.0,
+        "expected_pop_at_risk": 68535.8,
+        "mean_risk_prob": 0.5874,
+        "median_risk_prob": 0.6202,
+        "pct_cells_at_risk": 90.68,
+        "pct_pop_at_risk": 58.73,
+        "pct_expected_pop_at_risk": 39.12
+      },
+      {
+        "adm1_pcode": "ID63",
+        "adm1_name": "Kalimantan Selatan",
+        "mnar_cells": 541,
+        "pred_underperforming_cells": 477,
+        "population_total": 164404.0,
+        "population_at_risk": 81911.0,
+        "expected_pop_at_risk": 48585.8,
+        "mean_risk_prob": 0.5656,
+        "median_risk_prob": 0.6234,
+        "pct_cells_at_risk": 88.17,
+        "pct_pop_at_risk": 49.82,
+        "pct_expected_pop_at_risk": 29.55
+      },
+      {
+        "adm1_pcode": "ID73",
+        "adm1_name": "Sulawesi Selatan",
+        "mnar_cells": 614,
+        "pred_underperforming_cells": 535,
+        "population_total": 292557.0,
+        "population_at_risk": 161632.0,
+        "expected_pop_at_risk": 93855.8,
+        "mean_risk_prob": 0.5531,
+        "median_risk_prob": 0.6095,
+        "pct_cells_at_risk": 87.13,
+        "pct_pop_at_risk": 55.25,
+        "pct_expected_pop_at_risk": 32.08
+      },
+      {
+        "adm1_pcode": "ID16",
+        "adm1_name": "Sumatera Selatan",
+        "mnar_cells": 993,
+        "pred_underperforming_cells": 863,
+        "population_total": 483331.0,
+        "population_at_risk": 251229.0,
+        "expected_pop_at_risk": 156429.1,
+        "mean_risk_prob": 0.5281,
+        "median_risk_prob": 0.5745,
+        "pct_cells_at_risk": 86.91,
+        "pct_pop_at_risk": 51.98,
+        "pct_expected_pop_at_risk": 32.36
+      },
+      {
+        "adm1_pcode": "ID18",
+        "adm1_name": "Lampung",
+        "mnar_cells": 218,
+        "pred_underperforming_cells": 189,
+        "population_total": 153487.0,
+        "population_at_risk": 86410.0,
+        "expected_pop_at_risk": 54903.9,
+        "mean_risk_prob": 0.5918,
+        "median_risk_prob": 0.6527,
+        "pct_cells_at_risk": 86.7,
+        "pct_pop_at_risk": 56.3,
+        "pct_expected_pop_at_risk": 35.77
+      },
+      {
+        "adm1_pcode": "ID34",
+        "adm1_name": "Daerah Istimewa Yogyakarta",
+        "mnar_cells": 7,
+        "pred_underperforming_cells": 6,
+        "population_total": 1400.0,
+        "population_at_risk": 304.0,
+        "expected_pop_at_risk": 322.6,
+        "mean_risk_prob": 0.3958,
+        "median_risk_prob": 0.4617,
+        "pct_cells_at_risk": 85.71,
+        "pct_pop_at_risk": 21.71,
+        "pct_expected_pop_at_risk": 23.04
+      },
+      {
+        "adm1_pcode": "ID17",
+        "adm1_name": "Bengkulu",
+        "mnar_cells": 279,
+        "pred_underperforming_cells": 236,
+        "population_total": 91244.0,
+        "population_at_risk": 38065.0,
+        "expected_pop_at_risk": 24241.7,
+        "mean_risk_prob": 0.4555,
+        "median_risk_prob": 0.4747,
+        "pct_cells_at_risk": 84.59,
+        "pct_pop_at_risk": 41.72,
+        "pct_expected_pop_at_risk": 26.57
+      },
+      {
+        "adm1_pcode": "ID15",
+        "adm1_name": "Jambi",
+        "mnar_cells": 548,
+        "pred_underperforming_cells": 463,
+        "population_total": 209631.0,
+        "population_at_risk": 93540.0,
+        "expected_pop_at_risk": 65894.6,
+        "mean_risk_prob": 0.5332,
+        "median_risk_prob": 0.581,
+        "pct_cells_at_risk": 84.49,
+        "pct_pop_at_risk": 44.62,
+        "pct_expected_pop_at_risk": 31.43
+      },
+      {
+        "adm1_pcode": "ID12",
+        "adm1_name": "Sumatera Utara",
+        "mnar_cells": 674,
+        "pred_underperforming_cells": 566,
+        "population_total": 378429.0,
+        "population_at_risk": 199104.0,
+        "expected_pop_at_risk": 130059.4,
+        "mean_risk_prob": 0.5719,
+        "median_risk_prob": 0.6209,
+        "pct_cells_at_risk": 83.98,
+        "pct_pop_at_risk": 52.61,
+        "pct_expected_pop_at_risk": 34.37
+      },
+      {
+        "adm1_pcode": "ID71",
+        "adm1_name": "Sulawesi Utara",
+        "mnar_cells": 244,
+        "pred_underperforming_cells": 202,
+        "population_total": 101152.0,
+        "population_at_risk": 33168.0,
+        "expected_pop_at_risk": 24600.6,
+        "mean_risk_prob": 0.5182,
+        "median_risk_prob": 0.5968,
+        "pct_cells_at_risk": 82.79,
+        "pct_pop_at_risk": 32.79,
+        "pct_expected_pop_at_risk": 24.32
+      },
+      {
+        "adm1_pcode": "ID32",
+        "adm1_name": "Jawa Barat",
+        "mnar_cells": 82,
+        "pred_underperforming_cells": 66,
+        "population_total": 69041.0,
+        "population_at_risk": 15122.0,
+        "expected_pop_at_risk": 9290.9,
+        "mean_risk_prob": 0.4804,
+        "median_risk_prob": 0.5772,
+        "pct_cells_at_risk": 80.49,
+        "pct_pop_at_risk": 21.9,
+        "pct_expected_pop_at_risk": 13.46
+      },
+      {
+        "adm1_pcode": "ID33",
+        "adm1_name": "Jawa Tengah",
+        "mnar_cells": 51,
+        "pred_underperforming_cells": 41,
+        "population_total": 20450.0,
+        "population_at_risk": 4721.0,
+        "expected_pop_at_risk": 3356.9,
+        "mean_risk_prob": 0.4436,
+        "median_risk_prob": 0.5008,
+        "pct_cells_at_risk": 80.39,
+        "pct_pop_at_risk": 23.09,
+        "pct_expected_pop_at_risk": 16.42
+      },
+      {
+        "adm1_pcode": "ID21",
+        "adm1_name": "Kepulauan Riau",
+        "mnar_cells": 369,
+        "pred_underperforming_cells": 293,
+        "population_total": 84683.0,
+        "population_at_risk": 26024.0,
+        "expected_pop_at_risk": 17984.5,
+        "mean_risk_prob": 0.5656,
+        "median_risk_prob": 0.6094,
+        "pct_cells_at_risk": 79.4,
+        "pct_pop_at_risk": 30.73,
+        "pct_expected_pop_at_risk": 21.24
+      },
+      {
+        "adm1_pcode": "ID36",
+        "adm1_name": "Banten",
+        "mnar_cells": 67,
+        "pred_underperforming_cells": 52,
+        "population_total": 54652.0,
+        "population_at_risk": 11103.0,
+        "expected_pop_at_risk": 7371.6,
+        "mean_risk_prob": 0.5008,
+        "median_risk_prob": 0.625,
+        "pct_cells_at_risk": 77.61,
+        "pct_pop_at_risk": 20.32,
+        "pct_expected_pop_at_risk": 13.49
+      },
+      {
+        "adm1_pcode": "ID35",
+        "adm1_name": "Jawa Timur",
+        "mnar_cells": 329,
+        "pred_underperforming_cells": 255,
+        "population_total": 195610.0,
+        "population_at_risk": 36744.0,
+        "expected_pop_at_risk": 27967.2,
+        "mean_risk_prob": 0.4082,
+        "median_risk_prob": 0.4591,
+        "pct_cells_at_risk": 77.51,
+        "pct_pop_at_risk": 18.78,
+        "pct_expected_pop_at_risk": 14.3
+      },
+      {
+        "adm1_pcode": "ID19",
+        "adm1_name": "Kepulauan Bangka Belitung",
+        "mnar_cells": 323,
+        "pred_underperforming_cells": 232,
+        "population_total": 91742.0,
+        "population_at_risk": 18162.0,
+        "expected_pop_at_risk": 13653.7,
+        "mean_risk_prob": 0.3339,
+        "median_risk_prob": 0.3843,
+        "pct_cells_at_risk": 71.83,
+        "pct_pop_at_risk": 19.8,
+        "pct_expected_pop_at_risk": 14.88
+      },
+      {
+        "adm1_pcode": "ID31",
+        "adm1_name": "Dki Jakarta",
+        "mnar_cells": 19,
+        "pred_underperforming_cells": 5,
+        "population_total": 9799.0,
+        "population_at_risk": 337.0,
+        "expected_pop_at_risk": 806.0,
+        "mean_risk_prob": 0.2424,
+        "median_risk_prob": 0.2656,
+        "pct_cells_at_risk": 26.32,
+        "pct_pop_at_risk": 3.44,
+        "pct_expected_pop_at_risk": 8.23
+      },
+      {
+        "adm1_pcode": "ID51",
+        "adm1_name": "Bali",
+        "mnar_cells": 49,
+        "pred_underperforming_cells": 0,
+        "population_total": 2512.0,
+        "population_at_risk": 0.0,
+        "expected_pop_at_risk": 183.8,
+        "mean_risk_prob": 0.1334,
+        "median_risk_prob": 0.1389,
+        "pct_cells_at_risk": 0.0,
+        "pct_pop_at_risk": 0.0,
+        "pct_expected_pop_at_risk": 7.32
+      }
+    ],
+    "sparse_lt5_validation": {
+      "n_sparse_ookla_cells_total": 5183,
+      "n_matched_mnar_cells": 5045,
+      "actual_pos_count": 3686,
+      "actual_pos_rate": 0.7306,
+      "mean_pred_prob_calibrated": 0.6184,
+      "mean_pred_prob_raw": 0.707,
+      "metrics_calibrated": {
+        "n_cells": 5045,
+        "n_pos": 3686,
+        "pos_rate": 0.7306,
+        "f1_pos": 0.8198,
+        "f1_macro": 0.578,
+        "pr_auc": 0.8703,
+        "roc_auc": 0.6966,
+        "precision_pos": 0.7654,
+        "recall_pos": 0.8825,
+        "accuracy": 0.7166,
+        "fpr": 0.7336,
+        "brier_score": 0.213315,
+        "ece_10bin": 0.135242,
+        "mean_pred_prob": 0.618408,
+        "confusion_matrix": {
+          "tn": 362,
+          "fp": 997,
+          "fn": 433,
+          "tp": 3253
+        }
+      },
+      "calibration_raw": {
+        "brier_score": 0.187261,
+        "ece_10bin": 0.064946,
+        "mean_pred_prob": 0.707036,
+        "reliability_curve": [
+          {
+            "bin_lower": 0.0,
+            "bin_upper": 0.1,
+            "n": 36,
+            "mean_pred": 0.065914,
+            "frac_pos": 0.472222
+          },
+          {
+            "bin_lower": 0.1,
+            "bin_upper": 0.2,
+            "n": 59,
+            "mean_pred": 0.160292,
+            "frac_pos": 0.576271
+          },
+          {
+            "bin_lower": 0.2,
+            "bin_upper": 0.3,
+            "n": 123,
+            "mean_pred": 0.247931,
+            "frac_pos": 0.487805
+          },
+          {
+            "bin_lower": 0.3,
+            "bin_upper": 0.4,
+            "n": 239,
+            "mean_pred": 0.356256,
+            "frac_pos": 0.468619
+          },
+          {
+            "bin_lower": 0.4,
+            "bin_upper": 0.5,
+            "n": 469,
+            "mean_pred": 0.455864,
+            "frac_pos": 0.614072
+          },
+          {
+            "bin_lower": 0.5,
+            "bin_upper": 0.6,
+            "n": 586,
+            "mean_pred": 0.551698,
+            "frac_pos": 0.636519
+          },
+          {
+            "bin_lower": 0.6,
+            "bin_upper": 0.7,
+            "n": 678,
+            "mean_pred": 0.650598,
+            "frac_pos": 0.656342
+          },
+          {
+            "bin_lower": 0.7,
+            "bin_upper": 0.8,
+            "n": 842,
+            "mean_pred": 0.753779,
+            "frac_pos": 0.72209
+          },
+          {
+            "bin_lower": 0.8,
+            "bin_upper": 0.9,
+            "n": 882,
+            "mean_pred": 0.849392,
+            "frac_pos": 0.769841
+          },
+          {
+            "bin_lower": 0.9,
+            "bin_upper": 1.0,
+            "n": 1131,
+            "mean_pred": 0.952677,
+            "frac_pos": 0.946065
+          }
+        ]
+      },
+      "calibration_calibrated": {
+        "brier_score": 0.213315,
+        "ece_10bin": 0.135242,
+        "mean_pred_prob": 0.618408,
+        "reliability_curve": [
+          {
+            "bin_lower": 0.0,
+            "bin_upper": 0.1,
+            "n": 171,
+            "mean_pred": 0.057399,
+            "frac_pos": 0.508772
+          },
+          {
+            "bin_lower": 0.1,
+            "bin_upper": 0.2,
+            "n": 245,
+            "mean_pred": 0.158252,
+            "frac_pos": 0.465306
+          },
+          {
+            "bin_lower": 0.2,
+            "bin_upper": 0.3,
+            "n": 428,
+            "mean_pred": 0.254251,
+            "frac_pos": 0.607477
+          },
+          {
+            "bin_lower": 0.3,
+            "bin_upper": 0.4,
+            "n": 478,
+            "mean_pred": 0.349716,
+            "frac_pos": 0.644351
+          },
+          {
+            "bin_lower": 0.4,
+            "bin_upper": 0.5,
+            "n": 467,
+            "mean_pred": 0.44926,
+            "frac_pos": 0.599572
+          },
+          {
+            "bin_lower": 0.5,
+            "bin_upper": 0.6,
+            "n": 468,
+            "mean_pred": 0.548506,
+            "frac_pos": 0.709402
+          },
+          {
+            "bin_lower": 0.6,
+            "bin_upper": 0.7,
+            "n": 507,
+            "mean_pred": 0.65197,
+            "frac_pos": 0.715976
+          },
+          {
+            "bin_lower": 0.7,
+            "bin_upper": 0.8,
+            "n": 592,
+            "mean_pred": 0.748584,
+            "frac_pos": 0.751689
+          },
+          {
+            "bin_lower": 0.8,
+            "bin_upper": 0.9,
+            "n": 608,
+            "mean_pred": 0.850075,
+            "frac_pos": 0.774671
+          },
+          {
+            "bin_lower": 0.9,
+            "bin_upper": 1.0,
+            "n": 1081,
+            "mean_pred": 0.96044,
+            "frac_pos": 0.949121
+          }
+        ]
+      },
+      "note": "Held-out empirical check on populated MNAR H3 cells with 1 <= total_tests < 5 in Ookla (excluded from >=5-test training/CV ground truth)."
+    }
+  },
+  "whatif_simulation": {
+    "mnar_bts0_pop1000": {
+      "n_cells": 2449,
+      "total_population": 5610603.0,
+      "baseline_mean_prob": 0.4443,
+      "baseline_pred_underperforming_cells": 1515,
+      "baseline_population_at_risk": 3588211.0,
+      "scenarios": {
+        "plus_1_bts": {
+          "mean_prob": 0.2867,
+          "mean_delta": -0.1576,
+          "pred_underperforming_cells": 963,
+          "cells_rescued": 552,
+          "pct_at_risk_rescued": 36.44,
+          "population_rescued": 1109521.0
+        },
+        "plus_3_bts": {
+          "mean_prob": 0.2786,
+          "mean_delta": -0.1656,
+          "pred_underperforming_cells": 934,
+          "cells_rescued": 581,
+          "pct_at_risk_rescued": 38.35,
+          "population_rescued": 1232635.0
+        },
+        "plus_5_bts": {
+          "mean_prob": 0.2784,
+          "mean_delta": -0.1659,
+          "pred_underperforming_cells": 938,
+          "cells_rescued": 577,
+          "pct_at_risk_rescued": 38.09,
+          "population_rescued": 1226234.0
+        }
+      }
+    },
+    "mnar_bts0_pop1000_high_risk": {
+      "n_cells": 1515,
+      "total_population": 3588211.0,
+      "baseline_mean_prob": 0.6134,
+      "baseline_pred_underperforming_cells": 1515,
+      "baseline_population_at_risk": 3588211.0,
+      "scenarios": {
+        "plus_1_bts": {
+          "mean_prob": 0.3885,
+          "mean_delta": -0.2249,
+          "pred_underperforming_cells": 955,
+          "cells_rescued": 560,
+          "pct_at_risk_rescued": 36.96,
+          "population_rescued": 1124698.0
+        },
+        "plus_3_bts": {
+          "mean_prob": 0.3781,
+          "mean_delta": -0.2353,
+          "pred_underperforming_cells": 927,
+          "cells_rescued": 588,
+          "pct_at_risk_rescued": 38.81,
+          "population_rescued": 1246224.0
+        },
+        "plus_5_bts": {
+          "mean_prob": 0.3779,
+          "mean_delta": -0.2355,
+          "pred_underperforming_cells": 931,
+          "cells_rescued": 584,
+          "pct_at_risk_rescued": 38.55,
+          "population_rescued": 1239823.0
+        }
+      }
+    },
+    "mnar_bts0_all": {
+      "n_cells": 26750,
+      "total_population": 9209849.0,
+      "baseline_mean_prob": 0.6922,
+      "baseline_pred_underperforming_cells": 25220,
+      "baseline_population_at_risk": 6918553.0,
+      "scenarios": {
+        "plus_1_bts": {
+          "mean_prob": 0.5286,
+          "mean_delta": -0.1636,
+          "pred_underperforming_cells": 23598,
+          "cells_rescued": 1622,
+          "pct_at_risk_rescued": 6.43,
+          "population_rescued": 1527826.0
+        },
+        "plus_3_bts": {
+          "mean_prob": 0.5077,
+          "mean_delta": -0.1845,
+          "pred_underperforming_cells": 23235,
+          "cells_rescued": 1985,
+          "pct_at_risk_rescued": 7.87,
+          "population_rescued": 1732107.0
+        },
+        "plus_5_bts": {
+          "mean_prob": 0.5047,
+          "mean_delta": -0.1875,
+          "pred_underperforming_cells": 23164,
+          "cells_rescued": 2056,
+          "pct_at_risk_rescued": 8.15,
+          "population_rescued": 1747602.0
+        }
+      }
+    },
+    "measured_bts0_pop1000": {
+      "n_cells": 16064,
+      "total_population": 178055473.0,
+      "baseline_mean_prob": 0.1407,
+      "baseline_pred_underperforming_cells": 2740,
+      "baseline_population_at_risk": 8065188.0,
+      "scenarios": {
+        "plus_1_bts": {
+          "mean_prob": 0.0899,
+          "mean_delta": -0.0507,
+          "pred_underperforming_cells": 1396,
+          "cells_rescued": 1344,
+          "pct_at_risk_rescued": 49.05,
+          "population_rescued": 3769009.0
+        },
+        "plus_3_bts": {
+          "mean_prob": 0.0874,
+          "mean_delta": -0.0533,
+          "pred_underperforming_cells": 1344,
+          "cells_rescued": 1396,
+          "pct_at_risk_rescued": 50.95,
+          "population_rescued": 4102813.0
+        },
+        "plus_5_bts": {
+          "mean_prob": 0.0879,
+          "mean_delta": -0.0527,
+          "pred_underperforming_cells": 1343,
+          "cells_rescued": 1397,
+          "pct_at_risk_rescued": 50.99,
+          "population_rescued": 4111940.0
+        }
+      }
+    },
+    "measured_bts0_pop1000_high_risk": {
+      "n_cells": 2740,
+      "total_population": 8065188.0,
+      "baseline_mean_prob": 0.5544,
+      "baseline_pred_underperforming_cells": 2740,
+      "baseline_population_at_risk": 8065188.0,
+      "scenarios": {
+        "plus_1_bts": {
+          "mean_prob": 0.3131,
+          "mean_delta": -0.2413,
+          "pred_underperforming_cells": 1347,
+          "cells_rescued": 1393,
+          "pct_at_risk_rescued": 50.84,
+          "population_rescued": 3868144.0
+        },
+        "plus_3_bts": {
+          "mean_prob": 0.3055,
+          "mean_delta": -0.2489,
+          "pred_underperforming_cells": 1301,
+          "cells_rescued": 1439,
+          "pct_at_risk_rescued": 52.52,
+          "population_rescued": 4190512.0
+        },
+        "plus_5_bts": {
+          "mean_prob": 0.3054,
+          "mean_delta": -0.249,
+          "pred_underperforming_cells": 1304,
+          "cells_rescued": 1436,
+          "pct_at_risk_rescued": 52.41,
+          "population_rescued": 4189561.0
+        }
+      }
+    },
+    "combined_bts0_pop1000_high_risk": {
+      "n_cells": 4255,
+      "total_population": 11653399.0,
+      "baseline_mean_prob": 0.5754,
+      "baseline_pred_underperforming_cells": 4255,
+      "baseline_population_at_risk": 11653399.0,
+      "scenarios": {
+        "plus_1_bts": {
+          "mean_prob": 0.34,
+          "mean_delta": -0.2354,
+          "pred_underperforming_cells": 2302,
+          "cells_rescued": 1953,
+          "pct_at_risk_rescued": 45.9,
+          "population_rescued": 4992842.0
+        },
+        "plus_3_bts": {
+          "mean_prob": 0.3313,
+          "mean_delta": -0.244,
+          "pred_underperforming_cells": 2228,
+          "cells_rescued": 2027,
+          "pct_at_risk_rescued": 47.64,
+          "population_rescued": 5436736.0
+        },
+        "plus_5_bts": {
+          "mean_prob": 0.3312,
+          "mean_delta": -0.2442,
+          "pred_underperforming_cells": 2235,
+          "cells_rescued": 2020,
+          "pct_at_risk_rescued": 47.47,
+          "population_rescued": 5429384.0
+        }
+      }
+    },
+    "methodology_note": "Associational counterfactual sensitivity analysis (non-causal): perturbs local BTS features (has_bts, bts_count, lte_count, bts_density_per_km2, bts_per_1k_pop, dist_nearest_bts_km, lte_plus_ratio, operator_diversity) on zero-BTS cells and scores calibrated probabilities; does not identify causal treatment effects of physical tower deployment."
+  },
+  "total_pipeline_time_sec": 787.62
+}

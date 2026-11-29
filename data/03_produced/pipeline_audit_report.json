@@ -1,0 +1,1095 @@
+{
+  "timings_sec": {
+    "stage1_ingest_clean_bps": 59.61,
+    "stage2_4_spatial_h3": 11.83,
+    "stage5_6_layer2_scaling": 6.56,
+    "persist_parquet_csv_sqlite": 43.52,
+    "validation": 4.59,
+    "total": 126.13
+  },
+  "stage1_ingestion": {
+    "ookla_ingest": {
+      "raw_rows": 1616242,
+      "land_rows": 1175498,
+      "dropped_sea_foreign_rows": 440744,
+      "removed_pct": 27.2697,
+      "per_quarter": [
+        {
+          "quarter": "2025_Q1",
+          "raw_rows": 209224,
+          "land_rows": 148571,
+          "dropped_sea_foreign": 60653
+        },
+        {
+          "quarter": "2025_Q2",
+          "raw_rows": 215169,
+          "land_rows": 153237,
+          "dropped_sea_foreign": 61932
+        },
+        {
+          "quarter": "2025_Q3",
+          "raw_rows": 222582,
+          "land_rows": 162225,
+          "dropped_sea_foreign": 60357
+        },
+        {
+          "quarter": "2025_Q4",
+          "raw_rows": 237226,
+          "land_rows": 175034,
+          "dropped_sea_foreign": 62192
+        },
+        {
+          "quarter": "2026_Q1",
+          "raw_rows": 237566,
+          "land_rows": 173396,
+          "dropped_sea_foreign": 64170
+        },
+        {
+          "quarter": "2026_Q2",
+          "raw_rows": 248038,
+          "land_rows": 181252,
+          "dropped_sea_foreign": 66786
+        },
+        {
+          "quarter": "2026_Q3",
+          "raw_rows": 246437,
+          "land_rows": 181783,
+          "dropped_sea_foreign": 64654
+        }
+      ],
+      "refined_path": "C:\\Zero's Project\\Data Wrangling_UAS_Internet\\data\\02_refined\\ookla_land_refined.parquet"
+    },
+    "ookla_clean": {
+      "input_land_rows": 1175498,
+      "output_clean_rows": 1175414,
+      "domain_dropped_rows": 84,
+      "bad_lat_rows": 84,
+      "bad_down_rows": 0,
+      "bad_up_rows": 0,
+      "bad_tests_rows": 0,
+      "duplicate_rows_dropped": 0,
+      "tile_quarters_with_tests_lt_5_kept_for_h3_agg": 770929,
+      "linear_iqr_audit": {
+        "avg_lat_ms": {
+          "q1": 19.0,
+          "median": 24.0,
+          "q3": 33.0,
+          "iqr": 14.0,
+          "linear_lower": -2.0,
+          "linear_upper": 54.0,
+          "n_below_linear": 0,
+          "n_above_linear": 94380,
+          "pct_above_linear": 8.0289
+        },
+        "avg_d_mbps": {
+          "q1": 18.114,
+          "median": 37.148,
+          "q3": 63.218,
+          "iqr": 45.104,
+          "linear_lower": -49.542,
+          "linear_upper": 130.874,
+          "n_below_linear": 0,
+          "n_above_linear": 46509,
+          "pct_above_linear": 3.9565
+        },
+        "avg_u_mbps": {
+          "q1": 6.071,
+          "median": 15.703,
+          "q3": 26.199,
+          "iqr": 20.128,
+          "linear_lower": -24.121,
+          "linear_upper": 56.391,
+          "n_below_linear": 0,
+          "n_above_linear": 19323,
+          "pct_above_linear": 1.6438
+        },
+        "tests": {
+          "q1": 1.0,
+          "median": 2.0,
+          "q3": 7.0,
+          "iqr": 6.0,
+          "linear_lower": -8.0,
+          "linear_upper": 16.0,
+          "n_below_linear": 0,
+          "n_above_linear": 149022,
+          "pct_above_linear": 12.6774
+        },
+        "note": "Linear Q3+1.5*IQR on right-skewed avg_lat_ms would flag valid rural congestion; Layer 1 drops only domain measurement errors (<=0 or >10000 ms)."
+      },
+      "refined_path": "C:\\Zero's Project\\Data Wrangling_UAS_Internet\\data\\02_refined\\ookla_clean_refined.parquet"
+    },
+    "opencellid_ingest": {
+      "raw_rows": 64798,
+      "land_rows": 64141,
+      "dropped_sea_foreign_rows": 657,
+      "removed_pct": 1.0139,
+      "refined_path": "C:\\Zero's Project\\Data Wrangling_UAS_Internet\\data\\02_refined\\opencellid_land_refined.parquet"
+    },
+    "opencellid_clean": {
+      "input_land_rows": 64141,
+      "output_clean_rows": 64141,
+      "domain_dropped_rows": 0,
+      "bad_range_rows": 0,
+      "bad_coord_rows": 0,
+      "duplicate_rows_dropped": 0,
+      "linear_iqr_audit": {
+        "range": {
+          "q1": 1000.0,
+          "median": 1000.0,
+          "q3": 1000.0,
+          "iqr": 0.0,
+          "linear_lower": 1000.0,
+          "linear_upper": 1000.0,
+          "n_below_linear": 2167,
+          "n_above_linear": 3897,
+          "pct_above_linear": 6.0757
+        },
+        "samples": {
+          "q1": 2.0,
+          "median": 5.0,
+          "q3": 11.0,
+          "iqr": 9.0,
+          "linear_lower": -11.5,
+          "linear_upper": 24.5,
+          "n_below_linear": 0,
+          "n_above_linear": 3476,
+          "pct_above_linear": 5.4193
+        }
+      },
+      "refined_path": "C:\\Zero's Project\\Data Wrangling_UAS_Internet\\data\\02_refined\\opencellid_clean_refined.parquet"
+    },
+    "kontur": {
+      "rows": 874919,
+      "population_sum": 277542182.0,
+      "gpkg_crs": "EPSG:3857",
+      "gpkg_geometry_type": "Unknown",
+      "gpkg_features": 874919
+    },
+    "bps": {
+      "tables_parsed": 15,
+      "provinces_38_count": 38,
+      "provinces_34_count": 34,
+      "total_province_table_matches": 494,
+      "min_token_sort_ratio": 69.57,
+      "min_token_set_ratio": 69.57,
+      "non_exact_raw_matches": [
+        {
+          "table": "bps_desa_menara_bts_provinsi_2021_raw.xlsx",
+          "raw_name": "KEP. BANGKA BELITUNG",
+          "kode_bps": "19",
+          "token_sort_ratio": 84.44,
+          "token_set_ratio": 85.71
+        },
+        {
+          "table": "bps_desa_menara_bts_provinsi_2021_raw.xlsx",
+          "raw_name": "KEP. RIAU",
+          "kode_bps": "21",
+          "token_sort_ratio": 69.57,
+          "token_set_ratio": 69.57
+        },
+        {
+          "table": "bps_penduduk_akses_internet_provinsi_2025_raw.xlsx",
+          "raw_name": "KEP. BANGKA BELITUNG",
+          "kode_bps": "19",
+          "token_sort_ratio": 84.44,
+          "token_set_ratio": 85.71
+        },
+        {
+          "table": "bps_penduduk_akses_internet_provinsi_2025_raw.xlsx",
+          "raw_name": "KEP. RIAU",
+          "kode_bps": "21",
+          "token_sort_ratio": 69.57,
+          "token_set_ratio": 69.57
+        },
+        {
+          "table": "bps_penduduk_akses_internet_media_provinsi_2025_raw.xlsx",
+          "raw_name": "KEP. BANGKA BELITUNG",
+          "kode_bps": "19",
+          "token_sort_ratio": 84.44,
+          "token_set_ratio": 85.71
+        },
+        {
+          "table": "bps_penduduk_akses_internet_media_provinsi_2025_raw.xlsx",
+          "raw_name": "KEP. RIAU",
+          "kode_bps": "21",
+          "token_sort_ratio": 69.57,
+          "token_set_ratio": 69.57
+        },
+        {
+          "table": "bps_penduduk_telepon_seluler_provinsi_2025_raw.xlsx",
+          "raw_name": "KEP. BANGKA BELITUNG",
+          "kode_bps": "19",
+          "token_sort_ratio": 84.44,
+          "token_set_ratio": 85.71
+        },
+        {
+          "table": "bps_penduduk_telepon_seluler_provinsi_2025_raw.xlsx",
+          "raw_name": "KEP. RIAU",
+          "kode_bps": "21",
+          "token_sort_ratio": 69.57,
+          "token_set_ratio": 69.57
+        },
+        {
+          "table": "bps_sdg_5b1_telepon_genggam_provinsi_2025_raw.xlsx",
+          "raw_name": "KEP. BANGKA BELITUNG",
+          "kode_bps": "19",
+          "token_sort_ratio": 84.44,
+          "token_set_ratio": 85.71
+        },
+        {
+          "table": "bps_sdg_5b1_telepon_genggam_provinsi_2025_raw.xlsx",
+          "raw_name": "KEP. RIAU",
+          "kode_bps": "21",
+          "token_sort_ratio": 69.57,
+          "token_set_ratio": 69.57
+        },
+        {
+          "table": "bps_rumah_tangga_akses_internet_provinsi_2025_raw.xlsx",
+          "raw_name": "KEP. BANGKA BELITUNG",
+          "kode_bps": "19",
+          "token_sort_ratio": 84.44,
+          "token_set_ratio": 85.71
+        },
+        {
+          "table": "bps_rumah_tangga_akses_internet_provinsi_2025_raw.xlsx",
+          "raw_name": "KEP. RIAU",
+          "kode_bps": "21",
+          "token_sort_ratio": 69.57,
+          "token_set_ratio": 69.57
+        },
+        {
+          "table": "bps_rumah_tangga_telepon_seluler_provinsi_2025_raw.xlsx",
+          "raw_name": "KEP. BANGKA BELITUNG",
+          "kode_bps": "19",
+          "token_sort_ratio": 84.44,
+          "token_set_ratio": 85.71
+        },
+        {
+          "table": "bps_rumah_tangga_telepon_seluler_provinsi_2025_raw.xlsx",
+          "raw_name": "KEP. RIAU",
+          "kode_bps": "21",
+          "token_sort_ratio": 69.57,
+          "token_set_ratio": 69.57
+        },
+        {
+          "table": "bps_rumah_tangga_komputer_provinsi_2025_raw.xlsx",
+          "raw_name": "KEP. BANGKA BELITUNG",
+          "kode_bps": "19",
+          "token_sort_ratio": 84.44,
+          "token_set_ratio": 85.71
+        },
+        {
+          "table": "bps_rumah_tangga_komputer_provinsi_2025_raw.xlsx",
+          "raw_name": "KEP. RIAU",
+          "kode_bps": "21",
+          "token_sort_ratio": 69.57,
+          "token_set_ratio": 69.57
+        },
+        {
+          "table": "bps_konsumsi_telekomunikasi_rt_provinsi_2025_raw.xlsx",
+          "raw_name": "KEP. BANGKA BELITUNG",
+          "kode_bps": "19",
+          "token_sort_ratio": 84.44,
+          "token_set_ratio": 85.71
+        },
+        {
+          "table": "bps_konsumsi_telekomunikasi_rt_provinsi_2025_raw.xlsx",
+          "raw_name": "KEP. RIAU",
+          "kode_bps": "21",
+          "token_sort_ratio": 69.57,
+          "token_set_ratio": 69.57
+        },
+        {
+          "table": "bps_rt_pengeluaran_telekomunikasi_provinsi_2025_raw.xlsx",
+          "raw_name": "KEP. BANGKA BELITUNG",
+          "kode_bps": "19",
+          "token_sort_ratio": 84.44,
+          "token_set_ratio": 85.71
+        },
+        {
+          "table": "bps_rt_pengeluaran_telekomunikasi_provinsi_2025_raw.xlsx",
+          "raw_name": "KEP. RIAU",
+          "kode_bps": "21",
+          "token_sort_ratio": 69.57,
+          "token_set_ratio": 69.57
+        },
+        {
+          "table": "bps_sdg_441b_keterampilan_tik_provinsi_2025_raw.xlsx",
+          "raw_name": "KEP. BANGKA BELITUNG",
+          "kode_bps": "19",
+          "token_sort_ratio": 84.44,
+          "token_set_ratio": 85.71
+        },
+        {
+          "table": "bps_sdg_441b_keterampilan_tik_provinsi_2025_raw.xlsx",
+          "raw_name": "KEP. RIAU",
+          "kode_bps": "21",
+          "token_sort_ratio": 69.57,
+          "token_set_ratio": 69.57
+        }
+      ],
+      "p38_path": "C:\\Zero's Project\\Data Wrangling_UAS_Internet\\data\\02_refined\\bps_provinsi_38_refined.parquet",
+      "p34_path": "C:\\Zero's Project\\Data Wrangling_UAS_Internet\\data\\02_refined\\bps_provinsi_34_codab.parquet",
+      "p34_columns": [
+        "adm1_pcode",
+        "pulau",
+        "is_jawa",
+        "n_bps_provinces",
+        "bps_desa_3g_2025",
+        "bps_desa_25g_2025",
+        "bps_desa_nosignal_2025",
+        "bps_desa_4g5g_2025",
+        "bps_total_desa_2025",
+        "bps_desa_3g_2024",
+        "bps_desa_25g_2024",
+        "bps_desa_nosignal_2024",
+        "bps_desa_4g5g_2024",
+        "bps_total_desa_2024",
+        "bps_pct_desa_4g5g_2025",
+        "bps_pct_desa_3g_2025",
+        "bps_pct_desa_25g_2025",
+        "bps_pct_desa_nosignal_2025",
+        "bps_pct_desa_4g5g_2024",
+        "bps_pct_desa_3g_2024",
+        "bps_pct_desa_25g_2024",
+        "bps_pct_desa_nosignal_2024",
+        "bps_pct_penduduk_internet_urban_2025",
+        "bps_pct_penduduk_internet_rural_2025",
+        "bps_pct_penduduk_internet_2025",
+        "bps_pct_media_komputer_2025",
+        "bps_pct_media_laptop_2025",
+        "bps_pct_media_ponsel_2025",
+        "bps_pct_media_lainnya_2025",
+        "bps_pct_penduduk_ponsel_urban_2025",
+        "bps_pct_penduduk_ponsel_rural_2025",
+        "bps_pct_penduduk_ponsel_2025",
+        "bps_sdg_5b1_ponsel_2025",
+        "bps_pct_rt_internet_urban_2025",
+        "bps_pct_rt_internet_rural_2025",
+        "bps_pct_rt_internet_2025",
+        "bps_pct_rt_ponsel_urban_2025",
+        "bps_pct_rt_ponsel_rural_2025",
+        "bps_pct_rt_ponsel_2025",
+        "bps_pct_rt_komputer_urban_2025",
+        "bps_pct_rt_komputer_rural_2025",
+        "bps_pct_rt_komputer_2025",
+        "bps_konsumsi_telko_rt_urban_2025",
+        "bps_konsumsi_telko_rt_rural_2025",
+        "bps_konsumsi_telko_rt_2025",
+        "bps_pct_rt_pengeluaran_telko_urban_2025",
+        "bps_pct_rt_pengeluaran_telko_rural_2025",
+        "bps_pct_rt_pengeluaran_telko_2025",
+        "bps_sdg_441b_tik_2025",
+        "bps_desa_bts_urban_2021",
+        "bps_desa_bts_rural_2021",
+        "bps_desa_bts_2021"
+      ]
+    },
+    "entity_resolution": {
+      "bps_38_matched_count": 38,
+      "codab_34_matched_count": 34,
+      "min_prov_token_sort_ratio": 100.0,
+      "min_prov_token_set_ratio": 100.0,
+      "admin2_valid_count": 514,
+      "admin2_kota_count": 98,
+      "admin2_kab_count": 416,
+      "twin_pair_count": 26,
+      "same_province_twin_pairs": 25,
+      "cross_province_twin_pairs": 1,
+      "kotabaru_guard_pcode": "ID6302",
+      "kotabaru_is_kota": 0,
+      "sample_twin_pairs": [
+        {
+          "base_name": "Bandung",
+          "kab_pcode": "ID3204",
+          "kab_name": "Bandung",
+          "kota_pcode": "ID3273",
+          "kota_name": "Kota Bandung",
+          "same_province": true,
+          "token_sort_ratio": 73.68,
+          "token_set_ratio": 100.0
+        },
+        {
+          "base_name": "Banjar",
+          "kab_pcode": "ID6303",
+          "kab_name": "Banjar",
+          "kota_pcode": "ID3279",
+          "kota_name": "Kota Banjar",
+          "same_province": false,
+          "token_sort_ratio": 70.59,
+          "token_set_ratio": 100.0
+        },
+        {
+          "base_name": "Bekasi",
+          "kab_pcode": "ID3216",
+          "kab_name": "Bekasi",
+          "kota_pcode": "ID3275",
+          "kota_name": "Kota Bekasi",
+          "same_province": true,
+          "token_sort_ratio": 70.59,
+          "token_set_ratio": 100.0
+        },
+        {
+          "base_name": "Bima",
+          "kab_pcode": "ID5206",
+          "kab_name": "Bima",
+          "kota_pcode": "ID5272",
+          "kota_name": "Kota Bima",
+          "same_province": true,
+          "token_sort_ratio": 61.54,
+          "token_set_ratio": 100.0
+        },
+        {
+          "base_name": "Blitar",
+          "kab_pcode": "ID3505",
+          "kab_name": "Blitar",
+          "kota_pcode": "ID3572",
+          "kota_name": "Kota Blitar",
+          "same_province": true,
+          "token_sort_ratio": 70.59,
+          "token_set_ratio": 100.0
+        }
+      ]
+    },
+    "missingness": {
+      "sources": {
+        "ookla_land": {
+          "rows": 1175498,
+          "null_columns": {
+            "avg_lat_down_ms": {
+              "null_count": 22798,
+              "null_pct": 1.9394
+            },
+            "avg_lat_up_ms": {
+              "null_count": 12330,
+              "null_pct": 1.0489
+            }
+          },
+          "mechanism": "MNAR",
+          "note": "avg_lat_down_ms and avg_lat_up_ms are missing on single-phase/older clients; unmeasured populated cells in Step 2 are MNAR blankspots."
+        },
+        "ookla_clean": {
+          "rows": 1175414,
+          "null_columns": {
+            "avg_lat_down_ms": {
+              "null_count": 22786,
+              "null_pct": 1.9386
+            },
+            "avg_lat_up_ms": {
+              "null_count": 12321,
+              "null_pct": 1.0482
+            }
+          },
+          "mechanism": "MNAR"
+        },
+        "opencellid_clean": {
+          "rows": 64141,
+          "null_columns": {},
+          "mechanism": "Complete (0 nulls)",
+          "note": "unit=0, averageSignal=0, changeable=1 are upstream sentinel/deprecated fields."
+        },
+        "kontur_res8": {
+          "rows": 874919,
+          "null_columns": {},
+          "mechanism": "Complete (0 nulls)"
+        },
+        "bps_provinsi_38": {
+          "rows": 38,
+          "null_columns": {
+            "bps_desa_bts_urban_2021": {
+              "null_count": 4,
+              "null_pct": 10.5263
+            },
+            "bps_desa_bts_rural_2021": {
+              "null_count": 5,
+              "null_pct": 13.1579
+            },
+            "bps_desa_bts_2021": {
+              "null_count": 4,
+              "null_pct": 10.5263
+            },
+            "bps_pct_penduduk_internet_rural_2025": {
+              "null_count": 1,
+              "null_pct": 2.6316
+            },
+            "bps_pct_penduduk_ponsel_rural_2025": {
+              "null_count": 1,
+              "null_pct": 2.6316
+            },
+            "bps_pct_rt_internet_rural_2025": {
+              "null_count": 1,
+              "null_pct": 2.6316
+            },
+            "bps_pct_rt_ponsel_rural_2025": {
+              "null_count": 1,
+              "null_pct": 2.6316
+            },
+            "bps_pct_rt_komputer_rural_2025": {
+              "null_count": 1,
+              "null_pct": 2.6316
+            },
+            "bps_konsumsi_telko_rt_rural_2025": {
+              "null_count": 1,
+              "null_pct": 2.6316
+            },
+            "bps_pct_rt_pengeluaran_telko_rural_2025": {
+              "null_count": 1,
+              "null_pct": 2.6316
+            }
+          },
+          "papua_4dob_2021_bts_structural_nulls": 4,
+          "mechanism": "MAR (structural)",
+          "note": "4 Papua DOBs lack 2021 BTS data (split occurred in 2022) and ID31 DKI Jakarta has no rural area."
+        },
+        "bps_provinsi_34_codab": {
+          "rows": 34,
+          "null_columns": {
+            "bps_pct_penduduk_internet_rural_2025": {
+              "null_count": 1,
+              "null_pct": 2.9412
+            },
+            "bps_pct_penduduk_ponsel_rural_2025": {
+              "null_count": 1,
+              "null_pct": 2.9412
+            },
+            "bps_pct_rt_internet_rural_2025": {
+              "null_count": 1,
+              "null_pct": 2.9412
+            },
+            "bps_pct_rt_ponsel_rural_2025": {
+              "null_count": 1,
+              "null_pct": 2.9412
+            },
+            "bps_pct_rt_komputer_rural_2025": {
+              "null_count": 1,
+              "null_pct": 2.9412
+            },
+            "bps_konsumsi_telko_rt_rural_2025": {
+              "null_count": 1,
+              "null_pct": 2.9412
+            },
+            "bps_pct_rt_pengeluaran_telko_rural_2025": {
+              "null_count": 1,
+              "null_pct": 2.9412
+            },
+            "bps_desa_bts_rural_2021": {
+              "null_count": 1,
+              "null_pct": 2.9412
+            }
+          },
+          "dki_jakarta_rural_structural_nulls": 8,
+          "modeling_total_cols_null_count": 0,
+          "mechanism": "MAR (structural rural-only on ID31; 0 nulls on all total/province-wide columns)"
+        }
+      }
+    }
+  },
+  "stage2_4_spatial_h3": {
+    "ookla_h3": {
+      "total_ookla_h3_cells": 26300,
+      "measured_ookla_h3_cells": 21117,
+      "lt5_tests_masked_h3_cells": 5183,
+      "lt5_tests_masked_pct": 19.7072
+    },
+    "opencellid_h3": {
+      "bts_h3_cells": 1113,
+      "total_bts_rows": 64141
+    },
+    "kontur_h3": {
+      "kontur_res8_rows": 874919,
+      "kontur_res6_cells": 47793,
+      "population_sum": 277542182.0
+    },
+    "spatial_join": {
+      "intersects_matched_count": 40863,
+      "coastal_nearest_assigned_count": 7025,
+      "coastal_nearest_max_dist_m": 180311.77
+    },
+    "h3_full_rows": 47888,
+    "h3_measured_rows": 21117,
+    "h3_populated_mnar_rows": 26768,
+    "h3_uninhabited_bts_only_rows": 3,
+    "target_underperforming_count": 4423,
+    "target_adequate_count": 16694,
+    "target_underperforming_pct": 20.9452,
+    "kabkota_rows": 514,
+    "kabkota_with_0_h3_centroids": [
+      "ID1271",
+      "ID1274",
+      "ID1374",
+      "ID3277",
+      "ID3371",
+      "ID3576"
+    ]
+  },
+  "stage5_6_layer2_outlier_scaling": {
+    "layer2_contamination_primary": 0.03,
+    "sensitivity_sweep": [
+      {
+        "contamination": 0.01,
+        "iforest_count": 212,
+        "lof_count": 212,
+        "consensus_count": 30,
+        "consensus_pct_of_measured": 0.1421,
+        "jaccard": 0.0761
+      },
+      {
+        "contamination": 0.03,
+        "iforest_count": 634,
+        "lof_count": 634,
+        "consensus_count": 139,
+        "consensus_pct_of_measured": 0.6582,
+        "jaccard": 0.1231
+      },
+      {
+        "contamination": 0.05,
+        "iforest_count": 1056,
+        "lof_count": 1056,
+        "consensus_count": 258,
+        "consensus_pct_of_measured": 1.2218,
+        "jaccard": 0.1392
+      }
+    ],
+    "primary_iforest_count": 634,
+    "primary_lof_count": 634,
+    "consensus_anomaly_count": 139,
+    "iforest_decision_threshold": -7.924428782613013e-06,
+    "lof_decision_threshold": -1.3203958040187418,
+    "quadrant_counts": {
+      "normal_both": 19988,
+      "iforest_only": 495,
+      "lof_only": 495,
+      "consensus_both": 139
+    },
+    "l2_pca_explained_variance": [
+      0.445451,
+      0.252448
+    ],
+    "anomaly_category_counts": {
+      "other_multivariate": 80,
+      "isolated_high_speed": 30,
+      "extreme_latency": 20,
+      "congested_urban": 9
+    },
+    "kabkota_with_anomalies": 82
+  },
+  "validation": {
+    "pandera_14_col_valid": true,
+    "predictor_x_count": 26,
+    "mnar_populated_cells_preserved": 26768,
+    "kabkota_rows": 514,
+    "provinces_count": 34,
+    "anomaly_audit_parity": 139,
+    "sqlite": {
+      "integrity_check": "ok",
+      "tables": [
+        "anomali_jaringan_audit",
+        "classification_h3_predictions",
+        "clustering_h3_results",
+        "clustering_kabkota_results",
+        "dataset_h3_full",
+        "dataset_h3_measured",
+        "dataset_kabkota_final",
+        "nowcasting_mnar_predictions",
+        "ref_bps_pelanggan_2023",
+        "ref_bps_provinsi_34",
+        "ref_bps_provinsi_38",
+        "ref_bps_sig_relasi",
+        "ref_codab_admin2",
+        "stg_kontur_res8",
+        "stg_ookla_land",
+        "stg_opencellid"
+      ],
+      "indexes": {
+        "dataset_h3_full": [
+          "idx_h3_full_adm1",
+          "idx_h3_full_adm2",
+          "idx_h3_full_index"
+        ],
+        "dataset_h3_measured": [
+          "idx_h3_meas_adm1",
+          "idx_h3_meas_adm2",
+          "idx_h3_meas_index"
+        ],
+        "dataset_kabkota_final": [
+          "idx_kab_adm1",
+          "idx_kab_adm2"
+        ],
+        "anomali_jaringan_audit": [
+          "idx_anom_adm1",
+          "idx_anom_adm2",
+          "idx_anom_h3"
+        ]
+      }
+    }
+  },
+  "outputs": {
+    "dataset_h3_full_columns": [
+      "h3_index",
+      "population_total",
+      "kontur_res8_cells",
+      "total_tests",
+      "total_devices",
+      "quarters_observed",
+      "avg_d_mbps",
+      "avg_u_mbps",
+      "avg_lat_ms",
+      "upload_download_ratio",
+      "is_measured_ookla",
+      "bts_count",
+      "lte_count",
+      "nr_5g_count",
+      "legacy_2g3g_count",
+      "operator_diversity",
+      "avg_bts_range_m",
+      "median_bts_range_m",
+      "lte_plus_ratio",
+      "has_bts",
+      "center_lat",
+      "center_lon",
+      "h3_area_km2",
+      "bts_density_per_km2",
+      "pop_density_per_km2",
+      "bts_per_1k_pop",
+      "dist_nearest_bts_km",
+      "pop_per_bts",
+      "speed_per_bts",
+      "is_populated_mnar",
+      "adm2_pcode",
+      "adm1_pcode",
+      "adm2_name",
+      "adm1_name",
+      "is_kota",
+      "is_jawa",
+      "pulau",
+      "is_urban",
+      "n_bps_provinces",
+      "bps_desa_3g_2025",
+      "bps_desa_25g_2025",
+      "bps_desa_nosignal_2025",
+      "bps_desa_4g5g_2025",
+      "bps_total_desa_2025",
+      "bps_desa_3g_2024",
+      "bps_desa_25g_2024",
+      "bps_desa_nosignal_2024",
+      "bps_desa_4g5g_2024",
+      "bps_total_desa_2024",
+      "bps_pct_desa_4g5g_2025",
+      "bps_pct_desa_3g_2025",
+      "bps_pct_desa_25g_2025",
+      "bps_pct_desa_nosignal_2025",
+      "bps_pct_desa_4g5g_2024",
+      "bps_pct_desa_3g_2024",
+      "bps_pct_desa_25g_2024",
+      "bps_pct_desa_nosignal_2024",
+      "bps_pct_penduduk_internet_urban_2025",
+      "bps_pct_penduduk_internet_rural_2025",
+      "bps_pct_penduduk_internet_2025",
+      "bps_pct_media_komputer_2025",
+      "bps_pct_media_laptop_2025",
+      "bps_pct_media_ponsel_2025",
+      "bps_pct_media_lainnya_2025",
+      "bps_pct_penduduk_ponsel_urban_2025",
+      "bps_pct_penduduk_ponsel_rural_2025",
+      "bps_pct_penduduk_ponsel_2025",
+      "bps_sdg_5b1_ponsel_2025",
+      "bps_pct_rt_internet_urban_2025",
+      "bps_pct_rt_internet_rural_2025",
+      "bps_pct_rt_internet_2025",
+      "bps_pct_rt_ponsel_urban_2025",
+      "bps_pct_rt_ponsel_rural_2025",
+      "bps_pct_rt_ponsel_2025",
+      "bps_pct_rt_komputer_urban_2025",
+      "bps_pct_rt_komputer_rural_2025",
+      "bps_pct_rt_komputer_2025",
+      "bps_konsumsi_telko_rt_urban_2025",
+      "bps_konsumsi_telko_rt_rural_2025",
+      "bps_konsumsi_telko_rt_2025",
+      "bps_pct_rt_pengeluaran_telko_urban_2025",
+      "bps_pct_rt_pengeluaran_telko_rural_2025",
+      "bps_pct_rt_pengeluaran_telko_2025",
+      "bps_sdg_441b_tik_2025",
+      "bps_desa_bts_urban_2021",
+      "bps_desa_bts_rural_2021",
+      "bps_desa_bts_2021",
+      "target_underperforming",
+      "flag_iforest",
+      "flag_lof",
+      "is_anomaly_consensus",
+      "is_anomaly",
+      "iforest_score",
+      "lof_score"
+    ],
+    "dataset_h3_measured_columns": [
+      "h3_index",
+      "population_total",
+      "kontur_res8_cells",
+      "total_tests",
+      "total_devices",
+      "quarters_observed",
+      "avg_d_mbps",
+      "avg_u_mbps",
+      "avg_lat_ms",
+      "upload_download_ratio",
+      "is_measured_ookla",
+      "bts_count",
+      "lte_count",
+      "nr_5g_count",
+      "legacy_2g3g_count",
+      "operator_diversity",
+      "avg_bts_range_m",
+      "median_bts_range_m",
+      "lte_plus_ratio",
+      "has_bts",
+      "center_lat",
+      "center_lon",
+      "h3_area_km2",
+      "bts_density_per_km2",
+      "pop_density_per_km2",
+      "bts_per_1k_pop",
+      "dist_nearest_bts_km",
+      "pop_per_bts",
+      "speed_per_bts",
+      "is_populated_mnar",
+      "adm2_pcode",
+      "adm1_pcode",
+      "adm2_name",
+      "adm1_name",
+      "is_kota",
+      "is_jawa",
+      "pulau",
+      "is_urban",
+      "n_bps_provinces",
+      "bps_desa_3g_2025",
+      "bps_desa_25g_2025",
+      "bps_desa_nosignal_2025",
+      "bps_desa_4g5g_2025",
+      "bps_total_desa_2025",
+      "bps_desa_3g_2024",
+      "bps_desa_25g_2024",
+      "bps_desa_nosignal_2024",
+      "bps_desa_4g5g_2024",
+      "bps_total_desa_2024",
+      "bps_pct_desa_4g5g_2025",
+      "bps_pct_desa_3g_2025",
+      "bps_pct_desa_25g_2025",
+      "bps_pct_desa_nosignal_2025",
+      "bps_pct_desa_4g5g_2024",
+      "bps_pct_desa_3g_2024",
+      "bps_pct_desa_25g_2024",
+      "bps_pct_desa_nosignal_2024",
+      "bps_pct_penduduk_internet_urban_2025",
+      "bps_pct_penduduk_internet_rural_2025",
+      "bps_pct_penduduk_internet_2025",
+      "bps_pct_media_komputer_2025",
+      "bps_pct_media_laptop_2025",
+      "bps_pct_media_ponsel_2025",
+      "bps_pct_media_lainnya_2025",
+      "bps_pct_penduduk_ponsel_urban_2025",
+      "bps_pct_penduduk_ponsel_rural_2025",
+      "bps_pct_penduduk_ponsel_2025",
+      "bps_sdg_5b1_ponsel_2025",
+      "bps_pct_rt_internet_urban_2025",
+      "bps_pct_rt_internet_rural_2025",
+      "bps_pct_rt_internet_2025",
+      "bps_pct_rt_ponsel_urban_2025",
+      "bps_pct_rt_ponsel_rural_2025",
+      "bps_pct_rt_ponsel_2025",
+      "bps_pct_rt_komputer_urban_2025",
+      "bps_pct_rt_komputer_rural_2025",
+      "bps_pct_rt_komputer_2025",
+      "bps_konsumsi_telko_rt_urban_2025",
+      "bps_konsumsi_telko_rt_rural_2025",
+      "bps_konsumsi_telko_rt_2025",
+      "bps_pct_rt_pengeluaran_telko_urban_2025",
+      "bps_pct_rt_pengeluaran_telko_rural_2025",
+      "bps_pct_rt_pengeluaran_telko_2025",
+      "bps_sdg_441b_tik_2025",
+      "bps_desa_bts_urban_2021",
+      "bps_desa_bts_rural_2021",
+      "bps_desa_bts_2021",
+      "target_underperforming",
+      "flag_iforest",
+      "flag_lof",
+      "is_anomaly_consensus",
+      "is_anomaly",
+      "iforest_score",
+      "lof_score"
+    ],
+    "dataset_h3_scaled_columns": [
+      "h3_index",
+      "adm1_pcode",
+      "adm2_pcode",
+      "is_measured_ookla",
+      "target_underperforming",
+      "is_anomaly",
+      "x_has_bts",
+      "x_bts_count",
+      "x_bts_density_per_km2",
+      "x_bts_per_1k_pop",
+      "x_dist_nearest_bts_km",
+      "x_lte_count",
+      "x_nr_5g_count",
+      "x_legacy_2g3g_count",
+      "x_lte_plus_ratio",
+      "x_operator_diversity",
+      "x_population_total",
+      "x_pop_density_per_km2",
+      "x_h3_area_km2",
+      "x_center_lat",
+      "x_center_lon",
+      "x_is_jawa",
+      "x_is_kota",
+      "x_bps_pct_desa_4g5g_2025",
+      "x_bps_pct_desa_nosignal_2025",
+      "x_bps_pct_penduduk_internet_2025",
+      "x_bps_pct_rt_internet_2025",
+      "x_bps_pct_penduduk_ponsel_2025",
+      "x_bps_pct_rt_komputer_2025",
+      "x_bps_konsumsi_telko_rt_2025",
+      "x_bps_sdg_441b_tik_2025",
+      "x_bps_desa_bts_2021",
+      "clust_avg_d_mbps",
+      "clust_avg_u_mbps",
+      "clust_avg_lat_ms",
+      "clust_has_bts",
+      "clust_bts_density_per_km2",
+      "clust_lte_plus_ratio",
+      "clust_dist_nearest_bts_km",
+      "clust_population_total"
+    ],
+    "dataset_kabkota_final_columns": [
+      "adm2_pcode",
+      "adm2_name",
+      "adm1_pcode",
+      "adm1_name",
+      "is_kota",
+      "is_jawa",
+      "pulau",
+      "area_sqkm",
+      "center_lat",
+      "center_lon",
+      "h3_cell_count",
+      "measured_h3_count",
+      "populated_mnar_h3_count",
+      "population_total",
+      "kontur_res8_cells",
+      "bts_count",
+      "lte_count",
+      "nr_5g_count",
+      "legacy_2g3g_count",
+      "operator_diversity",
+      "total_tests",
+      "total_devices",
+      "underperforming_h3_count",
+      "avg_d_mbps",
+      "avg_u_mbps",
+      "avg_lat_ms",
+      "upload_download_ratio",
+      "underperforming_rate",
+      "mnar_cell_ratio",
+      "has_bts",
+      "bts_density_per_km2",
+      "pop_density_per_km2",
+      "bts_per_1k_pop",
+      "dist_nearest_bts_km",
+      "pop_per_bts",
+      "lte_plus_ratio",
+      "avg_bts_range_m",
+      "is_urban",
+      "n_bps_provinces",
+      "bps_desa_3g_2025",
+      "bps_desa_25g_2025",
+      "bps_desa_nosignal_2025",
+      "bps_desa_4g5g_2025",
+      "bps_total_desa_2025",
+      "bps_desa_3g_2024",
+      "bps_desa_25g_2024",
+      "bps_desa_nosignal_2024",
+      "bps_desa_4g5g_2024",
+      "bps_total_desa_2024",
+      "bps_pct_desa_4g5g_2025",
+      "bps_pct_desa_3g_2025",
+      "bps_pct_desa_25g_2025",
+      "bps_pct_desa_nosignal_2025",
+      "bps_pct_desa_4g5g_2024",
+      "bps_pct_desa_3g_2024",
+      "bps_pct_desa_25g_2024",
+      "bps_pct_desa_nosignal_2024",
+      "bps_pct_penduduk_internet_urban_2025",
+      "bps_pct_penduduk_internet_rural_2025",
+      "bps_pct_penduduk_internet_2025",
+      "bps_pct_media_komputer_2025",
+      "bps_pct_media_laptop_2025",
+      "bps_pct_media_ponsel_2025",
+      "bps_pct_media_lainnya_2025",
+      "bps_pct_penduduk_ponsel_urban_2025",
+      "bps_pct_penduduk_ponsel_rural_2025",
+      "bps_pct_penduduk_ponsel_2025",
+      "bps_sdg_5b1_ponsel_2025",
+      "bps_pct_rt_internet_urban_2025",
+      "bps_pct_rt_internet_rural_2025",
+      "bps_pct_rt_internet_2025",
+      "bps_pct_rt_ponsel_urban_2025",
+      "bps_pct_rt_ponsel_rural_2025",
+      "bps_pct_rt_ponsel_2025",
+      "bps_pct_rt_komputer_urban_2025",
+      "bps_pct_rt_komputer_rural_2025",
+      "bps_pct_rt_komputer_2025",
+      "bps_konsumsi_telko_rt_urban_2025",
+      "bps_konsumsi_telko_rt_rural_2025",
+      "bps_konsumsi_telko_rt_2025",
+      "bps_pct_rt_pengeluaran_telko_urban_2025",
+      "bps_pct_rt_pengeluaran_telko_rural_2025",
+      "bps_pct_rt_pengeluaran_telko_2025",
+      "bps_sdg_441b_tik_2025",
+      "bps_desa_bts_urban_2021",
+      "bps_desa_bts_rural_2021",
+      "bps_desa_bts_2021",
+      "anomaly_consensus_count"
+    ],
+    "sqlite_size_mb": 460.12
+  },
+  "csv_exports": {
+    "dataset_h3_full.csv": {
+      "path": "C:\\Zero's Project\\Data Wrangling_UAS_Internet\\data\\03_produced\\dataset_h3_full.csv",
+      "rows": 47888,
+      "columns": 94,
+      "size_mb": 34.17
+    },
+    "dataset_h3_measured.csv": {
+      "path": "C:\\Zero's Project\\Data Wrangling_UAS_Internet\\data\\03_produced\\dataset_h3_measured.csv",
+      "rows": 21117,
+      "columns": 94,
+      "size_mb": 15.96
+    },
+    "dataset_h3_scaled.csv": {
+      "path": "C:\\Zero's Project\\Data Wrangling_UAS_Internet\\data\\03_produced\\dataset_h3_scaled.csv",
+      "rows": 47888,
+      "columns": 40,
+      "size_mb": 20.08
+    }
+  },
+  "geospatial_maps": {
+    "dataset_h3_full.gpkg": {
+      "path": "C:\\Zero's Project\\Data Wrangling_UAS_Internet\\data\\03_produced\\maps\\dataset_h3_full.gpkg",
+      "features": 47888,
+      "size_mb": 38.68
+    },
+    "dataset_kabkota_final.gpkg": {
+      "path": "C:\\Zero's Project\\Data Wrangling_UAS_Internet\\data\\03_produced\\maps\\dataset_kabkota_final.gpkg",
+      "features": 514,
+      "size_mb": 59.41
+    },
+    "dataset_kabkota_final.geojson": {
+      "path": "C:\\Zero's Project\\Data Wrangling_UAS_Internet\\data\\03_produced\\maps\\dataset_kabkota_final.geojson",
+      "features": 514,
+      "size_mb": 4.14
+    },
+    "anomali_jaringan_audit.geojson": {
+      "path": "C:\\Zero's Project\\Data Wrangling_UAS_Internet\\data\\03_produced\\maps\\anomali_jaringan_audit.geojson",
+      "features": 139,
+      "size_mb": 0.14
+    }
+  }
+}

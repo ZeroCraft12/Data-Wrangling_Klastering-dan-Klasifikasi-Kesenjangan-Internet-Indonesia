@@ -1,0 +1,569 @@
+{
+  "row_counts": {
+    "dataset_h3_full": 47888,
+    "dataset_h3_measured": 21117,
+    "dataset_h3_scaled": 47888,
+    "anomali_jaringan_audit": 139
+  },
+  "feature_groups": {
+    "predictor_x_raw": [
+      "has_bts",
+      "bts_count",
+      "bts_density_per_km2",
+      "bts_per_1k_pop",
+      "dist_nearest_bts_km",
+      "lte_count",
+      "nr_5g_count",
+      "legacy_2g3g_count",
+      "lte_plus_ratio",
+      "operator_diversity",
+      "population_total",
+      "pop_density_per_km2",
+      "h3_area_km2",
+      "center_lat",
+      "center_lon",
+      "is_jawa",
+      "is_kota",
+      "bps_pct_desa_4g5g_2025",
+      "bps_pct_desa_nosignal_2025",
+      "bps_pct_penduduk_internet_2025",
+      "bps_pct_rt_internet_2025",
+      "bps_pct_penduduk_ponsel_2025",
+      "bps_pct_rt_komputer_2025",
+      "bps_konsumsi_telko_rt_2025",
+      "bps_sdg_441b_tik_2025",
+      "bps_desa_bts_2021"
+    ],
+    "predictor_x_scaled": [
+      "x_has_bts",
+      "x_bts_count",
+      "x_bts_density_per_km2",
+      "x_bts_per_1k_pop",
+      "x_dist_nearest_bts_km",
+      "x_lte_count",
+      "x_nr_5g_count",
+      "x_legacy_2g3g_count",
+      "x_lte_plus_ratio",
+      "x_operator_diversity",
+      "x_population_total",
+      "x_pop_density_per_km2",
+      "x_h3_area_km2",
+      "x_center_lat",
+      "x_center_lon",
+      "x_is_jawa",
+      "x_is_kota",
+      "x_bps_pct_desa_4g5g_2025",
+      "x_bps_pct_desa_nosignal_2025",
+      "x_bps_pct_penduduk_internet_2025",
+      "x_bps_pct_rt_internet_2025",
+      "x_bps_pct_penduduk_ponsel_2025",
+      "x_bps_pct_rt_komputer_2025",
+      "x_bps_konsumsi_telko_rt_2025",
+      "x_bps_sdg_441b_tik_2025",
+      "x_bps_desa_bts_2021"
+    ],
+    "clustering_raw": [
+      "avg_d_mbps",
+      "avg_u_mbps",
+      "avg_lat_ms",
+      "has_bts",
+      "bts_density_per_km2",
+      "lte_plus_ratio",
+      "dist_nearest_bts_km",
+      "population_total"
+    ],
+    "clustering_scaled": [
+      "clust_avg_d_mbps",
+      "clust_avg_u_mbps",
+      "clust_avg_lat_ms",
+      "clust_has_bts",
+      "clust_bts_density_per_km2",
+      "clust_lte_plus_ratio",
+      "clust_dist_nearest_bts_km",
+      "clust_population_total"
+    ],
+    "layer2_outlier_features": [
+      "avg_d_mbps",
+      "avg_u_mbps",
+      "avg_lat_ms",
+      "bts_density_per_km2",
+      "lte_plus_ratio",
+      "population_total"
+    ],
+    "leakage_forbidden_in_x": [
+      "avg_d_mbps",
+      "avg_lat_down_ms",
+      "avg_lat_ms",
+      "avg_lat_up_ms",
+      "avg_u_mbps",
+      "flag_iforest",
+      "flag_lof",
+      "iforest_score",
+      "is_anomaly",
+      "is_anomaly_consensus",
+      "is_measured_ookla",
+      "is_populated_mnar",
+      "lof_score",
+      "quarters_observed",
+      "speed_per_bts",
+      "target_underperforming",
+      "total_devices",
+      "total_tests",
+      "upload_download_ratio"
+    ]
+  },
+  "transformations": {
+    "x_features": {
+      "log1p_columns": [
+        "bts_count",
+        "bts_density_per_km2",
+        "bts_per_1k_pop",
+        "dist_nearest_bts_km",
+        "lte_count",
+        "nr_5g_count",
+        "legacy_2g3g_count",
+        "lte_plus_ratio",
+        "operator_diversity",
+        "population_total",
+        "pop_density_per_km2",
+        "bps_pct_desa_nosignal_2025",
+        "bps_desa_bts_2021"
+      ],
+      "binary_columns": [
+        "has_bts",
+        "is_jawa",
+        "is_kota"
+      ],
+      "standardize_continuous": false,
+      "features": {
+        "has_bts": {
+          "log1p_applied": false,
+          "skew_before": 4.049,
+          "skew_after": 4.049,
+          "scaler_method": "binary_passthrough",
+          "scaler_center": 0.0,
+          "scaler_scale": 1.0,
+          "standardized_post_robust": false,
+          "scaled_std": 0.221445
+        },
+        "bts_count": {
+          "log1p_applied": true,
+          "skew_before": 37.4385,
+          "skew_after": 5.5326,
+          "scaler_method": "std_fallback_zero_iqr",
+          "scaler_center": 0.0,
+          "scaler_scale": 0.702899,
+          "standardized_post_robust": false,
+          "scaled_std": 1.0
+        },
+        "bts_density_per_km2": {
+          "log1p_applied": true,
+          "skew_before": 36.6992,
+          "skew_after": 10.2844,
+          "scaler_method": "std_fallback_zero_iqr",
+          "scaler_center": 0.0,
+          "scaler_scale": 0.198889,
+          "standardized_post_robust": false,
+          "scaled_std": 1.0
+        },
+        "bts_per_1k_pop": {
+          "log1p_applied": true,
+          "skew_before": 142.1954,
+          "skew_after": 15.3506,
+          "scaler_method": "std_fallback_zero_iqr",
+          "scaler_center": 0.0,
+          "scaler_scale": 0.198714,
+          "standardized_post_robust": false,
+          "scaled_std": 1.0
+        },
+        "dist_nearest_bts_km": {
+          "log1p_applied": true,
+          "skew_before": 2.1677,
+          "skew_after": -0.6554,
+          "scaler_method": "robust_iqr",
+          "scaler_center": 3.960973,
+          "scaler_scale": 1.61829,
+          "standardized_post_robust": false,
+          "scaled_std": 0.740394
+        },
+        "lte_count": {
+          "log1p_applied": true,
+          "skew_before": 38.4602,
+          "skew_after": 5.576,
+          "scaler_method": "std_fallback_zero_iqr",
+          "scaler_center": 0.0,
+          "scaler_scale": 0.693504,
+          "standardized_post_robust": false,
+          "scaled_std": 1.0
+        },
+        "nr_5g_count": {
+          "log1p_applied": true,
+          "skew_before": 145.3169,
+          "skew_after": 145.3169,
+          "scaler_method": "std_fallback_zero_iqr",
+          "scaler_center": 0.0,
+          "scaler_scale": 0.00954,
+          "standardized_post_robust": false,
+          "scaled_std": 1.0
+        },
+        "legacy_2g3g_count": {
+          "log1p_applied": true,
+          "skew_before": 58.3744,
+          "skew_after": 16.1786,
+          "scaler_method": "std_fallback_zero_iqr",
+          "scaler_center": 0.0,
+          "scaler_scale": 0.214087,
+          "standardized_post_robust": false,
+          "scaled_std": 1.0
+        },
+        "lte_plus_ratio": {
+          "log1p_applied": true,
+          "skew_before": 4.1752,
+          "skew_after": 4.1583,
+          "scaler_method": "std_fallback_zero_iqr",
+          "scaler_center": 0.0,
+          "scaler_scale": 0.148273,
+          "standardized_post_robust": false,
+          "scaled_std": 1.0
+        },
+        "operator_diversity": {
+          "log1p_applied": true,
+          "skew_before": 6.1227,
+          "skew_after": 4.7746,
+          "scaler_method": "std_fallback_zero_iqr",
+          "scaler_center": 0.0,
+          "scaler_scale": 0.224492,
+          "standardized_post_robust": false,
+          "scaled_std": 1.0
+        },
+        "population_total": {
+          "log1p_applied": true,
+          "skew_before": 10.6194,
+          "skew_after": -0.7796,
+          "scaler_method": "robust_iqr",
+          "scaler_center": 8.268988,
+          "scaler_scale": 2.090003,
+          "standardized_post_robust": false,
+          "scaled_std": 0.822498
+        },
+        "pop_density_per_km2": {
+          "log1p_applied": true,
+          "skew_before": 10.5164,
+          "skew_after": -0.1321,
+          "scaler_method": "robust_iqr",
+          "scaler_center": 4.634216,
+          "scaler_scale": 2.089316,
+          "standardized_post_robust": false,
+          "scaled_std": 0.763104
+        },
+        "h3_area_km2": {
+          "log1p_applied": false,
+          "skew_before": 0.0567,
+          "skew_after": 0.0567,
+          "scaler_method": "robust_iqr",
+          "scaler_center": 37.533887,
+          "scaler_scale": 5.17001,
+          "standardized_post_robust": false,
+          "scaled_std": 0.587079
+        },
+        "center_lat": {
+          "log1p_applied": false,
+          "skew_before": 0.01,
+          "skew_after": 0.01,
+          "scaler_method": "robust_iqr",
+          "scaler_center": -2.695629,
+          "scaler_scale": 6.317782,
+          "standardized_post_robust": false,
+          "scaled_std": 0.57736
+        },
+        "center_lon": {
+          "log1p_applied": false,
+          "skew_before": 0.6702,
+          "skew_after": 0.6702,
+          "scaler_method": "robust_iqr",
+          "scaler_center": 111.427979,
+          "scaler_scale": 14.999141,
+          "standardized_post_robust": false,
+          "scaled_std": 0.661267
+        },
+        "is_jawa": {
+          "log1p_applied": false,
+          "skew_before": 1.6261,
+          "skew_after": 1.6261,
+          "scaler_method": "binary_passthrough",
+          "scaler_center": 0.0,
+          "scaler_scale": 1.0,
+          "standardized_post_robust": false,
+          "scaled_std": 0.387965
+        },
+        "is_kota": {
+          "log1p_applied": false,
+          "skew_before": 5.3613,
+          "skew_after": 5.3613,
+          "scaler_method": "binary_passthrough",
+          "scaler_center": 0.0,
+          "scaler_scale": 1.0,
+          "standardized_post_robust": false,
+          "scaled_std": 0.174768
+        },
+        "bps_pct_desa_4g5g_2025": {
+          "log1p_applied": false,
+          "skew_before": -2.3817,
+          "skew_after": -2.3817,
+          "scaler_method": "robust_iqr",
+          "scaler_center": 90.226986,
+          "scaler_scale": 11.661974,
+          "standardized_post_robust": false,
+          "scaled_std": 1.028477
+        },
+        "bps_pct_desa_nosignal_2025": {
+          "log1p_applied": true,
+          "skew_before": 4.4286,
+          "skew_after": 1.314,
+          "scaler_method": "robust_iqr",
+          "scaler_center": 0.78754,
+          "scaler_scale": 1.379386,
+          "standardized_post_robust": false,
+          "scaled_std": 0.627421
+        },
+        "bps_pct_penduduk_internet_2025": {
+          "log1p_applied": false,
+          "skew_before": -2.9832,
+          "skew_after": -2.9832,
+          "scaler_method": "robust_iqr",
+          "scaler_center": 77.17,
+          "scaler_scale": 6.51,
+          "standardized_post_robust": false,
+          "scaled_std": 1.475383
+        },
+        "bps_pct_rt_internet_2025": {
+          "log1p_applied": false,
+          "skew_before": -4.5663,
+          "skew_after": -4.5663,
+          "scaler_method": "robust_iqr",
+          "scaler_center": 92.85,
+          "scaler_scale": 3.31,
+          "standardized_post_robust": false,
+          "scaled_std": 2.658453
+        },
+        "bps_pct_penduduk_ponsel_2025": {
+          "log1p_applied": false,
+          "skew_before": -2.0348,
+          "skew_after": -2.0348,
+          "scaler_method": "robust_iqr",
+          "scaler_center": 70.33,
+          "scaler_scale": 5.29,
+          "standardized_post_robust": false,
+          "scaled_std": 1.520901
+        },
+        "bps_pct_rt_komputer_2025": {
+          "log1p_applied": false,
+          "skew_before": 0.9972,
+          "skew_after": 0.9972,
+          "scaler_method": "robust_iqr",
+          "scaler_center": 17.79,
+          "scaler_scale": 4.1,
+          "standardized_post_robust": false,
+          "scaled_std": 1.09084
+        },
+        "bps_konsumsi_telko_rt_2025": {
+          "log1p_applied": false,
+          "skew_before": 0.9945,
+          "skew_after": 0.9945,
+          "scaler_method": "robust_iqr",
+          "scaler_center": 220139.42,
+          "scaler_scale": 71457.78,
+          "standardized_post_robust": false,
+          "scaled_std": 0.732987
+        },
+        "bps_sdg_441b_tik_2025": {
+          "log1p_applied": false,
+          "skew_before": -3.6009,
+          "skew_after": -3.6009,
+          "scaler_method": "robust_iqr",
+          "scaler_center": 86.75,
+          "scaler_scale": 4.18,
+          "standardized_post_robust": false,
+          "scaled_std": 2.362532
+        },
+        "bps_desa_bts_2021": {
+          "log1p_applied": true,
+          "skew_before": 1.3529,
+          "skew_after": 0.3959,
+          "scaler_method": "robust_iqr",
+          "scaler_center": 6.866933,
+          "scaler_scale": 0.988983,
+          "standardized_post_robust": false,
+          "scaled_std": 0.812009
+        }
+      }
+    },
+    "clustering_features": {
+      "log1p_columns": [
+        "avg_lat_ms",
+        "bts_density_per_km2",
+        "lte_plus_ratio",
+        "dist_nearest_bts_km",
+        "population_total"
+      ],
+      "binary_columns": [
+        "has_bts"
+      ],
+      "standardize_continuous": true,
+      "features": {
+        "avg_d_mbps": {
+          "log1p_applied": false,
+          "skew_before": 0.4863,
+          "skew_after": 0.4863,
+          "scaler_method": "robust_iqr",
+          "scaler_center": 40.863704,
+          "scaler_scale": 26.160781,
+          "standardized_post_robust": true,
+          "scaled_std": 1.0
+        },
+        "avg_u_mbps": {
+          "log1p_applied": false,
+          "skew_before": 0.1338,
+          "skew_after": 0.1338,
+          "scaler_method": "robust_iqr",
+          "scaler_center": 16.892598,
+          "scaler_scale": 11.730039,
+          "standardized_post_robust": true,
+          "scaled_std": 1.0
+        },
+        "avg_lat_ms": {
+          "log1p_applied": true,
+          "skew_before": 4.2742,
+          "skew_after": 2.3898,
+          "scaler_method": "robust_iqr",
+          "scaler_center": 3.543245,
+          "scaler_scale": 0.532602,
+          "standardized_post_robust": true,
+          "scaled_std": 1.0
+        },
+        "has_bts": {
+          "log1p_applied": false,
+          "skew_before": 4.049,
+          "skew_after": 4.049,
+          "scaler_method": "binary_passthrough",
+          "scaler_center": 0.0,
+          "scaler_scale": 1.0,
+          "standardized_post_robust": false,
+          "scaled_std": 0.221445
+        },
+        "bts_density_per_km2": {
+          "log1p_applied": true,
+          "skew_before": 36.6992,
+          "skew_after": 10.2844,
+          "scaler_method": "std_fallback_zero_iqr",
+          "scaler_center": 0.0,
+          "scaler_scale": 0.198889,
+          "standardized_post_robust": true,
+          "scaled_std": 1.0
+        },
+        "lte_plus_ratio": {
+          "log1p_applied": true,
+          "skew_before": 4.1752,
+          "skew_after": 4.1583,
+          "scaler_method": "std_fallback_zero_iqr",
+          "scaler_center": 0.0,
+          "scaler_scale": 0.148273,
+          "standardized_post_robust": true,
+          "scaled_std": 1.0
+        },
+        "dist_nearest_bts_km": {
+          "log1p_applied": true,
+          "skew_before": 2.1677,
+          "skew_after": -0.6554,
+          "scaler_method": "robust_iqr",
+          "scaler_center": 3.960973,
+          "scaler_scale": 1.61829,
+          "standardized_post_robust": true,
+          "scaled_std": 1.0
+        },
+        "population_total": {
+          "log1p_applied": true,
+          "skew_before": 10.6194,
+          "skew_after": -0.7796,
+          "scaler_method": "robust_iqr",
+          "scaler_center": 8.268988,
+          "scaler_scale": 2.090003,
+          "standardized_post_robust": true,
+          "scaled_std": 1.0
+        }
+      }
+    },
+    "layer2_features": {
+      "log1p_columns": [
+        "avg_lat_ms",
+        "bts_density_per_km2",
+        "lte_plus_ratio",
+        "population_total"
+      ],
+      "binary_columns": [],
+      "standardize_continuous": true,
+      "features": {
+        "avg_d_mbps": {
+          "log1p_applied": false,
+          "skew_before": 0.4863,
+          "skew_after": 0.4863,
+          "scaler_method": "robust_iqr",
+          "scaler_center": 40.863704,
+          "scaler_scale": 26.160781,
+          "standardized_post_robust": true,
+          "scaled_std": 1.0
+        },
+        "avg_u_mbps": {
+          "log1p_applied": false,
+          "skew_before": 0.1338,
+          "skew_after": 0.1338,
+          "scaler_method": "robust_iqr",
+          "scaler_center": 16.892598,
+          "scaler_scale": 11.730039,
+          "standardized_post_robust": true,
+          "scaled_std": 1.0
+        },
+        "avg_lat_ms": {
+          "log1p_applied": true,
+          "skew_before": 4.2742,
+          "skew_after": 2.3898,
+          "scaler_method": "robust_iqr",
+          "scaler_center": 3.543245,
+          "scaler_scale": 0.532602,
+          "standardized_post_robust": true,
+          "scaled_std": 1.0
+        },
+        "bts_density_per_km2": {
+          "log1p_applied": true,
+          "skew_before": 36.6992,
+          "skew_after": 10.2844,
+          "scaler_method": "std_fallback_zero_iqr",
+          "scaler_center": 0.0,
+          "scaler_scale": 0.198889,
+          "standardized_post_robust": true,
+          "scaled_std": 1.0
+        },
+        "lte_plus_ratio": {
+          "log1p_applied": true,
+          "skew_before": 4.1752,
+          "skew_after": 4.1583,
+          "scaler_method": "std_fallback_zero_iqr",
+          "scaler_center": 0.0,
+          "scaler_scale": 0.148273,
+          "standardized_post_robust": true,
+          "scaled_std": 1.0
+        },
+        "population_total": {
+          "log1p_applied": true,
+          "skew_before": 10.6194,
+          "skew_after": -0.7796,
+          "scaler_method": "robust_iqr",
+          "scaler_center": 8.268988,
+          "scaler_scale": 2.090003,
+          "standardized_post_robust": true,
+          "scaled_std": 1.0
+        }
+      }
+    }
+  }
+}
