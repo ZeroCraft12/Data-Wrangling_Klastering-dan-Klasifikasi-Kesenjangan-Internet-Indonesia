@@ -2,7 +2,6 @@
 raw_data/
 data/01_raw/
 data/02_refined/*.parquet
-data/03_produced/maps/dataset_kabkota_final.gpkg
 database/*.sqlite
 *.shp.zip
 
